@@ -1,32 +1,42 @@
-CACHE MANIFEST 
-
-CACHE: 
-../img.jpg
+CACHE MANIFEST
+# مِفتاح مكنون — Multi FW · 9.00–9.60 · v2 · 2026-12-01
+# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
+# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
+#
+CACHE:
 ../style.css
-goldhen_2.4b18.14.bin
+../brand/maknoon-mark.svg
+../brand/maknoon-favicon.svg
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
+cache900.html
 index.html
-900\alert.js
-900\config.js
-900\lapse.js
-900\psfree.js
-900\send.js
-900\kpatch\900.elf
-900\kpatch\903.elf
-900\kpatch\950.elf
-900\lapse\900.js
-900\lapse\903.js
-900\lapse\950.js
-900\module\chain.js
-900\module\constants.js
-900\module\int64.js
-900\module\mem.js
-900\module\memtools.js
-900\module\offset.js
-900\module\rw.js
-900\module\utils.js
-900\module\view.js
-900\rop\900.js
-900\rop\950.js
+goldhen_2.4b18.14.bin
+900/alert.js
+900/config.js
+900/lapse.js
+900/psfree.js
+900/send.js
+900/kpatch/900.elf
+900/kpatch/903.elf
+900/kpatch/950.elf
+900/lapse/900.js
+900/lapse/903.js
+900/lapse/950.js
+900/module/chain.js
+900/module/constants.js
+900/module/int64.js
+900/module/mem.js
+900/module/memtools.js
+900/module/offset.js
+900/module/rw.js
+900/module/utils.js
+900/module/view.js
+900/rop/900.js
+900/rop/950.js
 
-NETWORK: 
-* 
+NETWORK:
+*

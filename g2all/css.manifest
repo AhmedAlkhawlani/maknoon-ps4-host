@@ -1,23 +1,33 @@
 CACHE MANIFEST
-
+# مِفتاح مكنون — Multi FW · 10.00–11.02 · v2 · 2026-12-01
+# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
+# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
+#
 CACHE:
-../img.jpg
 ../style.css
-goldhen_2.4b18.14.bin
+../brand/maknoon-mark.svg
+../brand/maknoon-favicon.svg
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
+cachecss.html
 index.html
-css\lapse.js
-css\loader.js
-css\main.js
-css\misc.js
-css\worker.js
-css\workers.js
-css\ps4\constants.js
-css\ps4\kernel.js
-css\ps4\userland.js
-css\ps4\patches\1000.bin
-css\ps4\patches\1050.bin
-css\ps4\patches\1100.bin
-css\ps4\patches\1102.bin
+goldhen_2.4b18.14.bin
+css/lapse.js
+css/loader.js
+css/main.js
+css/misc.js
+css/worker.js
+css/workers.js
+css/ps4/constants.js
+css/ps4/kernel.js
+css/ps4/userland.js
+css/ps4/patches/1000.bin
+css/ps4/patches/1050.bin
+css/ps4/patches/1100.bin
+css/ps4/patches/1102.bin
 
 NETWORK:
 *

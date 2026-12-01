@@ -1,0 +1,17 @@
+CACHE MANIFEST
+# مِفتاح مكنون — الجذر · v2 · 2026-12-01
+# ملفات الجذر فقط — صفحات الإصدارات لها كاشها المستقل، فلا تعارض.
+# أي إضافة إلى الجذر يجب أن تُسجَّل هنا وإلا اختفت أوفلاين.
+#
+index.html
+style.css
+brand/maknoon-mark.svg
+brand/maknoon-favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-600.woff2
+brand/fonts/plex-ar-700.woff2
+brand/quotes.js
+
+NETWORK:
+*

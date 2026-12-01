@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" manifest="cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="brand/maknoon-favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script src="brand/quotes.js"></script>
 </head>
 <body>
 
@@ -74,25 +75,7 @@
 </footer>
 
 <script>
-/* عبارات قصيرة تتبدّل بهدوء */
-(function () {
-  var q = document.getElementById("mkQuote");
-  if (!q) return;
-  var lines = [
-    "«لا تجعل الألعاب تلهيك عن الصلاة»",
-    "«الصلاة أولى، واللعبة تُستأنف»",
-    "«خذ من اللعب ما يريحك، ولا تأخذ منه ما يُلهيك»",
-    "«اذكر الله قبل أن تبدأ، واشكره إذا انتهيت»",
-    "«راحة القلب في الصلاة، لا في الشاشة»",
-    "«العب بقدر، واذكر بلا حد»",
-    "«وقت الصلاة لا يُعوَّض»"
-  ];
-  var i = 0;
-  setInterval(function () {
-    i = (i + 1) % lines.length;
-    q.innerHTML = lines[i];
-  }, 7000);
-})();
+/* العبارات القصيرة انتقلت إلى brand/quotes.js — مشتركة بين كل الصفحات */
 
 /* منع زر الرجوع من إخراج المستخدم من الصفحة — على البلايستيشن فقط */
 try {

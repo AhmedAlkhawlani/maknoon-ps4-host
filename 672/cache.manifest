@@ -1,11 +1,20 @@
-CACHE MANIFEST 
-
-CACHE: 
-../img.jpg
+CACHE MANIFEST
+# مِفتاح مكنون — PS4 6.72 · v2 · 2026-12-01
+# كل ملف تستخدمه الصفحة أو السكربت يجب أن يكون هنا، وإلا اختفى أوفلاين.
+# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
+#
+CACHE:
 ../style.css
+../brand/maknoon-mark.svg
+../brand/maknoon-favicon.svg
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
+index.html
 frontend.js
 goldhen_2.4b18.14.bin
-index.html
 jb2.js
 OystersMenu-v1.3.8-v1.00.bin
 OystersMenu-v1.3.8-v1.13.bin
@@ -56,5 +65,5 @@ pl_UpdatesEnable.bin
 pl_WebRTE.bin
 WildeModz-1.46.bin
 
-NETWORK: 
-* 
+NETWORK:
+*

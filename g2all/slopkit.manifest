@@ -1,30 +1,40 @@
-CACHE MANIFEST 
-
+CACHE MANIFEST
+# مِفتاح مكنون — Multi FW · 11.50–14.02 · v2 · 2026-12-01
+# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
+# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
+#
 CACHE:
-../img.jpg
 ../style.css
-goldhen_2.4b18.14.bin
+../brand/maknoon-mark.svg
+../brand/maknoon-favicon.svg
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
+cacheslopkit.html
 index.html
-slopkit\afterglow.js
-slopkit\chain_lapse.js
-slopkit\core.js
-slopkit\int64.js
-slopkit\jb.js
-slopkit\mem.js
-slopkit\ps4_offsets.js
-slopkit\rpc_worker.js
-slopkit\patches\1150.bin
-slopkit\patches\1200.bin
-slopkit\patches\1202.bin
-slopkit\patches\1250.bin
-slopkit\patches\1252.bin
-slopkit\patches\1300.bin
-slopkit\patches\1302.bin
-slopkit\patches\1304.bin
-slopkit\patches\1350.bin
-slopkit\patches\1352.bin
-slopkit\patches\1400.bin
-slopkit\patches\1402.bin
+goldhen_2.4b18.14.bin
+slopkit/afterglow.js
+slopkit/chain_lapse.js
+slopkit/core.js
+slopkit/int64.js
+slopkit/jb.js
+slopkit/mem.js
+slopkit/ps4_offsets.js
+slopkit/rpc_worker.js
+slopkit/patches/1150.bin
+slopkit/patches/1200.bin
+slopkit/patches/1202.bin
+slopkit/patches/1250.bin
+slopkit/patches/1252.bin
+slopkit/patches/1300.bin
+slopkit/patches/1302.bin
+slopkit/patches/1304.bin
+slopkit/patches/1350.bin
+slopkit/patches/1352.bin
+slopkit/patches/1400.bin
+slopkit/patches/1402.bin
 
 NETWORK:
 *

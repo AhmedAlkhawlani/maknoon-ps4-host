@@ -44,6 +44,10 @@ EXTENSIONS = {
     ".gif": "image/gif",
     ".svg": "image/svg+xml",
     ".ico": "image/x-icon",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".ttf": "font/ttf",
+    ".otf": "font/otf",
     ".txt": "text/plain; charset=utf-8",
 }
 
@@ -121,6 +125,10 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
 
     # --- Range support -------------------------------------------------
     def send_head(self):
+        # A previous request on the same keep-alive connection may have left a
+        # pending range (e.g. a HEAD with Range, whose body is never copied).
+        # Reset it here or the next body would be truncated to that count.
+        self._range_remaining = None
         parts = urllib.parse.urlsplit(self.path)
         if "preview" in parts.query and parts.path.lower().endswith((".html", ".htm")):
             injected = self._preview_document(self.translate_path(self.path))

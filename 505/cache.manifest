@@ -1,7 +1,19 @@
-CACHE MANIFEST 
-
-../img.jpg
+CACHE MANIFEST
+# مِفتاح مكنون — PS4 5.05 · v2 · 2026-12-01
+# كل ملف تستخدمه الصفحة أو السكربت يجب أن يكون هنا، وإلا اختفى أوفلاين.
+# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
+#
+CACHE:
 ../style.css
+../brand/maknoon-mark.svg
+../brand/maknoon-favicon.svg
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
+cache.html
+index.html
 app2usb.bin
 arabic-guy100.bin
 arabic-guy127.bin
@@ -21,7 +33,6 @@ fan-threshold75.bin
 ftp.bin
 goldhen_2.3_505.bin
 goldhen_2.4b18.14.bin
-index.html
 kernel-dumper.bin
 Lamance-v0.9-1.38.bin
 Orbis-Toolbox-505.bin
@@ -41,3 +52,6 @@ WildeModz-1.32.bin
 WildeModz-1.33.bin
 WildeModz-1.38.bin
 WildeModz-1.46.bin
+
+NETWORK:
+*
