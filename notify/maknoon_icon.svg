@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="أيقونة مكنون الذهبية">
+  <!-- شارة داكنة بحواف مستديرة: تعطي التباين الذي تحتاجه شاشة التلفاز -->
+  <rect x="0" y="0" width="128" height="128" rx="14" ry="14" fill="#0C0E11"/>
+  <rect x="0.9" y="0.9" width="126.2" height="126.2" rx="13.1" ry="13.1"
+        fill="none" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="1.6"/>
+
+  <!-- الدرع داخل هامش أمان 5% (6.4px من كل جهة).
+       المقياس 1.939 = 115.2 / 59.4، حيث 59.4 هو صندوق الرسم
+       الفعلي بعد إضافة نصف سماكة الخط (3.4/2 = 1.7).
+       الإزاحة 1.94 و0 تُوسّط الشكل أفقياً وتضعه على 6.4 رأسياً. -->
+  <g transform="translate(1.94,0) scale(1.939)">
+    <path d="M32 5 L57 17 L57 40 C57 50 46 57 32 61 C18 57 7 50 7 40 L7 17 Z"
+          fill="none" stroke="#D4AF37" stroke-width="3.4" stroke-linejoin="miter"/>
+
+    <!-- الدرع الداخلي: كان 0.3 شفافية فاختفى عند 128px. صار 0.55 وسماكة 1.6 -->
+    <path d="M32 12 L50 21 L50 40 C50 47 42 52 32 55 C22 52 14 47 14 40 L14 21 Z"
+          fill="none" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.6"/>
+
+    <g fill="none" stroke="#F0C75E" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M20 45 L20 24 L29 36"/>
+      <path d="M44 45 L44 24 L35 36"/>
+    </g>
+
+    <circle cx="32" cy="39" r="3.8" fill="#E07A5F"/>
+  </g>
+</svg>
