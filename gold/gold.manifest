@@ -129,6 +129,11 @@ toast-lab.html
 ../g2all/slopkit/patches/1402.bin
 ../g2all/slopkit/ps4_offsets.js
 ../g2all/slopkit/rpc_worker.js
+../payloads/notify/notify-v1.bin
+../payloads/notify/notify-v2.bin
+../payloads/notify/notify-v3.bin
+../payloads/notify/notify-v4.bin
+../payloads/notify/notify-v5.bin
 
 NETWORK:
 *

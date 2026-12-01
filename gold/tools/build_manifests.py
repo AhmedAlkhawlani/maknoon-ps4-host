@@ -85,7 +85,10 @@ def collect(catalog):
             items.add(os.path.normpath(os.path.join(GOLD, s)))
         for grp in t.get("groups", []):
             for it in grp.get("items", []):
-                items.add(os.path.normpath(os.path.join(GOLD, it["file"])))
+                # عنصر واحد قد يمثّل عدة ملفات (random)، فتُدرج كلها.
+                for f in (it.get("random") or [it.get("file")]):
+                    if f:
+                        items.add(os.path.normpath(os.path.join(GOLD, f)))
 
     return items
 

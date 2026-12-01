@@ -15,6 +15,9 @@
 
   var state = { fw: null, target: null, engine: "idle", pending: null, isPS4: false };
 
+  /* فهرس البايلودات المعروضة حالياً — يسمح بعنصر واحد يختار من عدة ملفات. */
+  var ITEMS = {};
+
   function $(id) { return document.getElementById(id); }
   function setBar(html) { var b = $("mkBar"); if (b) { b.innerHTML = html; } }
 
@@ -283,13 +286,14 @@
 
     var oneshot = t.engine.mode === "oneshot";
     var html = "";
+    ITEMS = {};
     for (var g = 0; g < t.groups.length; g++) {
       var grp = t.groups[g];
       html += '<div class="g-sec"><h2 class="g-sec__title">' + grp.title + "</h2>";
       for (var i = 0; i < grp.items.length; i++) {
         var it = grp.items[i];
-        html += '<button class="g-item" data-file="' + it.file + '" data-label="' + it.label + '">' +
-          it.label + "</button>";
+        ITEMS[it.id] = it;
+        html += '<button class="g-item" data-id="' + it.id + '">' + it.label + "</button>";
       }
       html += "</div>";
     }
@@ -306,8 +310,8 @@
 
     var items = host.getElementsByTagName("button");
     for (var j = 0; j < items.length; j++) {
-      if (items[j].getAttribute("data-file")) {
-        items[j].onclick = function () { use(this); };
+      if (items[j].getAttribute("data-id")) {
+        items[j].onclick = function () { use(this.getAttribute("data-id")); };
       }
     }
     var boot = $("mkBoot");
@@ -355,11 +359,17 @@
     });
   }
 
-  function use(btn) {
+  function use(id) {
     var t = state.target;
-    var file = btn.getAttribute("data-file");
-    var label = btn.getAttribute("data-label");
-    if (!t) { return; }
+    var it = ITEMS[id];
+    if (!t || !it) { return; }
+
+    /* عنصر واحد قد يمثّل عدة ملفات (بطاقة مكنون): نختار واحداً عشوائياً. */
+    var file = it.file;
+    if (it.random && it.random.length) {
+      file = it.random[Math.floor(Math.random() * it.random.length)];
+    }
+    var label = it.label;
 
     if (t.engine.mode === "oneshot") {
       var ad = adapterFor(t);

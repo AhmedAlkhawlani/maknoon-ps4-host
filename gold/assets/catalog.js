@@ -57,6 +57,23 @@ var MK_CATALOG = {
             { "id": "fan-70", "label": "مروحة 70°", "file": "../505/fan-threshold70.bin", "kind": "tool" },
             { "id": "fan-75", "label": "مروحة 75°", "file": "../505/fan-threshold75.bin", "kind": "tool" }
           ]
+        },
+        {
+          "title": "بطاقة مكنون",
+          "items": [
+            {
+              "id": "maknoon-card",
+              "label": "♛ بطاقة مكنون",
+              "kind": "core",
+              "random": [
+                "../payloads/notify/notify-v1.bin",
+                "../payloads/notify/notify-v2.bin",
+                "../payloads/notify/notify-v3.bin",
+                "../payloads/notify/notify-v4.bin",
+                "../payloads/notify/notify-v5.bin"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -76,6 +93,23 @@ var MK_CATALOG = {
           "title": "أساسية",
           "items": [
             { "id": "gh24", "label": "GoldHEN v2.4b18.14", "file": "../672goldhen/goldhen_2.4b18.14.bin", "kind": "core" }
+          ]
+        },
+        {
+          "title": "بطاقة مكنون",
+          "items": [
+            {
+              "id": "maknoon-card",
+              "label": "♛ بطاقة مكنون",
+              "kind": "core",
+              "random": [
+                "../payloads/notify/notify-v1.bin",
+                "../payloads/notify/notify-v2.bin",
+                "../payloads/notify/notify-v3.bin",
+                "../payloads/notify/notify-v4.bin",
+                "../payloads/notify/notify-v5.bin"
+              ]
+            }
           ]
         }
       ]
@@ -135,6 +169,23 @@ var MK_CATALOG = {
             { "id": "fan-50", "label": "مروحة 50°", "file": "../900v3/fan-threshold50.bin", "kind": "tool" },
             { "id": "fan-60", "label": "مروحة 60°", "file": "../900v3/fan-threshold60.bin", "kind": "tool" },
             { "id": "fan-70", "label": "مروحة 70°", "file": "../900v3/fan-threshold70.bin", "kind": "tool" }
+          ]
+        },
+        {
+          "title": "بطاقة مكنون",
+          "items": [
+            {
+              "id": "maknoon-card",
+              "label": "♛ بطاقة مكنون",
+              "kind": "core",
+              "random": [
+                "../payloads/notify/notify-v1.bin",
+                "../payloads/notify/notify-v2.bin",
+                "../payloads/notify/notify-v3.bin",
+                "../payloads/notify/notify-v4.bin",
+                "../payloads/notify/notify-v5.bin"
+              ]
+            }
           ]
         }
       ]

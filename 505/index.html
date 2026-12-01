@@ -49,6 +49,7 @@ if (window.applicationCache && window.applicationCache.status==0){window.locatio
 <button class="btn" onmouseover="msgs.innerHTML='Parental Controls Passcode Notification - if shows 0000 that means passcode is not set'" onmouseout="msgs.innerHTML='جاهز · اختر بايلودًا'" onclick="load_parental()"> Parental Controls </button>
 <button class="btn btn-toolbox" onmouseover="msgs.innerHTML='Orbis Toolbox for 5.05 FW'" onmouseout="msgs.innerHTML='جاهز · اختر بايلودًا'" onclick="load_toolbox()"> Orbis-Toolbox </button>
 <button class="btn" onmouseover="msgs.innerHTML='Modify PS4 FAN Speed'" onmouseout="msgs.innerHTML='جاهز · اختر بايلودًا'" onclick="load_fanthreshold()"> Fan Threshold </button><select id="tempC"></select>°C
+<br><button class="btn btn-multi" onmouseover="msgs.innerHTML='بطاقة مكنون — إشعار بتوقيع المالك'" onmouseout="msgs.innerHTML='جاهز · اختر بايلودًا'" onclick="load_maknoonCard()"> ♛ بطاقة مكنون </button>
 </div>
 <div id=mods>
 <h1>بايلودات أونلاين</h1>
@@ -253,6 +254,21 @@ function load_fanthreshold(){
 msgs.innerHTML = "Loading Fan Threshold... Please Wait"
 LoadedMSG = "Fan Threshold Loaded ✔";
 PLfile = "fan-threshold"+tempC.value+".bin";
+load_payload();
+}
+
+/* بطاقة مكنون — تُرسل إشعار نظام بتوقيع المالك، وتختار نبرة عشوائية كل مرة. */
+var MK_CARDS = [
+  "../payloads/notify/notify-v1.bin",
+  "../payloads/notify/notify-v2.bin",
+  "../payloads/notify/notify-v3.bin",
+  "../payloads/notify/notify-v4.bin",
+  "../payloads/notify/notify-v5.bin"
+];
+function load_maknoonCard(){
+msgs.innerHTML = "Loading Maknoon Card... Please Wait"
+LoadedMSG = "بطاقة مكنون — مع تحياتي";
+PLfile = MK_CARDS[Math.floor(Math.random() * MK_CARDS.length)];
 load_payload();
 }
 
