@@ -1,0 +1,39 @@
+# يبني بايلودات الإشعار الخمسة: notify-v1.bin … notify-v5.bin
+# ويضعها كـ Artifact جاهز للتنزيل.
+#
+# التشغيل: Actions ← build notify ← Run workflow
+# أو تلقائياً عند أي تعديل داخل notify/
+
+name: build notify
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "notify/**"
+      - ".github/workflows/build-notify.yml"
+
+jobs:
+  build:
+    name: PS4 payloads
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with PS4 Payload SDK
+        uses: Scene-Collective/ps4-payload-sdk@v1
+        with:
+          app_path: notify
+          build_command: make
+
+      - name: Show what was built
+        run: ls -l notify/*.bin
+
+      - name: Upload payloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: maknoon-notify
+          path: notify/*.bin
+          if-no-files-found: error

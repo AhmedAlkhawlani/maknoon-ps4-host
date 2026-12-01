@@ -1,0 +1,34 @@
+# يبني الخمسة دفعة واحدة داخل حاوية PS4 Payload SDK:
+#   notify-v1.bin … notify-v5.bin
+#
+# لا يعمل على macOS مباشرة — الـSDK يحتاج gcc وld لإنتاج ELF x86-64.
+# شغّله عبر GitHub Action (انظر build-workflow.yml) أو داخل Docker.
+
+PS4SDK  ?= /lib/ps4-payload-sdk/libPS4
+CC      ?= gcc
+OBJCOPY ?= objcopy
+
+CFLAGS := -I$(PS4SDK)/include -Os -std=c11 -ffunction-sections -fdata-sections \
+          -fno-builtin -nostartfiles -nostdlib -Wall -masm=intel -march=btver2 \
+          -mtune=btver2 -m64 -mabi=sysv -mcmodel=small -fpie -fPIC
+
+VARIANTS := 1 2 3 4 5
+BINS     := $(patsubst %,notify-v%.bin,$(VARIANTS))
+
+all: $(BINS)
+
+notify-v%.o: notify.c
+	$(CC) $(CFLAGS) -DVARIANT=$* -c -o $@ $<
+
+notify-v%.elf: notify-v%.o $(PS4SDK)/crt0.s $(PS4SDK)/libPS4.a
+	$(CC) $(CFLAGS) -T $(PS4SDK)/linker.x -Wl,--gc-sections \
+	      -o $@ $< $(PS4SDK)/crt0.s $(PS4SDK)/libPS4.a
+
+notify-v%.bin: notify-v%.elf
+	$(OBJCOPY) -O binary $< $@
+	@ls -l $@
+
+clean:
+	rm -f *.o *.elf *.bin
+
+.PHONY: all clean
