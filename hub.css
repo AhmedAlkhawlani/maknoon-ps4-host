@@ -136,11 +136,11 @@ a { text-decoration: none; color: inherit; }
 
 .door {
   display: inline-block;
-  width: 30%;
-  max-width: 300px;
+  width: 22.5%;
+  max-width: 270px;
   min-height: 196px;
   margin: 6px;
-  padding: 16px 14px 14px;
+  padding: 16px 12px 14px;
   vertical-align: top;
   border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 14px;
@@ -166,6 +166,8 @@ a { text-decoration: none; color: inherit; }
   color: #E9E4D8;
   direction: ltr;
 }
+
+.door__fw--multi { font-size: 22px; letter-spacing: -.02em; }
 
 .door__tag {
   display: inline-block;

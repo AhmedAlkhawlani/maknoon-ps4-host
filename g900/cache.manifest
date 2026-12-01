@@ -1,0 +1,31 @@
+CACHE MANIFEST
+# مفتاح مكنون — g900
+# build=948590f5
+# python3 tools/build_manifest.py
+CACHE:
+app.js
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+config.js
+engine.js
+gold.css
+goldhen_2.4b18.14.bin
+index.html
+install.html
+install.js
+int64.js
+kexploit.js
+notify-v1.bin
+notify-v2.bin
+notify-v3.bin
+notify-v4.bin
+notify-v5.bin
+rop.js
+webkit.js
+
+NETWORK:
+*
