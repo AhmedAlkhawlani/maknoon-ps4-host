@@ -318,6 +318,85 @@ a { color: #D4AF37; text-decoration: none; }
   line-height: 0;
 }
 
+/* ---------- إشعار النجاح ---------- */
+.g-toast {
+  position: fixed;
+  top: -200px;
+  left: 16px;
+  z-index: 99;
+  width: 344px;
+  max-width: 86%;
+  padding: 13px 15px 14px;
+  border: 1px solid rgba(212, 175, 55, .55);
+  border-radius: 12px;
+  background-color: #14171C;
+  text-align: right;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-transition: top .45s ease, opacity .45s ease;
+  transition: top .45s ease, opacity .45s ease;
+}
+
+.g-toast--in { top: 76px; opacity: 1; }
+
+.g-toast__mark {
+  float: right;
+  width: 36px;
+  height: 36px;
+  margin: 0 0 0 10px;
+  border: 0;
+}
+
+.g-toast__body { margin-right: 46px; text-align: right; }
+
+.g-toast__title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #E9E4D8;
+  direction: ltr;
+  text-align: right;
+}
+
+.g-toast__ok {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #D4AF37;
+}
+
+.g-toast__credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #9A9384;
+}
+
+.g-toast__phone {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8A8578;
+}
+
+.g-toast__phone b {
+  color: #D4AF37;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.g-toast__bye {
+  display: block;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  font-size: 10px;
+  color: #6E6A60;
+}
+
 /* ---------- شاشات كبيرة ---------- */
 @media (min-width: 1500px) {
   .g-wrap { max-width: 1290px; }

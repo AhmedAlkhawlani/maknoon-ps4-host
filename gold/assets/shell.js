@@ -135,6 +135,7 @@
         s.onerror = function () { setBar("تعذّر تحميل السلسلة: <b>" + ch.src + "</b>"); };
         s.onload = function () {
           setBar('<span class="g-log">' + ch.label + "</span> — السلسلة تعمل.");
+          announce("GoldHEN — " + ch.label);
           if (ch.after && typeof window[ch.after] === "function") {
             setTimeout(function () { try { window[ch.after](); } catch (e) { } }, 500);
           }
@@ -377,6 +378,7 @@
       setBar("أشغّل <b>" + label + "</b> عبر محرّك " + t.label + "…");
       ad.run(t.engine, file, label, function (l) {
         setBar('<span class="g-log">' + l + "</span> — أُرسل.");
+        announce(l);
       });
       return;
     }
@@ -394,6 +396,7 @@
     setBar("أجلب <b>" + label + "</b>…");
     ad.send(t.engine, file, label, function (l) {
       setBar('<span class="g-log">' + l + "</span> — أُرسل إلى النواة.");
+      announce(l);
     });
   }
 
@@ -448,6 +451,24 @@
     }, false);
   }
 
+  /* ---------- إشعار النجاح ---------- */
+  var toastTimer = null;
+
+  function hideToast() {
+    var t = $("mkToast");
+    if (t) { t.className = "g-toast"; }
+  }
+
+  function announce(label) {
+    var t = $("mkToast");
+    if (!t) { return; }
+    var title = $("mkToastTitle");
+    if (title) { title.innerHTML = label || "GoldHEN"; }
+    t.className = "g-toast g-toast--in";
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(hideToast, 9000);
+  }
+
   /* ---------- العبارات ---------- */
   function startQuotes() {
     var q = $("mkQuote");
@@ -480,6 +501,18 @@
     startQuotes();
     wireCache();
     setInterval(renderStatus, 1500);
+
+    var toast = $("mkToast");
+    if (toast) { toast.onclick = hideToast; }
+
+    // ?toast=GoldHEN لمعاينة الإشعار على الحاسوب — لا يظهر إلا بعد نجاح حقيقي على الجهاز.
+    var preview = (window.location.search || "").match(/[?&]toast=([^&]+)/i);
+    if (preview) {
+      setTimeout(function () {
+        if (toast) { toast.style.webkitTransition = "none"; toast.style.transition = "none"; }
+        announce(decodeURIComponent(preview[1]));
+      }, 500);
+    }
 
     if (state.isPS4 && state.target) {
       setBar("جهازك <b>" + state.target.label + "</b>. ثبّت الحزمة مرة واحدة ليعمل بلا إنترنت.");
