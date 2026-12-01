@@ -1,8 +1,14 @@
 # يبني بايلودات الإشعار الخمسة: notify-v1.bin … notify-v5.bin
 # ويضعها كـ Artifact جاهز للتنزيل.
 #
-# التشغيل: Actions ← build notify ← Run workflow
-# أو تلقائياً عند أي تعديل داخل notify/
+# لماذا لا نستخدم Scene-Collective/ps4-payload-sdk@v1 ؟
+#   لأن المستودع لا يحمل وسم v1 — وسومه: v1.0.0 فقط، وفرعه main لا master.
+#   ولأن صورته على ghcr.io غير منشورة (الـaction يبنيها محلياً في كل تشغيل).
+#
+# فنبني مباشرة على الـrunner: ubuntu-latest يحوي gcc وbinutils وmake
+# أصلاً — وهي كل ما يحتاجه Dockerfile الخاص بهم. أسرع وأقل نقاط فشل.
+#
+# البديل الرسمي إن أردته: uses: Scene-Collective/ps4-payload-sdk@v1.0.0
 
 name: build notify
 
@@ -19,16 +25,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build with PS4 Payload SDK
-        uses: Scene-Collective/ps4-payload-sdk@v1
+      - name: Checkout PS4 Payload SDK
+        uses: actions/checkout@v4
         with:
-          app_path: notify
-          build_command: make
+          repository: Scene-Collective/ps4-payload-sdk
+          path: .ps4sdk
 
-      - name: Show what was built
+      - name: Build libPS4
+        run: make -C .ps4sdk/libPS4
+
+      - name: Build payloads
+        run: make -C notify PS4SDK="$GITHUB_WORKSPACE/.ps4sdk/libPS4"
+
+      - name: List results
         run: ls -l notify/*.bin
 
       - name: Upload payloads

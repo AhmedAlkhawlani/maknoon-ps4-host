@@ -22,7 +22,10 @@ notify-v%.o: notify.c
 
 notify-v%.elf: notify-v%.o $(PS4SDK)/crt0.s $(PS4SDK)/libPS4.a
 	$(CC) $(CFLAGS) -T $(PS4SDK)/linker.x -Wl,--gc-sections \
-	      -o $@ $< $(PS4SDK)/crt0.s $(PS4SDK)/libPS4.a
+	      -o $@ $(PS4SDK)/crt0.s notify-v$*.o $(PS4SDK)/libPS4.a
+	@# crt0.s يُمرَّر أولاً عمداً: linker.x يضع *(.text.start) قبل *(.text)،
+	@# وcrt0.s يعرّف _start في .text لا .text.start — فترتيب الربط هو
+	@# ما يضمن أن أول بايت في الـbin هو jmp _main (كما في goldhen.bin).
 
 notify-v%.bin: notify-v%.elf
 	$(OBJCOPY) -O binary $< $@
