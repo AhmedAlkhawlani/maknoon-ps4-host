@@ -26,7 +26,7 @@ if (window.applicationCache && window.applicationCache.status==0){window.locatio
 <hr>
 <br>
 <div id="progress">
-<h1 id="msgs2">Loading Jailbreak... Please Wait</h1>
+<h1 id="msgs2">جارٍ تشغيل الثغرة… انتظر قليلاً</h1>
 </div>
 <div id="menu" style="display: none">
 <h1>بايلودات أساسية</h1>
@@ -232,8 +232,8 @@ function load_binloader(){
         chain.fcall(libKernelBase.add32(OFFSET_lk_pthread_create), pthread, 0x0, payload_loader, payload_buffer);
     }
     chain.run();
-	LoadedMSG = "Bin Loader Launched ...";
-	alert("Waiting for Payload... Send it using the PS4 IP and port 9020");
+	LoadedMSG = "تم تشغيل مُرسِل البايلود…";
+	alert("بانتظار إرسال البايلود على المنفذ 9020…");
 	allset();
 	}
 
@@ -351,147 +351,147 @@ setTimeout(loadScript("netcat.js")
 }
 
 function load_goldhenbeta(){
-LoadedMSG = "GoldHEN v2.4b18.14 Loaded ...";
+LoadedMSG = "تم تفعيل GoldHEN v2.4b18.14 بنجاح! تمتع باللعب";
 PLfile = "goldhen_2.4b18.14.bin";
 __mkNotify = true;
 load_poc();
 }
 
 function load_goldhen23(){
-LoadedMSG = "GoldHEN v2.3 Loaded ...";
+LoadedMSG = "تم تفعيل GoldHEN v2.3 بنجاح! تمتع باللعب";
 PLfile = "goldhen_2.3.bin";
 __mkNotify = true;
 load_poc();
 }
 
 function load_Gdumper(){
-LoadedMSG = "Game-Dumper Loaded ...";
+LoadedMSG = "تم تحميل Game-Dumper بنجاح!";
 PLfile = "dumperG.bin";
 load_poc();
 }
 
 function load_Udumper(){
-LoadedMSG = "Update-Dumper Loaded ...";
+LoadedMSG = "تم تحميل Update-Dumper بنجاح!";
 PLfile = "dumperU.bin";
 load_poc();
 }
 
 function load_SGUdumper(){
-LoadedMSG = "Separate Game and Update Dumper Loaded ...";
+LoadedMSG = "تم تحميل Separate Game and Update Dumper بنجاح!";
 PLfile = "dumperSGU.bin";
 load_poc();
 }
 
 function load_MGUdumper(){
-LoadedMSG = "Merged Game and Update Dumper Loaded ...";
+LoadedMSG = "تم تحميل Merged Game and Update Dumper بنجاح!";
 PLfile = "dumperMGU.bin";
 load_poc();
 }
 
 function load_todex(){
-LoadedMSG = "ToDex Loaded ...";
+LoadedMSG = "تم تحميل ToDex بنجاح!";
 PLfile = "todex.bin";
 load_poc();
 }
 
 function load_ftp(){
-LoadedMSG = "FTP Loaded ..."
+LoadedMSG = "تم تحميل FTP بنجاح!"
 PLfile = "ftp.bin";
 load_poc();
 }
 
 function load_app2usb(){
-LoadedMSG = "App2USB Loaded ..."
+LoadedMSG = "تم تحميل App2USB بنجاح!"
 PLfile = "app2usb.bin";
 load_poc();
 }
 
 function load_dbackup(){
-LoadedMSG = "DB Backup Loaded ..."
+LoadedMSG = "تم تحميل DB Backup بنجاح!"
 PLfile = "backup.bin";
 load_poc();
 }
 
 function load_dbrestore(){
-LoadedMSG = "DB Restore Loaded ..."
+LoadedMSG = "تم تحميل DB Restore بنجاح!"
 PLfile = "restore.bin";
 load_poc();
 }
 
 function load_enablebUpdates(){
-LoadedMSG = "Enable Updates Loaded ..."
+LoadedMSG = "تم تفعيل التحديثات!"
 PLfile = "enable-updates.bin";
 load_poc();
 }
 
 function load_disableUpdates(){
-LoadedMSG = "Disable Updates Loaded ..."
+LoadedMSG = "تم تعطيل التحديثات!"
 PLfile = "disable-updates.bin";
 load_poc();
 }
 
 function load_historyBlocker(){
-LoadedMSG = "History Blocker Loaded ..."
+LoadedMSG = "تم تحميل History Blocker بنجاح!"
 PLfile = "history-blocker.bin";
 load_poc();
 }
 
 function load_kernelDump(){
-LoadedMSG = "Kernel Dumper Loaded ..."
+LoadedMSG = "تم تحميل Kernel Dumper بنجاح!"
 PLfile = "kernel-dumper.bin";
 load_poc();
 }
 
 function load_moduleDump(){
-LoadedMSG = "Module Dumper Loaded ..."
+LoadedMSG = "تم تحميل Module Dumper بنجاح!"
 PLfile = "module-dumper.bin";
 load_poc();
 }
 
 function load_ps4debug(){
-LoadedMSG = "PS4 Debug Loaded ..."
+LoadedMSG = "تم تحميل PS4 Debug بنجاح!"
 PLfile = "ps4debug.bin";
 load_poc();
 }
 
 function load_disbAslr(){
-LoadedMSG = "Disable ASLR Loaded ..."
+LoadedMSG = "تم تحميل Disable ASLR بنجاح!"
 PLfile = "disable-aslr.bin";
 load_poc();
 }
 
 function load_exitidu(){
-LoadedMSG = "Exit IDU Loaded ..."
+LoadedMSG = "تم تحميل Exit IDU بنجاح!"
 PLfile = "exit-idu.bin";
 load_poc();
 }
 
 function load_rifRen(){
-LoadedMSG = "RIF Renamer Loaded ..."
+LoadedMSG = "تم تحميل RIF Renamer بنجاح!"
 PLfile = "rif-renamer.bin";
 load_poc();
 }
 
 function load_permUart(){
-LoadedMSG = "Permanent UART Loaded ..."
+LoadedMSG = "تم تحميل Permanent UART بنجاح!"
 PLfile = "permanent-uart.bin";
 load_poc();
 }
 
 function load_webrte(){
-LoadedMSG = "WebRTE Loaded ..."
+LoadedMSG = "تم تحميل WebRTE بنجاح!"
 PLfile = "webrte.bin";
 load_poc();
 }
 
 function load_toolbox(){
-LoadedMSG = "Orbis-Toolbox Loaded ..."
+LoadedMSG = "تم تحميل Orbis-Toolbox بنجاح!"
 PLfile = "Orbis-Toolbox-900.bin";
 load_poc();
 }
 
 function load_fanthreshold(){
-LoadedMSG="Fan Threshold Loaded ..."
+LoadedMSG="تم تحميل Fan Threshold بنجاح!"
 PLfile = "fan-threshold"+tempC.value+".bin";
 load_poc();
 }
@@ -505,134 +505,134 @@ var MK_CARDS = [
   "../payloads/notify/notify-v5.bin"
 ];
 function load_maknoonCard(){
-msgs.innerHTML = "Loading Maknoon Card... Please Wait"
+msgs.innerHTML = "جارٍ إرسال بطاقة مكنون…"
 LoadedMSG = "بطاقة مكنون — مع تحياتي";
 PLfile = MK_CARDS[Math.floor(Math.random() * MK_CARDS.length)];
 load_poc();
 }
 
 function load_southbridge(){
-LoadedMSG = "Payload Loaded ..."
+LoadedMSG = "تم تحميل Payload بنجاح!"
 PLfile = "southbridge.bin";
 load_poc();
 }
 
 function load_arabicGuy100(){
-LoadedMSG = "Arabic Guy v1.00 Loaded ..."
+LoadedMSG = "تم تحميل Arabic Guy v1.00 بنجاح!"
 PLfile = "arabic-guy100.bin";
 load_poc();
 }
 
 function load_arabicGuy127(){
-LoadedMSG = "Arabic Guy v1.27 Loaded ..."
+LoadedMSG = "تم تحميل Arabic Guy v1.27 بنجاح!"
 PLfile = "arabic-guy127.bin";
 load_poc();
 }
 
 function load_arabicGuy132(){
-LoadedMSG = "Arabic Guy v1.32 Loaded ..."
+LoadedMSG = "تم تحميل Arabic Guy v1.32 بنجاح!"
 PLfile = "arabic-guy132.bin";
 load_poc();
 }
 
 function load_arabicGuy133(){
-LoadedMSG = "Arabic Guy v1.33 Loaded ..."
+LoadedMSG = "تم تحميل Arabic Guy v1.33 بنجاح!"
 PLfile = "arabic-guy133.bin";
 load_poc();
 }
 
 function load_Expulsion(){
-LoadedMSG = "Expulsion v4.0 Loaded ..."
+LoadedMSG = "تم تحميل Expulsion v4.0 بنجاح!"
 PLfile = "Expulsion-V4.0-1.38.bin";
 load_poc();
 }
 
 function load_Lamance(){
-LoadedMSG = "Lamance v0.9 Loaded ..."
+LoadedMSG = "تم تحميل Lamance v0.9 بنجاح!"
 PLfile = "Lamance-v0.9-1.38.bin";
 load_poc();
 }
 
 function load_WildeModz132(){
-LoadedMSG = "WildeModz-1.32 Loaded ..."
+LoadedMSG = "تم تحميل WildeModz-1.32 بنجاح!"
 PLfile = "WildeModz-1.32.bin";
 load_poc();
 }
 
 function load_WildeModz133(){
-LoadedMSG = "WildeModz-1.33 Loaded ..."
+LoadedMSG = "تم تحميل WildeModz-1.33 بنجاح!"
 PLfile = "WildeModz-1.33.bin";
 load_poc();
 }
 
 function load_WildeModz138(){
-LoadedMSG = "WildeModz-1.38 Loaded ..."
+LoadedMSG = "تم تحميل WildeModz-1.38 بنجاح!"
 PLfile = "WildeModz-1.38.bin";
 load_poc();
 }
 
 function load_WildeModz146(){
-LoadedMSG = "WildeModz-1.46 Loaded ..."
+LoadedMSG = "تم تحميل WildeModz-1.46 بنجاح!"
 PLfile = "WildeModz-1.46.bin";
 load_poc();
 }
 
 function load_WildeModz147(){
-LoadedMSG = "WildeModz-1.47 Loaded ..."
+LoadedMSG = "تم تحميل WildeModz-1.47 بنجاح!"
 PLfile = "WildeModz-1.47.bin";
 load_poc();
 }
 
 function load_beefQueef133(){
-LoadedMSG = "Beef Queef Mod v1.33 Loaded ..."
+LoadedMSG = "تم تحميل Beef Queef Mod v1.33 بنجاح!"
 PLfile = "BeefQueefMod-133.bin";
 load_poc();
 }
 
 function load_beefQueef134(){
-LoadedMSG = "Beef Queef Mod v1.34 Loaded ..."
+LoadedMSG = "تم تحميل Beef Queef Mod v1.34 بنجاح!"
 PLfile = "BeefQueefMod-134.bin";
 load_poc();
 }
 
 function load_beefQueef138(){
-LoadedMSG = "Beef Queef Mod v1.38d Loaded ..."
+LoadedMSG = "تم تحميل Beef Queef Mod v1.38d بنجاح!"
 PLfile = "BeefQueefMod-138d.bin";
 load_poc();
 }
 
 function load_beefQueef147(){
-LoadedMSG = "Beef Queef Mod v1.47 Loaded ..."
+LoadedMSG = "تم تحميل Beef Queef Mod v1.47 بنجاح!"
 PLfile = "BeefQueefMod-Unified-147e.bin";
 load_poc();
 }
 
 function load_Oysters100(){
-LoadedMSG = "Oysters Menu v1.00 Loaded ..."
+LoadedMSG = "تم تحميل Oysters Menu v1.00 بنجاح!"
 PLfile = "OystersMenu-v1.00.bin";
 load_poc();
 }
 
 function load_Oysters113(){
-LoadedMSG = "Oysters Menu v1.13 Loaded ..."
+LoadedMSG = "تم تحميل Oysters Menu v1.13 بنجاح!"
 PLfile = "OystersMenu-v1.13.bin";
 load_poc();
 }
 
 function load_Oysters119(){
-LoadedMSG = "Oysters Menu v1.19 Loaded ..."
+LoadedMSG = "تم تحميل Oysters Menu v1.19 بنجاح!"
 PLfile = "OystersMenu-v1.19.bin";
 load_poc();
 }
 
 function load_Oysters124(){
-LoadedMSG = "Oysters Menu v1.24 Loaded ..."
+LoadedMSG = "تم تحميل Oysters Menu v1.24 بنجاح!"
 PLfile = "OystersMenu-v1.24.bin";
 load_poc();
 }
 
 function load_Oysters129(){
-LoadedMSG = "Oysters Menu v1.29 Loaded ..."
+LoadedMSG = "تم تحميل Oysters Menu v1.29 بنجاح!"
 PLfile = "OystersMenu-v1.29.bin";
 load_poc();
 }

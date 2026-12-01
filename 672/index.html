@@ -25,7 +25,7 @@ if (main_ret == 179 || main_ret == 0){
 } 
 else {
 	localStorage.failcount = ++localStorage.failcount;window.failCounter.innerHTML=localStorage.failcount;
-	window.msgs.innerHTML="<h1>Failed to Load! - Restart your Console.</h1>";
+	window.msgs.innerHTML="<h1>تعذّر التحميل! يرجى إعادة تشغيل البلايستيشن والمحاولة مجدداً</h1>";
 	return;
 }
 }
@@ -148,49 +148,49 @@ if (localStorage.failcount == null) localStorage.failcount=0;
 window.failCounter.innerHTML=localStorage.failcount;
 
 function load_jb2(){
-msgs.innerHTML="Loading Jailbreak, Please Wait ...";
+msgs.innerHTML="جارٍ تشغيل الثغرة… انتظر قليلاً";
 LoadedMSG="Jailbreak Completed ✔";
 function loadScript(){getScript("jb2.js",function(){setTimeout(jailbreak2,1500);});}loadScript();
 }
 
 function load_goldhen(){
 msgs.innerHTML="Loading GoldHEN v2.4b18.14 ...";
-LoadedMSG="GoldHEN v2.4b18.14 Loaded ✔";
+LoadedMSG="تم تفعيل GoldHEN v2.4b18.14 بنجاح! تمتع باللعب";
 PLfile="goldhen_2.4b18.14.bin";
 setTimeout(jailbreak,500);
 }
 
 function load_hen(){
 msgs.innerHTML="Loading HEN v2.1.3 ...";
-LoadedMSG="HEN v2.1.3 Loaded ✔";
+LoadedMSG="تم تفعيل HEN v2.1.3 بنجاح!";
 PLfile="pl_hen_2.1.3.bin";
 setTimeout(jailbreak,500);
 }
 
 function load_henb(){
 msgs.innerHTML="Loading HEN v2.1.3 ...";
-LoadedMSG="HEN v2.1.3b Loaded ✔";
+LoadedMSG="تم تفعيل HEN v2.1.3b بنجاح!";
 PLfile="pl_hen_2.1.3b.bin";
 setTimeout(jailbreak,500);
 }
 
 function load_mira(){
 msgs.innerHTML="Loading Mira ...";
-LoadedMSG="Mira Loaded ✔";
+LoadedMSG="تم تحميل Mira بنجاح!";
 PLfile="pl_mira.bin";
 setTimeout(jailbreak,500);
 }
 
 function load_ftp(){
 msgs.innerHTML="Loading FTP ...";
-LoadedMSG="FTP Loaded ✔";
+LoadedMSG="تم تحميل FTP بنجاح!";
 PLfile="pl_FTP.bin";
 loadScript1();
 }
 
 function load_App2usb(){
 msgs.innerHTML="Loading App2usb ...";
-LoadedMSG="App2usb Loaded ✔";
+LoadedMSG="تم تحميل App2usb بنجاح!";
 PLfile="pl_App2usb.bin";
 loadScript1();
 }
@@ -203,161 +203,161 @@ function loadScript(){getScript("pl_loaderBL.js");}loadScript();
 
 function load_dumperG(){
 msgs.innerHTML="Loading Dumper ...";
-LoadedMSG="Dumper Loaded ✔";
+LoadedMSG="تم تحميل Dumper بنجاح!";
 PLfile="pl_DumperG.bin";
 loadScript1();
 }
 
 function load_dumperU(){
 msgs.innerHTML="Loading Dumper ...";
-LoadedMSG="Dumper Loaded ✔";
+LoadedMSG="تم تحميل Dumper بنجاح!";
 PLfile="pl_DumperU.bin";
 loadScript1();
 }
 
 function load_dumperGU(){
 msgs.innerHTML="Loading Dumper ...";
-LoadedMSG="Dumper Loaded ✔";
+LoadedMSG="تم تحميل Dumper بنجاح!";
 PLfile="pl_DumperGU.bin";
 loadScript1();
 }
 
 function load_dumperM(){
 msgs.innerHTML="Loading Dumper ...";
-LoadedMSG="Dumper Loaded ✔";
+LoadedMSG="تم تحميل Dumper بنجاح!";
 PLfile="pl_DumperM.bin";
 loadScript1();
 }
 
 function load_enableUpdates(){
 msgs.innerHTML="Enabling Updates ...";
-LoadedMSG="Enabled Updates ✔";
+LoadedMSG="تم تفعيل التحديثات!";
 PLfile="pl_UpdatesEnable.bin";
 loadScript1();
 }
 
 function load_disableUpdates(){
 msgs.innerHTML="Disabling Updates ...";
-LoadedMSG="Disabled Updates ✔";
+LoadedMSG="تم تعطيل التحديثات!";
 PLfile="pl_UpdatesDisable.bin";
 loadScript1();
 }
 
 function load_DBbackup(){
 msgs2.innerHTML="Loading Database Backup ...";
-LoadedMSG="Database Backup Loaded ✔";
+LoadedMSG="تم تحميل Database Backup بنجاح!";
 PLfile="pl_DBbackup.bin";
 loadScript1();
 }
 
 function load_DBrestore(){
 msgs2.innerHTML="Loading Database Restore ...";
-LoadedMSG="Database Restore Loaded ✔";
+LoadedMSG="تم تحميل Database Restore بنجاح!";
 PLfile="pl_DBrestore.bin";
 loadScript1();
 }
 
 function load_SDbackup(){
 msgs2.innerHTML="Loading Save Data Backup ...";
-LoadedMSG="Save Data Backup Loaded ✔";
+LoadedMSG="تم تحميل Save Data Backup بنجاح!";
 PLfile="pl_SaveDataBackup.bin";
 loadScript1();
 }
 
 function load_SDrestore(){
 msgs2.innerHTML="Loading Save Data Restore ...";
-LoadedMSG="Save Data Restore Loaded ✔";
+LoadedMSG="تم تحميل Save Data Restore بنجاح!";
 PLfile="pl_SaveDataRestore.bin";
 loadScript1();
 }
 
 function load_AvatarBackup(){
 msgs2.innerHTML="Loading Avatar Backup ...";
-LoadedMSG="Avatar Backup Loaded ✔";
+LoadedMSG="تم تحميل Avatar Backup بنجاح!";
 PLfile="pl_LinuxUSB.bin";
 loadScript1();
 }
 
 function load_AvatarRestore(){
 msgs2.innerHTML="Loading Avatar Restore ...";
-LoadedMSG="Avatar Restore Loaded ✔";
+LoadedMSG="تم تحميل Avatar Restore بنجاح!";
 PLfile="pl_AvatarBackup.bin";
 loadScript1();
 }
 
 function load_TrophyBackup(){
 msgs2.innerHTML="Loading Trophy Backup ...";
-LoadedMSG="Trophy Backup Loaded ✔";
+LoadedMSG="تم تحميل Trophy Backup بنجاح!";
 PLfile="pl_TrophyBackup.bin";
 loadScript1();
 }
 
 function load_TrophyRestore(){
 msgs2.innerHTML="Loading Trophy Restore ...";
-LoadedMSG="Trophy Restore Loaded ✔";
+LoadedMSG="تم تحميل Trophy Restore بنجاح!";
 PLfile="pl_TrophyRestore.bin";
 loadScript1();
 }
 
 function load_HDDbackup(){
 msgs2.innerHTML="Loading HDD Upgrade Backup ...";
-LoadedMSG="HDD Upgrade Backup Loaded ✔";
+LoadedMSG="تم تحميل HDD Upgrade Backup بنجاح!";
 PLfile="pl_HDD_Backup.bin";
 loadScript1();
 }
 
 function load_HDDrestore(){
 msgs2.innerHTML="Loading HDD Upgrade Restore ...";
-LoadedMSG="HDD Upgrade Restore Loaded ✔";
+LoadedMSG="تم تحميل HDD Upgrade Restore بنجاح!";
 PLfile="pl_HDD_Restore.bin";
 loadScript1();
 }
 
 function load_CacheBackup(){
 msgs2.innerHTML="Loading Offline Cache Backup ...";
-LoadedMSG="Offline Cache Backup Loaded ✔";
+LoadedMSG="تم تحميل Offline Cache Backup بنجاح!";
 PLfile="pl_OfflineCacheBackup.bin";
 loadScript1();
 }
 
 function load_CacheRestore(){
 msgs2.innerHTML="Loading Offline Cache Restore ...";
-LoadedMSG="Offline Cache Restore Loaded ✔";
+LoadedMSG="تم تحميل Offline Cache Restore بنجاح!";
 PLfile="pl_OfflineCacheRestore.bin";
 loadScript1();
 }
 
 function load_LinuxUSB(){
 msgs.innerHTML="Loading Linux Payload ...";
-LoadedMSG="Linux Payload Loaded ✔";
+LoadedMSG="تم تحميل Linux Payload بنجاح!";
 PLfile="pl_AvatarRestore.bin";
 loadScript1();
 }
 
 function load_LinuxBaikal(){
 msgs.innerHTML="Loading Linux Payload ...";
-LoadedMSG="Linux Payload Loaded ✔";
+LoadedMSG="تم تحميل Linux Payload بنجاح!";
 PLfile="pl_LinuxBaikal.bin";
 loadScript1();
 }
 
 function load_historyBlocker(){
 msgs.innerHTML="Loading History Blocker ...";
-LoadedMSG="History Blocker Loaded ✔";
+LoadedMSG="تم تحميل History Blocker بنجاح!";
 PLfile="pl_HistoryBlocker.bin";
 loadScript1();
 }
 
 function load_webrte(){
 msgs.innerHTML="Loading WebRTE ...";
-LoadedMSG="WebRTE Loaded ✔";
+LoadedMSG="تم تحميل WebRTE بنجاح!";
 PLfile="pl_WebRTE.bin";
 loadScript1();
 }
 
 function load_webact(){
 msgs.innerHTML="Loading Web-Activator ...";
-LoadedMSG="Web-Activator Loaded ✔";
+LoadedMSG="تم تحميل Web-Activator بنجاح!";
 function loadScript(){getScript("pl_loaderWeb.js");}loadScript();
 function loadPLScript(){getScript("payload.js");}loadPLScript();
 }
@@ -367,112 +367,112 @@ function loadScript(){getScript("frontend.js");}loadScript();
 
 function load_ps4debug(){
 msgs.innerHTML="Loading PS4 Debug ...";
-LoadedMSG="PS4 Debug Loaded ✔";
+LoadedMSG="تم تحميل PS4 Debug بنجاح!";
 PLfile="pl_PS4Debug.bin";
 loadScript1();
 }
 
 function load_KernelDumper(){
 msgs.innerHTML="Loading Kernel Dumper ...";
-LoadedMSG="Kernel Dumper Loaded ✔";
+LoadedMSG="تم تحميل Kernel Dumper بنجاح!";
 PLfile="pl_KernelDumper.bin";
 loadScript1();
 }
 
 function load_fwspoof(){
 msgs.innerHTML="Spoofing Firmware ...";
-LoadedMSG="Firmware Spoofed ✔";
+LoadedMSG="تم تزوير إصدار النظام!";
 function loadScript(){getScript("pl_loaderFW.js");}loadScript();
 function loadPLScript(){getScript("pl_FWspoof.js");}loadPLScript();
 }
 
 function load_todex(){
 msgs.innerHTML="Loading ToDex ...";
-LoadedMSG="ToDex Loaded ✔";
+LoadedMSG="تم تحميل ToDex بنجاح!";
 PLfile="pl_ToDex.bin";
 loadScript1();
 }
 
 function load_ArabicGuy100(){
 msgs3.innerHTML="Loading Arabic Guy 1.00 ...";
-LoadedMSG="Arabic Guy 1.00 Loaded ✔";
+LoadedMSG="تم تحميل Arabic Guy 1.00 بنجاح!";
 PLfile="pl_GTA_ArabicGuy100.bin";
 loadScript1();
 }
 
 function load_ArabicGuy127(){
 msgs3.innerHTML="Loading Arabic Guy 1.27 ...";
-LoadedMSG="Arabic Guy 1.27 Loaded ✔";
+LoadedMSG="تم تحميل Arabic Guy 1.27 بنجاح!";
 PLfile="pl_GTA_ArabicGuy127.bin";
 loadScript1();
 }
 
 function load_ArabicGuy132(){
 msgs3.innerHTML="Loading Arabic Guy 1.32 ...";
-LoadedMSG="Arabic Guy 1.32 Loaded ✔";
+LoadedMSG="تم تحميل Arabic Guy 1.32 بنجاح!";
 PLfile="pl_GTA_ArabicGuy132.bin";
 loadScript1();
 }
 
 function load_Lamance(){
 msgs3.innerHTML="Loading Lamance v0.9 ...";
-LoadedMSG="Lamance v0.9 Loaded ✔";
+LoadedMSG="تم تحميل Lamance v0.9 بنجاح!";
 PLfile="pl_GTA_Lamance-v0.9-1.38.bin";
 loadScript1();
 }
 
 function load_WildeModz146(){
 msgs3.innerHTML="Loading WildeModz-1.46 ...";
-LoadedMSG="WildeModz-1.46 Loaded ✔";
+LoadedMSG="تم تحميل WildeModz-1.46 بنجاح!";
 PLfile="WildeModz-1.46.bin";
 loadScript1();
 }
 
 function load_Oysters100(){
 msgs3.innerHTML="Loading Oysters Menu v1.00 ...";
-LoadedMSG="Oysters Menu 1.00 Loaded ✔";
+LoadedMSG="تم تحميل Oysters Menu 1.00 بنجاح!";
 PLfile="OystersMenu-v1.3.8-v1.00.bin";
 loadScript1();
 }
 
 function load_Oysters113(){
 msgs3.innerHTML="Loading Oysters Menu v1.13 ...";
-LoadedMSG="Oysters Menu 1.13 Loaded ✔";
+LoadedMSG="تم تحميل Oysters Menu 1.13 بنجاح!";
 PLfile="OystersMenu-v1.3.8-v1.13.bin";
 loadScript1();
 }
 
 function load_Oysters119(){
 msgs3.innerHTML="Loading Oysters Menu v1.19 ...";
-LoadedMSG="Oysters Menu 1.19 Loaded ✔";
+LoadedMSG="تم تحميل Oysters Menu 1.19 بنجاح!";
 PLfile="OystersMenu-v1.3.8-v1.19.bin";
 loadScript1();
 }
 
 function load_Oysters124(){
 msgs3.innerHTML="Loading Oysters Menu v1.24 ...";
-LoadedMSG="Oysters Menu 1.24 Loaded ✔";
+LoadedMSG="تم تحميل Oysters Menu 1.24 بنجاح!";
 PLfile="OystersMenu-v1.3.8-v1.24.bin";
 loadScript1();
 }
 
 function load_Oysters129(){
 msgs3.innerHTML="Loading Oysters Menu v1.29 ...";
-LoadedMSG="Oysters Menu 1.29 Loaded ✔";
+LoadedMSG="تم تحميل Oysters Menu 1.29 بنجاح!";
 PLfile="OystersMenu-v1.3.8-v1.29.bin";
 loadScript1();
 }
 
 function load_orbistlbox(){
 msgs.innerHTML="Loading Orbis-Toolbox ...";
-LoadedMSG="Orbis-Toolbox Loaded ✔";
+LoadedMSG="تم تحميل Orbis-Toolbox بنجاح!";
 PLfile="pl_Orbis-Toolbox-672.bin";
 loadScript1();
 }
 
 function load_fanthreshold(){
 msgs.innerHTML="Loading Fan Threshold ...";
-LoadedMSG="Fan Threshold Loaded ✔";fanTemp=tempC.value;
+LoadedMSG="تم تحميل Fan Threshold بنجاح!";fanTemp=tempC.value;
 PLfile="pl_FanThresh.js";
 loadScript1();
 }
