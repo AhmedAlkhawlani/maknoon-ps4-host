@@ -399,6 +399,23 @@ body.installing .stage { background-color: #0C0E11; }
   direction: ltr;
 }
 
+.statusline {
+  margin: 2vh auto 0;
+  padding: 10px 16px;
+  max-width: 640px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 11px;
+  background-color: #14171C;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8A8578;
+  text-align: center;
+}
+
+.statusline .good { color: #8FBF83; }
+.statusline .bad { color: #E07A5F; }
+.statusline .log { color: #D4AF37; }
+
 /* ---------- شريط تثبيت الحزمة ---------- */
 .strip {
   margin: 0 0 1.2vh;

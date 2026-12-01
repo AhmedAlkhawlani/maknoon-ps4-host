@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # مفتاح مكنون — g505
-# build=6fe59363
+# build=64aed8c5
 # python3 tools/build_manifest.py
 CACHE:
 app.js
