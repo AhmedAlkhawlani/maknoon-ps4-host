@@ -17,8 +17,13 @@ BINS     := $(patsubst %,notify-v%.bin,$(VARIANTS))
 
 all: $(BINS)
 
-notify-v%.o: notify.c
+notify-v%.o: notify.c icon_png.h
 	$(CC) $(CFLAGS) -DVARIANT=$* -c -o $@ $<
+
+# icon_png.h مولَّد من maknoon_icon.png. إن غيّرت الصورة فأعد التوليد:
+#   python3 tools/gen_icon_h.py
+# (لا نجعله قاعدة تلقائية: بعض الحاويات بلا python3، ونفضّل فشلاً
+#  واضحاً على فشل غامض أثناء البناء.)
 
 notify-v%.elf: notify-v%.o $(PS4SDK)/crt0.s $(PS4SDK)/libPS4.a
 	$(CC) $(CFLAGS) -T $(PS4SDK)/linker.x -Wl,--gc-sections \

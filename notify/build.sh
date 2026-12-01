@@ -24,9 +24,17 @@ cat <<'MSG'
      cd notify && make
 
 بعد الحصول على الملفات:
-   - ضعها في:  gold/payloads/notify-v1.bin … notify-v5.bin
-   - أعد توليد الكاش:   python3 gold/tools/build_manifests.py
-   - اربطها في gold/assets/catalog.js كـ "post" بعد GoldHEN.
+   - ضعها في:  payloads/notify/notify-v1.bin … notify-v5.bin
+   - انسخها أيضاً إلى:  672/notify-v1.bin … notify-v5.bin
+   - أعد توليد كاش 672:  python3 672/tools/build_manifest.py
+   أو نفّذ الأمر الواحد الذي يفعل الثلاثة:
+     sh notify/tools/publish.sh
+
+ملاحظة عن الأيقونة:
+   الصورة مدموجة داخل البايلود نفسه (icon_png.h)، والبـايلود يكتبها
+   على الجهاز في /user/data/maknoon_icon.png ثم يمرّر مسارها.
+   فلا تحتاج نسخ أي ملف صورة إلى الكونسول.
+   إن غيّرت maknoon_icon.png فأعد التوليد: python3 notify/tools/gen_icon_h.py
 
 اختبر واحداً منها أولاً على بايلود منفصل قبل أي ربط تلقائي.
 MSG
