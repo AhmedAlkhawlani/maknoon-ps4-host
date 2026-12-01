@@ -64,6 +64,22 @@ a { color: #D4AF37; text-decoration: none; }
   margin: 0 auto;
 }
 
+/* أثناء التثبيت: واجهة الحدّ الأدنى — العنوان والlead والتذييل فقط.
+   الأزرار والبطاقة والشريط العلوي تظهر بعد إعادة فتح المتصفح. */
+body.installing .top,
+body.installing .fwcard,
+body.installing .quote-wrap,
+body.installing #mkRun,
+body.installing #mkBar { display: none; }
+
+body.installing .hero { padding-top: 4vh; }
+
+/* على الشاشات القصيرة نُخفي المقدّمة في الوحدة العادية،
+   لكن حالة التثبيت تُبقيها — هي النص الوحيد الذي يشرح الصفحة. */
+body.installing .lead { display: block; }
+
+body.installing .stage { background-color: #0C0E11; }
+
 /* ---------- الشريط العلوي ---------- */
 .top {
   padding: 0 0 1.4vh;

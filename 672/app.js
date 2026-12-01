@@ -116,6 +116,8 @@
   function showRun() {
     var r = $("mkRun");
     if (r) { r.style.display = "block"; }
+    /* حالة التثبيت انتهت: نُظهر الواجهة كاملة. */
+    if (document.body) { document.body.className = ""; }
   }
 
   function wireCache() {
