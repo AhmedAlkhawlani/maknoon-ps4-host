@@ -46,24 +46,29 @@
         <span class="fwcard__note">هذه الصفحة لا تعمل إلا على 6.72</span>
       </div>
 
-      <div class="sec">
-        <h2 class="sec__title">التشغيل</h2>
-        <button class="item item--gold" id="mkGoldhen" type="button">GoldHEN v2.4b18.14</button>
-        <button class="item" id="mkCard" type="button">&#9819; بطاقة مكنون</button>
+      <!-- قسم التشغيل يظهر بعد أن يستقرّ الكاش: لا نعرض أزراراً
+           وصفحتنا ما زالت تُنزّل حزمتها. -->
+      <div id="mkRun" style="display:none">
+
+        <div class="sec">
+          <h2 class="sec__title">التشغيل</h2>
+          <button class="item item--gold" id="mkGoldhen" type="button">GoldHEN v2.4b18.14</button>
+          <button class="item" id="mkCard" type="button">&#9819; بطاقة مكنون</button>
+        </div>
+
+        <div class="auto" id="mkAuto">
+          <span class="auto__tick">&#10003;</span>
+          <span class="auto__txt" id="mkAutoText">يبدأ التفعيل تلقائياً بعد <b>5</b> ثوانٍ</span>
+          <button class="auto__x" id="mkAutoCancel" type="button">إلغاء</button>
+        </div>
+
+        <div class="sec sec--links">
+          <a class="btn btn--ghost" href="classic.html">الصفحة الكلاسيكية</a>
+        </div>
+
       </div>
 
-      <div class="auto" id="mkAuto">
-        <span class="auto__tick">&#10003;</span>
-        <span class="auto__txt" id="mkAutoText">يبدأ التفعيل تلقائياً بعد <b>5</b> ثوانٍ</span>
-        <button class="auto__x" id="mkAutoCancel" type="button">إلغاء</button>
-      </div>
-
-      <div class="sec">
-        <a class="btn btn--ghost" href="install.html">تثبيت الحزمة للعمل بلا إنترنت</a>
-        <a class="btn btn--ghost" href="classic.html">الصفحة الكلاسيكية</a>
-      </div>
-
-      <div class="bar" id="mkBar">جارٍ قراءة الجهاز…</div>
+      <div class="bar" id="mkBar"></div>
       <div class="eng-msg" id="msgs"></div>
 
       <p class="fs-hint" id="mkFsHint">
@@ -71,8 +76,8 @@
       </p>
 
       <div class="foot">
-        <span class="credit">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
-        <span class="credit">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
+        <span class="credit credit--main">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
+        <span class="credit credit--phone">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
       </div>
 
     </div>

@@ -113,12 +113,17 @@
     if (f && pct !== null && pct !== undefined) { f.style.width = Math.max(0, Math.min(100, pct)) + "%"; }
   }
 
+  function showRun() {
+    var r = $("mkRun");
+    if (r) { r.style.display = "block"; }
+  }
+
   function wireCache() {
     var app = window.applicationCache;
-    if (!app) { cacheSettled = true; return; }
+    if (!app) { cacheSettled = true; showRun(); return; }
 
-    /* مثبّتة سلفاً؟ لا شريط ولا انتظار. */
-    if (app.status === 1 || app.status === 4) { cacheSettled = true; return; }
+    /* مثبّتة سلفاً؟ لا شريط ولا انتظار — وأزرار التشغيل تظهر فوراً. */
+    if (app.status === 1 || app.status === 4) { cacheSettled = true; showRun(); return; }
 
     strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
 
@@ -130,6 +135,7 @@
     app.addEventListener("cached", function () {
       strip(true, '<span class="good">تم تثبيت الحزمة — تعمل الآن بلا إنترنت.</span>', 100, "strip--done");
       cacheSettled = true;
+      showRun();
       tryAuto();
       setTimeout(function () { strip(false); }, 6000);
     }, false);
@@ -137,12 +143,14 @@
     app.addEventListener("noupdate", function () {
       strip(false);
       cacheSettled = true;
+      showRun();
       tryAuto();
     }, false);
 
     app.addEventListener("updateready", function () {
       strip(true, '<span class="good">حُدِّثت الحزمة — أعد فتح الصفحة لتطبيقها.</span>', 100, "strip--done");
       cacheSettled = true;
+      showRun();
       tryAuto();
       setTimeout(function () { strip(false); }, 8000);
     }, false);
@@ -151,6 +159,7 @@
       strip(true, '<span class="bad">تعذّر تثبيت الحزمة.</span> ' +
         '<a href="install.html">افتح صفحة التثبيت</a> لتشخيص السبب.', 0, "strip--bad");
       cacheSettled = true;
+      showRun();
       tryAuto();
     }, false);
   }
@@ -234,7 +243,6 @@
     autoDone = true;
 
     if (!state.isPS4) {
-      setBar("وضع المعاينة على الحاسوب — الواجهة تعمل، والاستغلال يحتاج البلايستيشن.");
       return;
     }
     if (state.fw !== "6.72") {
@@ -383,7 +391,7 @@
       return;
     }
     if (!state.isPS4) {
-      setBar("وضع المعاينة على الحاسوب — الاستغلال لا يعمل خارج البلايستيشن.");
+      setBar("الاستغلال يعمل على البلايستيشن فقط.");
       return;
     }
     if (typeof window.jailbreak !== "function") {
@@ -506,6 +514,7 @@
     setTimeout(function () {
       cacheSettled = true;
       probeSettled = true;
+      showRun();
       tryAuto();
     }, 12000);
   }
