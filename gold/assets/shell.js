@@ -13,16 +13,6 @@
   var CAT = window.MK_CATALOG || { targets: [] };
   var MK = window.MK = {};
 
-  var QUOTES = [
-    "«لا تجعل الألعاب تلهيك عن الصلاة»",
-    "«الصلاة أولى، واللعبة تُستأنف»",
-    "«خذ من اللعب ما يريحك، ولا تأخذ منه ما يُلهيك»",
-    "«اذكر الله قبل أن تبدأ، واشكره إذا انتهيت»",
-    "«راحة القلب في الصلاة، لا في الشاشة»",
-    "«العب بقدر، واذكر بلا حد»",
-    "«وقت الصلاة لا يُعوَّض»"
-  ];
-
   var state = { fw: null, target: null, engine: "idle", pending: null, isPS4: false };
 
   function $(id) { return document.getElementById(id); }
@@ -469,17 +459,6 @@
     toastTimer = setTimeout(hideToast, 9000);
   }
 
-  /* ---------- العبارات ---------- */
-  function startQuotes() {
-    var q = $("mkQuote");
-    if (!q) { return; }
-    var i = 0;
-    setInterval(function () {
-      i = (i + 1) % QUOTES.length;
-      q.innerHTML = QUOTES[i];
-    }, 7000);
-  }
-
   /* ---------- الإقلاع ---------- */
   function boot() {
     state.fw = detectFirmware();
@@ -498,7 +477,6 @@
     renderCards();
     renderPayloads();
     renderStatus();
-    startQuotes();
     wireCache();
     setInterval(renderStatus, 1500);
 

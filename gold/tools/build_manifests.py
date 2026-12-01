@@ -55,7 +55,8 @@ def collect(catalog):
                 "assets/shell.js",
                 "assets/catalog.js",
                 "assets/brand/mark.svg",
-                "assets/brand/favicon.svg"):
+                "assets/brand/favicon.svg",
+                "../brand/quotes.js"):
         items.add(os.path.normpath(os.path.join(GOLD, rel)))
 
     # 2) كل ما يشير إليه CSS (الخطوط)

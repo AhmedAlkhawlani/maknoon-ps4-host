@@ -67,6 +67,7 @@ index.html
 ../brand/fonts/plex-ar-500.woff2
 ../brand/fonts/plex-ar-600.woff2
 ../brand/fonts/plex-ar-700.woff2
+../brand/quotes.js
 ../g2all/700/alert.js
 ../g2all/700/config.js
 ../g2all/700/kpatch/700.elf

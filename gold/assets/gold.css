@@ -281,13 +281,42 @@ a { color: #D4AF37; text-decoration: none; }
 
 .g-credit { display: block; }
 
+.g-quote-wrap {
+  margin: 18px auto 0;
+  max-width: 640px;
+  padding: 0 16px;
+}
+
+.g-quote-wrap::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background-color: rgba(212, 175, 55, .38);
+}
+
+/* على شاشة التلفزيون أطول عبارة (46 حرفاً) تشغل سطراً واحداً،
+   فالارتفاع يطابق النص الفعلي بلا فراغ ميّت. وعلى الشاشات الضيقة
+   نحجز سطرين مسبقاً حتى لا تقفز البطاقات عند كل تبديل. */
 .g-quote {
-  margin: 12px auto 0;
-  max-width: 620px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #D4AF37;
+  display: table;
+  width: 100%;
+  min-height: 1.95em;
+  margin: 0;
+  font-size: 15px;
+  -webkit-transition: opacity .25s ease;
+  transition: opacity .25s ease;
+}
+
+.g-quote > span {
+  display: table-cell;
+  vertical-align: middle;
   text-align: center;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.95;
+  color: #D4AF37;
 }
 
 .g-hide { display: none; }
@@ -422,11 +451,22 @@ a { color: #D4AF37; text-decoration: none; }
 @media (min-width: 1500px) {
   .g-wrap { max-width: 1290px; }
   .g-title { font-size: 48px; }
+  .g-mark { width: 52px; height: 52px; }
+  .g-quote { font-size: 17px; }
+  .g-toast { width: 384px; }
+  .g-toast__mark { width: 44px; height: 44px; margin-left: 12px; }
+  .g-toast__body { margin-right: 58px; }
+  .g-toast__name { font-size: 15px; }
+  .g-toast__phone { font-size: 15px; }
   .g-card { width: 296px; min-height: 176px; }
   .g-card__fw { font-size: 34px; }
   .g-item { width: 292px; height: 58px; line-height: 56px; font-size: 15px; }
   .g-btn { height: 54px; line-height: 52px; font-size: 16px; }
   .g-bar { font-size: 14px; }
+}
+
+@media (max-width: 520px) {
+  .g-quote { min-height: 3.9em; }
 }
 
 @media (max-width: 560px) {
