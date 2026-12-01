@@ -122,10 +122,36 @@
           try { window.jailbreak(); done(label); } catch (e) { setBar("فشل المحرّك: " + e); }
         });
       }
+    },
+    /* ---- 7.00 — 14.02 : سلاسل g2all تُشغّل نفسها، فلا قائمة بايلودات ---- */
+    "chain": {
+      label: "multi",
+      run: function (eng, fw, done) {
+        var ch = pickChain(eng, fw);
+        if (!ch) { setBar("لا توجد سلسلة معروفة لهذا الإصدار."); return; }
+        var s = document.createElement("script");
+        if (ch.module) { s.type = "module"; }
+        s.src = ch.src;
+        s.onerror = function () { setBar("تعذّر تحميل السلسلة: <b>" + ch.src + "</b>"); };
+        s.onload = function () {
+          setBar('<span class="g-log">' + ch.label + "</span> — السلسلة تعمل.");
+          if (ch.after && typeof window[ch.after] === "function") {
+            setTimeout(function () { try { window[ch.after](); } catch (e) { } }, 500);
+          }
+        };
+        document.head.appendChild(s);
+        done(ch.label);
+      }
     }
   };
 
-  /* ---------- أدوات ---------- */
+  function pickChain(eng, fw) {
+    var list = eng.chains || [];
+    for (var i = 0; i < list.length; i++) {
+      if (fw !== null && fw >= list[i].min && fw <= list[i].max) { return list[i]; }
+    }
+    return list.length ? list[0] : null;
+  }
   function loadSeq(list, done) {
     var i = 0;
     function next() {
@@ -246,6 +272,24 @@
       return;
     }
 
+    if (t.engine.mode === "chain") {
+      var ch = pickChain(t.engine, state.fw);
+      host.innerHTML =
+        '<div class="g-sec">' +
+        '<h2 class="g-sec__title">السلسلة المناسبة</h2>' +
+        '<p class="g-lead">' +
+        (ch ? '<span dir="ltr">' + ch.label + "</span> · " + ch.src.split("/").pop()
+            : "لا سلسلة معروفة لهذا الإصدار") +
+        "</p>" +
+        '<button class="g-btn g-btn--gold" id="mkChain">تشغيل السلسلة</button>' +
+        '<a class="g-btn" href="' + t.engine.fallback + '">المحرّك الكلاسيكي</a>' +
+        '<div class="g-bar" style="text-align:center">سلاسل 7.00 — 14.02 تُحمّل GoldHEN بنفسها، فلا قائمة بايلودات منفصلة.</div>' +
+        "</div>";
+      var cb = $("mkChain");
+      if (cb) { cb.onclick = runChain; }
+      return;
+    }
+
     var oneshot = t.engine.mode === "oneshot";
     var html = "";
     for (var g = 0; g < t.groups.length; g++) {
@@ -351,6 +395,18 @@
     ad.send(t.engine, file, label, function (l) {
       setBar('<span class="g-log">' + l + "</span> — أُرسل إلى النواة.");
     });
+  }
+
+  function runChain() {
+    var t = state.target;
+    if (!t || t.engine.mode !== "chain") { return; }
+    if (!state.isPS4) { setBar("وضع المعاينة على الحاسوب — الاستغلال لا يعمل خارج الجهاز."); return; }
+    var ad = ADAPTERS["chain"];
+    if (!ad) { setBar("لا يوجد محوّل سلاسل."); return; }
+    var ch = pickChain(t.engine, state.fw);
+    if (!ch) { setBar("لا سلسلة معروفة لهذا الإصدار."); return; }
+    setBar("أشغّل سلسلة <b>" + ch.label + "</b>… لا تلمس الصفحة.");
+    ad.run(t.engine, state.fw, function () { });
   }
 
   /* ---------- الكاش ---------- */

@@ -216,6 +216,20 @@ def audit(con):
         if u not in cached:
             missing.append(u)
 
+    # شبكة استيرادات الوحدات: أي import نسبي داخل أي سكربت مكاش يجب أن يكون مكاشاً،
+    # وإلا انكسرت السلسلة أوفلاين عند أول سطر استيراد.
+    import_re = re.compile(r"""from\s+["'](\.[^"']+)["']""")
+    js_urls = [u for u in cached if u.endswith(".js")]
+    imports = 0
+    for u in js_urls:
+        for ref in import_re.findall(body(u) or ""):
+            imports += 1
+            target = _resolve(u, ref)
+            if target and target not in cached:
+                missing.append(target)
+
+    print("  تدقيق الاستيرادات: %d سكربتاً · %d استيراداً" % (len(js_urls), imports))
+
     print("  تدقيق الأصول: %d مطلوباً · %d مفقود" % (len(set(need)), len(set(missing))))
     for u in sorted(set(missing))[:10]:
         print("    ✗ %s" % u)

@@ -62,10 +62,22 @@ def collect(catalog):
     for u in css_urls(os.path.join(GOLD, "assets", "gold.css")):
         items.add(u)
 
-    # 3) سكربتات المحرّك وبايلودات كل هدف يُشغَّل من الواجهة (native أو oneshot)
+    # 3) سكربتات المحرّك وبايلودات كل هدف يُشغَّل من الواجهة
     for t in catalog.get("targets", []):
         eng = t.get("engine", {})
-        if eng.get("mode") not in ("native", "oneshot"):
+        mode = eng.get("mode")
+
+        if mode == "chain":
+            # وحدات السلسلة تستورد بعضها نسبياً، فنأخذ الشجرة كاملة
+            # وإلا فشل التحميل أوفلاين عند أول import.
+            for ch in eng.get("chains", []):
+                src = os.path.normpath(os.path.join(GOLD, ch["src"]))
+                for dirpath, _dirnames, filenames in os.walk(os.path.dirname(src)):
+                    for f in filenames:
+                        items.add(os.path.join(dirpath, f))
+            continue
+
+        if mode not in ("native", "oneshot"):
             continue
         for s in eng.get("scripts", []):
             items.add(os.path.normpath(os.path.join(GOLD, s)))

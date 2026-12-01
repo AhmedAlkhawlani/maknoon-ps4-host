@@ -141,14 +141,20 @@ var MK_CATALOG = {
     },
     {
       "id": "multi",
-      "label": "10 — 14",
-      "min": 10.00,
+      "label": "7 — 14",
+      "min": 7.00,
       "max": 14.02,
+      "note": "سلاسل 7.00 حتى 14.02 — تُختار تلقائياً",
       "engine": {
-        "mode": "handoff",
-        "page": "../g2all/index.html"
-      },
-      "note": "اختيار تلقائي بين سلاسل 10.00 — 14.02"
+        "mode": "chain",
+        "fallback": "../g2all/index.html",
+        "chains": [
+          { "min": 7.00, "max": 8.52, "label": "7.00 — 8.52", "src": "../g2all/700/alert.js", "module": true },
+          { "min": 10.00, "max": 11.02, "label": "10.00 — 11.02", "src": "../g2all/css/main.js", "module": false, "after": "doJb" },
+          { "min": 11.50, "max": 11.52, "label": "11.50 — 11.52", "src": "../g2all/slopkit/chain_lapse.js", "module": true },
+          { "min": 12.00, "max": 14.02, "label": "12.00 — 14.02", "src": "../g2all/slopkit/jb.js", "module": true }
+        ]
+      }
     }
   ]
 };
