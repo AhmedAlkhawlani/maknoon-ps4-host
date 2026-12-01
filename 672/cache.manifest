@@ -1,8 +1,8 @@
 CACHE MANIFEST
 # مفتاح مكنون — PS4 6.72 · حزمة مستقلة
-# build=4158423b
+# build=e9c02ecc
 # لا تُحرّره بيدك: python3 672/tools/build_manifest.py
-# جذر واحد · بلا مسارات خارجة · 20 ملفاً · 1.78 MB
+# جذر واحد · بلا مسارات خارجة · 20 ملفاً · 1.79 MB
 
 CACHE:
 index.html
