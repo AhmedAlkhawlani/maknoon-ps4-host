@@ -155,6 +155,21 @@
     if (b) { b.className = on ? "item item--gold item--busy" : "item item--gold"; }
   }
 
+  /* انتظار حقيقي حتى يصبح GoldHEN متاحاً على المنفذ 9090، لا مجرد مؤقت:
+     سلاسل 7—14 تأخذ أوقاتاً مختلفة بحسب الإصدار والسلسلة. */
+  function waitForHen(cb, n) {
+    if (n > 30 || !state.isPS4) { cb(false); return; }
+    var s = document.createElement("script");
+    var t = setTimeout(function () {
+      s.onload = s.onerror = null;
+      waitForHen(cb, n + 1);
+    }, 1000);
+    s.onload = function () { clearTimeout(t); cb(true); };
+    s.onerror = function () { clearTimeout(t); waitForHen(cb, n + 1); };
+    s.src = "http://127.0.0.1:9090/?mk=" + n;
+    document.head.appendChild(s);
+  }
+
   function done(isCard) {
     state.busy = false;
     if (isCard) {
@@ -165,14 +180,17 @@
     state.done = true; state.hen = true; busyOn(false);
     bar('<span class="good">نجحت السلسلة.</span> أُرسل GoldHEN إلى النواة — انتظر ثوانٍ.');
     setTimeout(function () {
-      if (AUTO_CARD && !state.notified) {
-        state.notified = true;
-        bar('<span class="good">تم التفعيل.</span> أُرسل إشعار مكنون…');
-        runCard(true);
-      } else {
-        bar('<span class="good">تم التفعيل.</span> الجهاز مفتوح — يمكنك الآن تشغيل ألعابك.');
-        announce(CFG.label);
-      }
+      waitForHen(function (ok) {
+        if (AUTO_CARD && !state.notified) {
+          state.notified = true;
+          bar('<span class="good">تم التفعيل.</span> ' +
+              (ok ? "أُرسل إشعار مكنون…" : "أُرسل الإشعار بعد مهلة التأكّد…"));
+          runCard(true);
+        } else {
+          bar('<span class="good">تم التفعيل.</span> الجهاز مفتوح — يمكنك الآن تشغيل ألعابك.');
+          announce(CFG.label);
+        }
+      }, 0);
     }, 4200);
   }
 
@@ -184,7 +202,12 @@
       return;
     }
     busyOn(false);
-    bar('<span class="bad">تعذّرت السلسلة.</span> أعد تشغيل البلايستيشن ثم جرّب — لا تكرّر الضغط الآن.');
+    if (window.MK_NOTE) {
+      bar('<span class="bad">' + window.MK_NOTE + '</span>');
+      window.MK_NOTE = "";
+    } else {
+      bar('<span class="bad">تعذّرت السلسلة.</span> أعد تشغيل البلايستيشن ثم جرّب — لا تكرّر الضغط الآن.');
+    }
   }
 
   function send(file, label, isCard) {

@@ -43,7 +43,9 @@ VERSIONS = {
         "file": "",
         "classic": "../g2all/index.html",
         "engine": [],
-        "copy": [("g2all/700", "700"), ("g2all/css", "css"), ("g2all/slopkit", "slopkit")],
+        "copy": [("g2all/700", "700"), ("g2all/900", "900"),
+                 ("g2all/505", "505"), ("g2all/css", "css"),
+                 ("g2all/slopkit", "slopkit")],
     },
 }
 
@@ -150,14 +152,39 @@ ENGINE_MULTI = r'''/* 7.00 — 14.02 — السلاسل تُشغّل GoldHEN ب�
 (function (w) {
   w.MK_INIT = function (done) { done(); };
   w.MK_SEND = function (file, label, done) {
+    /* بطاقة مكنون: سلاسل g2all لا تقرأ PLfile، فنرسل البايلود
+       إلى binloader الخاص بـ GoldHEN على المنفذ 9090 بعد تفعيله. */
+    if (file && file.indexOf("notify-") === 0) {
+      var r = new XMLHttpRequest();
+      r.responseType = "arraybuffer";
+      r.open("GET", file, true);
+      r.onload = function () {
+        var p = new XMLHttpRequest();
+        p.open("POST", "http://127.0.0.1:9090/", true);
+        p.setRequestHeader("Content-Type", "application/octet-stream");
+        p.onload = function () { done(true); };
+        p.onerror = function () { done(false); };
+        try { p.send(r.response); } catch (e) { done(false); }
+      };
+      r.onerror = function () { done(false); };
+      r.send();
+      return;
+    }
     var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
     var fw = m ? parseFloat(m[1]) : 0;
     var src = null, mod = false, after = null;
-    if (fw >= 7.00 && fw <= 8.52) { src = "700/alert.js"; mod = true; }
+    if (fw == 5.05 || fw == 5.07) { src = "505/exploit.js"; }
+    else if (fw >= 7.00 && fw <= 8.52) { src = "700/alert.js"; mod = true; }
+    else if (fw >= 9.00 && fw <= 9.60) { src = "900/alert.js"; mod = true; }
     else if (fw >= 10.00 && fw <= 11.02) { src = "css/main.js"; after = "doJb"; }
     else if (fw >= 11.50 && fw <= 11.52) { src = "slopkit/chain_lapse.js"; mod = true; }
     else if (fw >= 12.00 && fw <= 14.02) { src = "slopkit/jb.js"; mod = true; }
-    if (!src) { done(false); return; }
+    if (!src) {
+      w.MK_NOTE = (fw == 6.72)
+        ? "إصدار 6.72 له صفحته الذهبية الخاصة — ارجع إلى البوابة واختر 6.72."
+        : "الإصدار " + fw + " غير مدعوم في هذه السلسلة.";
+      done(false); return;
+    }
     var s = document.createElement("script");
     if (mod) { s.type = "module"; }
     s.src = src;
@@ -281,15 +308,10 @@ def build(name, cfg):
     files += [cfg["file"]] if cfg["file"] else []
     files += CARDS
     if name == "gmulti":
-        for root, _dirs, filenames in os.walk(os.path.join(dst, "700")):
-            for f in filenames:
-                files.append(os.path.relpath(os.path.join(root, f), dst))
-        for root, _dirs, filenames in os.walk(os.path.join(dst, "css")):
-            for f in filenames:
-                files.append(os.path.relpath(os.path.join(root, f), dst))
-        for root, _dirs, filenames in os.walk(os.path.join(dst, "slopkit")):
-            for f in filenames:
-                files.append(os.path.relpath(os.path.join(root, f), dst))
+        for tree in ("700", "900", "505", "css", "slopkit"):
+            for root, _dirs, filenames in os.walk(os.path.join(dst, tree)):
+                for f in filenames:
+                    files.append(os.path.relpath(os.path.join(root, f), dst))
     files = sorted(set(f for f in files if f and os.path.isfile(os.path.join(dst, f))))
 
     open(os.path.join(dst, "tools", "build_manifest.py"), "w", encoding="utf-8").write(
