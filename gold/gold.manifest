@@ -1,0 +1,47 @@
+CACHE MANIFEST
+# مفتاح مكنون — الإصدار الذهبي · مولّد آلياً
+# لا تُحرّره بيدك: عدّل assets/catalog.js ثم أعد التوليد.
+# gold/tools/build_manifests.py · v1.0.0 · 2026-12-01
+#
+CACHE:
+assets/brand/favicon.svg
+assets/brand/mark.svg
+assets/catalog.js
+assets/gold.css
+assets/shell.js
+index.html
+../900v3/Orbis-Toolbox-900.bin
+../900v3/app2usb.bin
+../900v3/backup.bin
+../900v3/disable-aslr.bin
+../900v3/disable-updates.bin
+../900v3/dumper.bin
+../900v3/enable-updates.bin
+../900v3/exit-idu.bin
+../900v3/fan-threshold50.bin
+../900v3/fan-threshold60.bin
+../900v3/fan-threshold70.bin
+../900v3/ftp.bin
+../900v3/goldhen_2.3.bin
+../900v3/goldhen_2.4b18.14.bin
+../900v3/history-blocker.bin
+../900v3/int64.js
+../900v3/kernel-dumper.bin
+../900v3/kexploit.js
+../900v3/module-dumper.bin
+../900v3/permanent-uart.bin
+../900v3/ps4debug.bin
+../900v3/restore.bin
+../900v3/rif-renamer.bin
+../900v3/rop.js
+../900v3/southbridge.bin
+../900v3/todex.bin
+../900v3/webkit.js
+../900v3/webrte.bin
+../brand/fonts/plex-ar-400.woff2
+../brand/fonts/plex-ar-500.woff2
+../brand/fonts/plex-ar-600.woff2
+../brand/fonts/plex-ar-700.woff2
+
+NETWORK:
+*
