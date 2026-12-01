@@ -1,19 +1,21 @@
 CACHE MANIFEST
-# مِفتاح مكنون — الجذر · v3 · 2026-12-01
-# بوابة الجذر + الصفحة الكلاسيكية + هوية مكنون.
-# الإصدار الذهبي له كاشه المستقل في gold/gold.manifest، فلا تعارض.
-#
+# مفتاح مكنون — بوابة الجذر · أزرار الإصدارات
+# build=75390d2d
+# لا تُحرّره بيدك: python3 tools/build_hub_manifest.py
+# جذر واحد · بلا مسارات خارجة · 11 ملفاً · 0.17 MB
+
 CACHE:
 index.html
 classic.html
+hub.css
 style.css
 brand/maknoon-mark.svg
 brand/maknoon-favicon.svg
+brand/quotes.js
 brand/fonts/plex-ar-400.woff2
 brand/fonts/plex-ar-500.woff2
 brand/fonts/plex-ar-600.woff2
 brand/fonts/plex-ar-700.woff2
-brand/quotes.js
 
 NETWORK:
 *

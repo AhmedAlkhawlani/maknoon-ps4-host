@@ -4,158 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مِفتاح مكنون — PS4 Exploit Host</title>
-<meta name="description" content="مضيف استغلال PS4 — اختر الإصدار الذهبي أو الكلاسيكي. يعمل من جهازك بلا إنترنت بعد التثبيت.">
+<meta name="description" content="مضيف استغلال PS4 — اختر إصدار جهازك بضغطة واحدة. كل إصدار صفحة مستقلة وكاش مستقل.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="brand/maknoon-favicon.svg">
-<style>
-@font-face { font-family: 'PlexAr'; src: url('brand/fonts/plex-ar-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'PlexAr'; src: url('brand/fonts/plex-ar-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-
-html {
-  background-color: #07090D;
-  background-image:
-    radial-gradient(560px 420px at 92% 4%, rgba(212, 175, 55, .10), transparent 62%),
-    radial-gradient(520px 400px at 6% 96%, rgba(0, 229, 255, .09), transparent 62%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: #E9F1F8;
-  direction: rtl;
-  text-align: center;
-  font-family: 'PlexAr', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-text-size-adjust: 100%;
-}
-body { margin: 0; padding: 0 18px 40px; }
-* { box-sizing: border-box; }
-a { text-decoration: none; }
-::-webkit-scrollbar { width: 0; height: 0; }
-
-.wrap { max-width: 860px; margin: 0 auto; }
-
-.head { padding: 46px 0 6px; }
-.mark { width: 76px; height: 76px; display: block; margin: 0 auto 14px; border: 0; }
-.kicker { font-size: 10px; font-weight: 700; color: #00E5FF; letter-spacing: .34em; direction: ltr; text-transform: uppercase; }
-.title { margin: 10px 0 0; font-size: 42px; font-weight: 700; line-height: 1.15; color: #E9F1F8; }
-.lead { margin: 12px auto 0; max-width: 520px; font-size: 14.5px; color: #93A2B4; line-height: 1.85; }
-
-.doors { margin: 34px 0 0; text-align: center; }
-
-.door {
-  display: inline-block;
-  width: 46%;
-  max-width: 372px;
-  min-height: 226px;
-  margin: 8px;
-  padding: 26px 22px 22px;
-  vertical-align: top;
-  border-radius: 16px;
-  background-color: #0C1219;
-  text-align: center;
-  color: #E9F1F8;
-}
-
-.door--gold { border: 1px solid rgba(212, 175, 55, .55); }
-.door--gold:hover { border-color: #D4AF37; background-color: #12161C; }
-.door--classic { border: 1px solid rgba(0, 229, 255, .28); }
-.door--classic:hover { border-color: rgba(0, 229, 255, .65); background-color: #101821; }
-
-.door__tag {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 2px 11px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  direction: ltr;
-}
-.door--gold .door__tag { color: #D4AF37; border: 1px solid rgba(212, 175, 55, .45); }
-.door--classic .door__tag { color: #00E5FF; border: 1px solid rgba(0, 229, 255, .3); }
-
-.door__name { display: block; font-size: 23px; font-weight: 700; line-height: 1.3; }
-.door__desc { display: block; margin-top: 10px; font-size: 13px; line-height: 1.85; color: #93A2B4; }
-
-.door__go {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 9px 26px;
-  border-radius: 9px;
-  font-size: 13.5px;
-  font-weight: 700;
-}
-.door--gold .door__go { background-color: #D4AF37; color: #0C0E11; }
-.door--classic .door__go { background-color: #00E5FF; color: #04121A; }
-
-.note { margin: 26px auto 0; max-width: 620px; font-size: 12px; line-height: 1.95; color: #5D6B7C; }
-
-.foot { margin: 26px auto 0; font-size: 11.5px; line-height: 2; color: #5D6B7C; max-width: 760px; }
-.foot a { color: #93A2B4; }
-.credit { display: block; }
-
-@media (max-width: 720px) {
-  .title { font-size: 32px; }
-  .door { width: 100%; max-width: none; margin: 6px 0; min-height: 0; }
-}
-@media (min-width: 1500px) {
-  .wrap { max-width: 1080px; }
-  .title { font-size: 54px; }
-  .door { min-height: 260px; }
-  .door__name { font-size: 28px; }
-  .door__desc { font-size: 15px; }
-}
-</style>
+<link rel="stylesheet" href="hub.css">
+<script src="brand/quotes.js"></script>
 </head>
 <body>
 
+<div class="stage">
+<div class="inner">
 <div class="wrap">
 
-  <div class="head">
+  <div class="top">
     <img class="mark" src="brand/maknoon-mark.svg" alt="شعار مكنون">
+    <span class="brand-name">مِفتاح مكنون</span>
+    <span class="chip">GOLD</span>
+    <span class="status" id="mkStatus"></span>
+  </div>
+
+  <div class="hero">
     <div class="kicker">PS4 Exploit Host</div>
-    <h1 class="title">مِفتاح مكنون</h1>
+    <h1 class="title">اختر إصدار جهازك</h1>
     <p class="lead">
-      مفتاحٌ يفتح ما استُغلق. مضيف استغلال يعمل من جهازك على شبكتك المحلية،
-      بلا إنترنت وبلا خدمة خارجية.
+      كل إصدار صفحة مستقلة: كاشها الخاص، محرّكها الخاص، وبايلوداتها.
+      فشل إصدار لا يمسّ غيره.
     </p>
+  </div>
+
+  <div class="quote-wrap">
+    <p class="quote" id="mkQuote"><span>&laquo;لا تجعل الألعاب تلهيك عن الصلاة&raquo;</span></p>
   </div>
 
   <div class="doors">
 
-    <a class="door door--gold" href="gold/index.html">
-      <span class="door__tag">GOLD</span>
-      <span class="door__name">الإصدار الذهبي</span>
-      <span class="door__desc">
-        واجهة واحدة تقرأ إصدار جهازك وتفتح الطريق الصحيح.
-        حزمة أوفلاين 4 ميغابايت بدل 28، وكاش يُولَّد آلياً فلا يُنسى ملف.
+    <a class="door" href="672/" data-fw="6.72">
+      <span class="door__fw">6.72</span>
+      <span class="door__tag">ذهبي · جديد</span>
+      <span class="door__note">
+        واجهة مكنون الكاملة، كاش مستقل 1.78 ميغابايت،
+        وتثبيت يفحص كل ملف قبل التنزيل.
       </span>
       <span class="door__go">ادخل</span>
     </a>
 
-    <a class="door door--classic" href="classic.html">
-      <span class="door__tag">CLASSIC</span>
-      <span class="door__name">الإصدار الكلاسيكي</span>
-      <span class="door__desc">
-        الصفحات المعتادة، كل إصدار على حدة، بكل بايلوداته
-        وموداته كما كانت تماماً.
+    <a class="door" href="900v3/" data-fw="9.00">
+      <span class="door__fw">9.00</span>
+      <span class="door__tag door__tag--old">كلاسيكي</span>
+      <span class="door__note">
+        الصفحة المعتادة بكل بايلوداتها وموداتها،
+        كما كانت تماماً.
       </span>
-      <span class="door__go">ادخل</span>
+      <span class="door__go door__go--ghost">ادخل</span>
+    </a>
+
+    <a class="door" href="505/" data-fw="5.05">
+      <span class="door__fw">5.05</span>
+      <span class="door__tag door__tag--old">كلاسيكي</span>
+      <span class="door__note">
+        الصفحة المعتادة بكل بايلوداتها وموداتها،
+        كما كانت تماماً.
+      </span>
+      <span class="door__go door__go--ghost">ادخل</span>
     </a>
 
   </div>
 
-  <p class="note">
-    افتح هذا العنوان من متصفح البلايستيشن على الشبكة نفسها.
-    للعمل دون إنترنت: افتح الإصدار مرة واحدة حتى تُثبَّت الحزمة، ثم أعد فتح المتصفح.
+  <div class="links">
+    <a class="btn" href="classic.html">الفهرس الكلاسيكي الكامل</a>
+    <a class="btn" href="restore/index.html">الاستعادة إلى دليل المستخدم</a>
+  </div>
+
+  <p class="note" id="mkNote">
+    للعمل دون إنترنت: افتح صفحة إصدارك مرة واحدة حتى تُثبَّت الحزمة، ثم أعد فتح المتصفح.
   </p>
 
   <div class="foot">
     <span class="credit">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
     <span class="credit">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
-    <span class="credit"><a href="restore/index.html">الاستعادة إلى دليل المستخدم</a></span>
   </div>
 
 </div>
+</div>
+</div>
+
+<script>
+/* ES5 خالص — بلا arrow ولا let/const، كما في كل صفحات المضيف. */
+(function (window, document) {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  function pill(text, cls) {
+    return '<span class="pill' + (cls ? " " + cls : "") + '">' + text + "</span>";
+  }
+
+  function cachePill() {
+    if (!window.applicationCache) { return pill("الكاش: غير مدعوم", "pill--warn"); }
+    var s = window.applicationCache.status;
+    if (s === 0) { return pill("البوابة: غير مثبّتة", "pill--warn"); }
+    if (s === 2) { return pill("البوابة: تتحقّق", "pill--on"); }
+    if (s === 3) { return pill("البوابة: تُنزّل", "pill--on"); }
+    if (s === 5) { return pill("البوابة: قديمة", "pill--warn"); }
+    return pill("البوابة: مثبّتة", "pill--on");
+  }
+
+  function boot() {
+    var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
+    var fw = m ? parseFloat(m[1]) : null;
+
+    var box = $("mkStatus");
+    if (box) {
+      box.innerHTML = pill(fw ? String(fw) : "معاينة") + cachePill();
+    }
+
+    if (fw === null) {
+      var n0 = $("mkNote");
+      if (n0) { n0.innerHTML = "أنت على الحاسوب — الاستغلال لا يعمل هنا، لكن الأزرار تعمل للمعاينة."; }
+      return;
+    }
+
+    /* نُبرز بطاقة جهازك فقط. لا تحويل تلقائي: التحويل المفاجئ
+       يربك المستخدم، ويصير كارثة لو أخطأ الكشف في الإصدار. */
+    var doors = document.getElementsByTagName("a");
+    for (var i = 0; i < doors.length; i++) {
+      var d = doors[i];
+      if (!d.getAttribute || !d.getAttribute("data-fw")) { continue; }
+      if (parseFloat(d.getAttribute("data-fw")) === fw) {
+        d.className = d.className + " door--mine";
+        var note = d.getElementsByTagName("span");
+        for (var k = 0; k < note.length; k++) {
+          if (note[k].className.indexOf("door__note") !== -1) {
+            note[k].innerHTML = "إصدار جهازك — اضغط للدخول";
+          }
+        }
+      }
+    }
+
+    var n = $("mkNote");
+    if (n) {
+      n.innerHTML = "جهازك <b>" + fw + "</b>. افتح صفحته مرة واحدة حتى تُثبَّت الحزمة، " +
+        "ثم اعمل بلا إنترنت.";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, false);
+  } else {
+    boot();
+  }
+})(window, document);
+</script>
 
 </body>
 </html>

@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="مكنون">
-  <rect width="64" height="64" rx="14" fill="#07090D"/>
-  <path d="M32 7 L54 18 L54 38 C54 47 44 53 32 57 C20 53 10 47 10 38 L10 18 Z"
-        fill="none" stroke="#00E5FF" stroke-width="3.2" stroke-linejoin="miter"/>
-  <g fill="none" stroke="#00E5FF" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="miter">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="شعار مكنون الذهبي">
+  <path d="M32 5 L57 17 L57 40 C57 50 46 57 32 61 C18 57 7 50 7 40 L7 17 Z" fill="none" stroke="#D4AF37" stroke-width="3.4" stroke-linejoin="miter"/>
+  <path d="M32 12 L50 21 L50 40 C50 47 42 52 32 55 C22 52 14 47 14 40 L14 21 Z" fill="none" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="1.2"/>
+  <g fill="none" stroke="#F0C75E" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter">
     <path d="M20 45 L20 24 L29 36"/>
     <path d="M44 45 L44 24 L35 36"/>
   </g>
-  <circle cx="32" cy="39" r="3.6" fill="#FF4081"/>
+  <circle cx="32" cy="39" r="3.8" fill="#E07A5F"/>
 </svg>
