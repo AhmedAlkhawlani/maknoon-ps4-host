@@ -129,6 +129,7 @@
         s.onload = function () {
           setBar('<span class="g-log">' + ch.label + "</span> — السلسلة تعمل.");
           announce("GoldHEN — " + ch.label);
+          autoNotify("GoldHEN");
           if (ch.after && typeof window[ch.after] === "function") {
             setTimeout(function () { try { window[ch.after](); } catch (e) { } }, 500);
           }
@@ -379,6 +380,7 @@
       ad.run(t.engine, file, label, function (l) {
         setBar('<span class="g-log">' + l + "</span> — أُرسل.");
         announce(l);
+        autoNotify(l);
       });
       return;
     }
@@ -397,6 +399,7 @@
     ad.send(t.engine, file, label, function (l) {
       setBar('<span class="g-log">' + l + "</span> — أُرسل إلى النواة.");
       announce(l);
+      autoNotify(l);
     });
   }
 
@@ -496,6 +499,24 @@
 
     if (toastTimer) { clearTimeout(toastTimer); }
     toastTimer = setTimeout(hideToast, 9000);
+  }
+
+  /* ---------- الإشعار التلقائي بعد GoldHEN ---------- */
+  /* يُرسل «بطاقة مكنون» مرة واحدة بعد نجاح GoldHEN، بمهلة تسمح
+     للسلسلة بالاستقرار. الزر اليدوي يبقى كما هو. */
+  function autoNotify(label) {
+    if (!/goldhen/i.test(label || "")) { return; }
+    var t = state.target;
+    var oneshot = t && t.engine.mode === "oneshot";
+    setTimeout(function () {
+      var card = ITEMS["maknoon-card"];
+      if (!card || !card.random || !card.random.length) { return; }
+      if (oneshot) {
+        use("maknoon-card");
+      } else {
+        send(card.random[Math.floor(Math.random() * card.random.length)], card.label);
+      }
+    }, oneshot ? 6000 : 4000);
   }
 
   /* ---------- الإقلاع ---------- */

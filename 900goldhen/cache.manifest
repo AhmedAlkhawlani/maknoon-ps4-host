@@ -19,6 +19,11 @@ int64.js
 kexploit.js
 rop.js
 webkit.js
+../payloads/notify/notify-v1.bin
+../payloads/notify/notify-v2.bin
+../payloads/notify/notify-v3.bin
+../payloads/notify/notify-v4.bin
+../payloads/notify/notify-v5.bin
 
 NETWORK:
 *

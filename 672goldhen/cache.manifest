@@ -16,6 +16,11 @@ index.html
 exp_loader.js
 goldhen_2.4b18.14.bin
 jb.js
+../payloads/notify/notify-v1.bin
+../payloads/notify/notify-v2.bin
+../payloads/notify/notify-v3.bin
+../payloads/notify/notify-v4.bin
+../payloads/notify/notify-v5.bin
 
 NETWORK:
 *

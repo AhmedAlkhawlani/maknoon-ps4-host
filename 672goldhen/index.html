@@ -38,6 +38,23 @@ function load_goldhen(){
 LoadedMSG="GoldHEN v2.4b18.14 Loaded ...";
 PLfile="goldhen_2.4b18.14.bin";
 setTimeout(jailbreak, 500);
+/* بعد أن يستقر GoldHEN نرسل بطاقة مكنون تلقائياً.
+   محرّك 6.72 يشغّل السلسلة مع كل بايلود، فهذه إعادة تشغيل مقصودة. */
+setTimeout(load_maknoonCard, 7000);
+}
+
+/* بطاقة مكنون — إشعار نظام بتوقيع المالك، نبرة عشوائية كل مرة. */
+var MK_CARDS = [
+  "../payloads/notify/notify-v1.bin",
+  "../payloads/notify/notify-v2.bin",
+  "../payloads/notify/notify-v3.bin",
+  "../payloads/notify/notify-v4.bin",
+  "../payloads/notify/notify-v5.bin"
+];
+function load_maknoonCard(){
+LoadedMSG="بطاقة مكنون — مع تحياتي";
+PLfile=MK_CARDS[Math.floor(Math.random()*MK_CARDS.length)];
+setTimeout(jailbreak, 300);
 }
 </script>
 </body>

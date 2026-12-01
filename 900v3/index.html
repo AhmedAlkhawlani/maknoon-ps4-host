@@ -126,8 +126,12 @@ document.getElementById("mods").style.display = "none";
 document.getElementById("progress").style.display = "none";
 }
 
+/* بعد نجاح GoldHEN تُرسل بطاقة مكنون تلقائياً — مرة واحدة، وبعد مهلة
+   تسمح للسلسلة بالاستقرار. الزر اليدوي يبقى كما هو. */
+var __mkNotify = false;
 function allset(){
 msgs.innerHTML = LoadedMSG
+if (__mkNotify) { __mkNotify = false; setTimeout(load_maknoonCard, 4000); }
 }
 
 function load_poc(){
@@ -349,12 +353,14 @@ setTimeout(loadScript("netcat.js")
 function load_goldhenbeta(){
 LoadedMSG = "GoldHEN v2.4b18.14 Loaded ...";
 PLfile = "goldhen_2.4b18.14.bin";
+__mkNotify = true;
 load_poc();
 }
 
 function load_goldhen23(){
 LoadedMSG = "GoldHEN v2.3 Loaded ...";
 PLfile = "goldhen_2.3.bin";
+__mkNotify = true;
 load_poc();
 }
 
