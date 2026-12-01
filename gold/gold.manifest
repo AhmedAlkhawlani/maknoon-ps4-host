@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # مفتاح مكنون — الإصدار الذهبي · مولّد آلياً
 # لا تُحرّره بيدك: عدّل assets/catalog.js ثم أعد التوليد.
-# gold/tools/build_manifests.py · v1.0.0 · 2026-12-01
+# gold/tools/build_manifests.py · v1.1.0 · 2026-12-01
 #
 CACHE:
 assets/brand/favicon.svg
@@ -10,6 +10,31 @@ assets/catalog.js
 assets/gold.css
 assets/shell.js
 index.html
+../505/Orbis-Toolbox-505.bin
+../505/app2usb.bin
+../505/backup.bin
+../505/disable-updates.bin
+../505/dumper.bin
+../505/enable-updates.bin
+../505/exploit.js
+../505/fan-threshold50.bin
+../505/fan-threshold55.bin
+../505/fan-threshold60.bin
+../505/fan-threshold65.bin
+../505/fan-threshold70.bin
+../505/fan-threshold75.bin
+../505/ftp.bin
+../505/goldhen_2.3_505.bin
+../505/goldhen_2.4b18.14.bin
+../505/kernel-dumper.bin
+../505/parental-controls.bin
+../505/ps4debug100.bin
+../505/restore.bin
+../505/rif-renamer.bin
+../505/todex.bin
+../505/webrte.bin
+../672goldhen/goldhen_2.4b18.14.bin
+../672goldhen/jb.js
 ../900v3/Orbis-Toolbox-900.bin
 ../900v3/app2usb.bin
 ../900v3/backup.bin

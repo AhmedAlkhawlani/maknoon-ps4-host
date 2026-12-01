@@ -5,7 +5,7 @@
    ============================================================ */
 var MK_CATALOG = {
   "edition": "gold",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-01",
   "targets": [
     {
@@ -13,41 +13,89 @@ var MK_CATALOG = {
       "label": "5.05",
       "min": 5.05,
       "max": 5.07,
-      "package": "fw505",
       "engine": {
-        "mode": "handoff",
-        "page": "../505/index.html",
+        "mode": "native",
+        "adapter": "505",
+        "scripts": ["../505/exploit.js"],
+        "fallback": "../505/index.html",
         "cachePage": "../505/cache.html"
       },
-      "note": "محرّك 5.05 الكلاسيكي — يُفتح كما هو، والكاش الذهبي يغطّيه"
+      "groups": [
+        {
+          "title": "أساسية",
+          "items": [
+            { "id": "gh24", "label": "GoldHEN v2.4b18.14", "file": "../505/goldhen_2.4b18.14.bin", "kind": "core" },
+            { "id": "gh23", "label": "GoldHEN v2.3", "file": "../505/goldhen_2.3_505.bin", "kind": "core" },
+            { "id": "toolbox", "label": "Orbis ToolBox", "file": "../505/Orbis-Toolbox-505.bin", "kind": "core" },
+            { "id": "todex", "label": "ToDex", "file": "../505/todex.bin", "kind": "core" }
+          ]
+        },
+        {
+          "title": "أدوات",
+          "items": [
+            { "id": "ftp", "label": "FTP", "file": "../505/ftp.bin", "kind": "tool" },
+            { "id": "app2usb", "label": "App2USB", "file": "../505/app2usb.bin", "kind": "tool" },
+            { "id": "ps4debug", "label": "PS4 Debug", "file": "../505/ps4debug100.bin", "kind": "tool" },
+            { "id": "webrte", "label": "WebRTE", "file": "../505/webrte.bin", "kind": "tool" },
+            { "id": "dumper", "label": "Game Dumper", "file": "../505/dumper.bin", "kind": "tool" },
+            { "id": "kernel-dumper", "label": "Kernel Dumper", "file": "../505/kernel-dumper.bin", "kind": "tool" },
+            { "id": "backup", "label": "DB Backup", "file": "../505/backup.bin", "kind": "tool" },
+            { "id": "restore", "label": "DB Restore", "file": "../505/restore.bin", "kind": "tool" },
+            { "id": "rif-renamer", "label": "RIF Renamer", "file": "../505/rif-renamer.bin", "kind": "tool" },
+            { "id": "parental", "label": "Parental Controls", "file": "../505/parental-controls.bin", "kind": "tool" }
+          ]
+        },
+        {
+          "title": "صيانة الجهاز",
+          "items": [
+            { "id": "disable-updates", "label": "تعطيل التحديثات", "file": "../505/disable-updates.bin", "kind": "tool" },
+            { "id": "enable-updates", "label": "تفعيل التحديثات", "file": "../505/enable-updates.bin", "kind": "tool" },
+            { "id": "fan-50", "label": "مروحة 50°", "file": "../505/fan-threshold50.bin", "kind": "tool" },
+            { "id": "fan-55", "label": "مروحة 55°", "file": "../505/fan-threshold55.bin", "kind": "tool" },
+            { "id": "fan-60", "label": "مروحة 60°", "file": "../505/fan-threshold60.bin", "kind": "tool" },
+            { "id": "fan-65", "label": "مروحة 65°", "file": "../505/fan-threshold65.bin", "kind": "tool" },
+            { "id": "fan-70", "label": "مروحة 70°", "file": "../505/fan-threshold70.bin", "kind": "tool" },
+            { "id": "fan-75", "label": "مروحة 75°", "file": "../505/fan-threshold75.bin", "kind": "tool" }
+          ]
+        }
+      ]
     },
     {
       "id": "672",
       "label": "6.72",
       "min": 6.72,
       "max": 6.72,
-      "package": "fw672",
       "engine": {
-        "mode": "handoff",
-        "page": "../672goldhen/index.html"
+        "mode": "oneshot",
+        "adapter": "672",
+        "scripts": ["../672goldhen/jb.js"],
+        "fallback": "../672goldhen/index.html"
       },
-      "note": "GoldHEN 6.72 — محرّك مستقرّ ومُجرَّب"
+      "groups": [
+        {
+          "title": "أساسية",
+          "items": [
+            { "id": "gh24", "label": "GoldHEN v2.4b18.14", "file": "../672goldhen/goldhen_2.4b18.14.bin", "kind": "core" }
+          ]
+        }
+      ]
     },
     {
       "id": "900",
       "label": "9.00",
       "min": 9.00,
       "max": 9.60,
-      "package": "fw900",
       "engine": {
         "mode": "native",
+        "adapter": "900",
         "scripts": [
           "../900v3/int64.js",
           "../900v3/rop.js",
           "../900v3/kexploit.js",
           "../900v3/webkit.js"
         ],
-        "fallback": "../900v3/index.html"
+        "fallback": "../900v3/index.html",
+        "cachePage": "../900v3/cache.html"
       },
       "groups": [
         {
@@ -96,7 +144,6 @@ var MK_CATALOG = {
       "label": "10 — 14",
       "min": 10.00,
       "max": 14.02,
-      "package": "multi",
       "engine": {
         "mode": "handoff",
         "page": "../g2all/index.html"

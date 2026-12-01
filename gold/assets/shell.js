@@ -2,6 +2,10 @@
    مفتاح مكنون — الإصدار الذهبي · نواة الواجهة
    ES5 خالص: بلا let/const، بلا arrow، بلا Promise، بلا قوالب نصية.
    لا تلمس أي ملف من الإصدار القديم — تقرأ محرّكاته فقط.
+
+   طبقة المحوّلات (ADAPTERS) هي الفكرة:
+   كل محرّك يعرّف حمولته بصيغة مختلفة، فنوحّدها هنا مرة واحدة
+   بدل ستّين دالة load_xxx مكرّرة في الإصدار القديم.
    ============================================================ */
 (function (window, document) {
   "use strict";
@@ -22,11 +26,129 @@
   var state = { fw: null, target: null, engine: "idle", pending: null, isPS4: false };
 
   function $(id) { return document.getElementById(id); }
-
   function setBar(html) { var b = $("mkBar"); if (b) { b.innerHTML = html; } }
 
   function pill(text, cls) {
     return '<span class="g-pill' + (cls ? " " + cls : "") + '">' + text + "</span>";
+  }
+
+  /* ============================================================
+     طبقة المحوّلات — عقد موحّد فوق ثلاثة محرّكات مختلفة
+     ============================================================ */
+
+  var ADAPTERS = {
+
+    /* ---- 9.00 : سلسلة webkit + kexploit، ثم pthread_create ---- */
+    "900": {
+      label: "9.00",
+      boot: function (eng, done) {
+        window.jbdone = function () { done(); };
+        loadSeq(eng.scripts, function () {
+          if (typeof window.poc !== "function") { setBar("لم أجد poc() في محرّك 9.00."); return; }
+          try { window.poc(); } catch (e) { setBar("فشل المحرّك: " + e); }
+        });
+      },
+      send: function (file, label, done) {
+        if (!window.chain || !window.p) { setBar("المحرّك غير جاهز."); return; }
+        var req = new XMLHttpRequest();
+        req.responseType = "arraybuffer";
+        req.open("GET", file);
+        req.onreadystatechange = function () {
+          if (req.readyState !== 4) { return; }
+          if (req.status && req.status !== 200) { setBar("تعذّر جلب الملف (" + req.status + ")"); return; }
+          try {
+            var PLD = req.response;
+            var buf = window.chain.syscall(477, 0, PLD.byteLength * 4, 7, 0x1002, -1, 0);
+            var pl = window.p.array_from_address(buf, PLD.byteLength * 4);
+            var padLen = 4 - (req.response.byteLength % 4) % 4;
+            var tmp = new Uint8Array(req.response.byteLength + padLen);
+            tmp.set(new Uint8Array(req.response), 0);
+            pl.set(new Uint32Array(tmp.buffer), 0);
+            var pthread = window.p.malloc(0x10);
+            window.chain.call(window.libKernelBase.add32(window.OFFSET_lk_pthread_create), pthread, 0x0, buf, 0);
+            done(label);
+          } catch (e) { setBar("فشل الإرسال: " + e); }
+        };
+        req.send();
+      }
+    },
+
+    /* ---- 5.05 : الشلّكود يُكتب إلى عنوان ثابت ثم fcall ---- */
+    "505": {
+      label: "5.05",
+      boot: function (eng, done) {
+        loadSeq(eng.scripts, function () {
+          if (typeof window.exploit !== "function") { setBar("لم أجد exploit() في محرّك 5.05."); return; }
+          try { window.exploit(); } catch (e) { setBar("فشل المحرّك: " + e); }
+          waitFor(["p", "int64"], done);
+        });
+      },
+      send: function (file, label, done) {
+        if (!window.p || !window.int64) { setBar("المحرّك غير جاهز."); return; }
+        var req = new XMLHttpRequest();
+        req.responseType = "arraybuffer";
+        req.open("GET", file);
+        req.onreadystatechange = function () {
+          if (req.readyState !== 4) { return; }
+          if (req.status && req.status !== 200) { setBar("تعذّر جلب الملف (" + req.status + ")"); return; }
+          try {
+            var padLen = 4 - (req.response.byteLength % 4) % 4;
+            var tmp = new Uint8Array(req.response.byteLength + padLen);
+            tmp.set(new Uint8Array(req.response), 0);
+            var shellcode = new Uint32Array(tmp.buffer);
+            var addr = new window.int64(0x26100000, 0x00000009);
+            window.p.syscall(477, addr, 0x300000, 7, 0x41000, -1, 0);
+            for (var i = 0; i < shellcode.length; i++) {
+              window.p.write4(addr.add32(0x100000 + i * 4), shellcode[i]);
+            }
+            window.p.fcall(addr);
+            for (var x = 0; x < 0x300000; x += 8) { window.p.write8(addr.add32(x), 0); }
+            done(label);
+          } catch (e) { setBar("فشل الإرسال: " + e); }
+        };
+        req.send();
+      }
+    },
+
+    /* ---- 6.72 : jailbreak() تحمل السلسلة والبايلود معاً — دفعة واحدة ---- */
+    "672": {
+      label: "6.72",
+      oneshot: true,
+      run: function (eng, file, label, done) {
+        loadSeq(eng.scripts, function () {
+          if (typeof window.jailbreak !== "function") { setBar("لم أجد jailbreak() في محرّك 6.72."); return; }
+          window.PLfile = file;
+          window.LoadedMSG = label;
+          try { window.jailbreak(); done(label); } catch (e) { setBar("فشل المحرّك: " + e); }
+        });
+      }
+    }
+  };
+
+  /* ---------- أدوات ---------- */
+  function loadSeq(list, done) {
+    var i = 0;
+    function next() {
+      if (i >= list.length) { done(); return; }
+      var s = document.createElement("script");
+      s.src = list[i++];
+      s.onload = next;
+      s.onerror = function () { setBar("تعذّر تحميل <b>" + s.src + "</b>"); };
+      document.head.appendChild(s);
+    }
+    next();
+  }
+
+  function waitFor(globals, done) {
+    var tries = 0;
+    var t = setInterval(function () {
+      var ok = true;
+      for (var i = 0; i < globals.length; i++) {
+        if (typeof window[globals[i]] === "undefined") { ok = false; }
+      }
+      if (ok) { clearInterval(t); done(); return; }
+      if (++tries > 100) { clearInterval(t); setBar("انتهت مهلة تهيئة المحرّك."); }
+    }, 300);
   }
 
   /* ---------- كشف الإصدار ---------- */
@@ -65,15 +187,14 @@
   function renderStatus() {
     var box = $("mkStatus");
     if (!box) { return; }
-    var fw = state.fw !== null ? String(state.fw)
-      : (state.target ? state.target.label : "—");
+    var fw = state.fw !== null ? String(state.fw) : (state.target ? state.target.label : "—");
     var engine = state.engine === "ready" ? pill("المحرك: جاهز", "g-pill--on")
       : state.engine === "loading" ? pill("المحرك: يعمل", "g-pill--on")
         : pill("المحرك: خامل");
     box.innerHTML = pill(fw) + cacheText() + engine;
   }
 
-  /* ---------- رسم بطاقات الإصدارات ---------- */
+  /* ---------- البطاقات ---------- */
   function renderCards() {
     var host = $("mkCards");
     if (!host) { return; }
@@ -101,7 +222,7 @@
     }
   }
 
-  /* ---------- رسم البايلودات ---------- */
+  /* ---------- البايلودات ---------- */
   function renderPayloads() {
     var host = $("mkPayloads");
     if (!host) { return; }
@@ -111,7 +232,7 @@
       return;
     }
 
-    if (t.engine.mode !== "native") {
+    if (t.engine.mode === "handoff") {
       var cacheBtn = t.engine.cachePage
         ? '<a class="g-btn" href="' + t.engine.cachePage + '">ثبّت حزمة الأوفلاين</a>'
         : "";
@@ -125,6 +246,7 @@
       return;
     }
 
+    var oneshot = t.engine.mode === "oneshot";
     var html = "";
     for (var g = 0; g < t.groups.length; g++) {
       var grp = t.groups[g];
@@ -136,10 +258,15 @@
       }
       html += "</div>";
     }
-    html += '<div class="g-sec"><h2 class="g-sec__title">التحكّم</h2>' +
-      '<button class="g-btn" id="mkBoot">تهيئة المحرّك</button>' +
-      '<a class="g-btn" href="' + t.engine.fallback + '">المحرّك الكلاسيكي</a>' +
-      "</div>";
+    html += '<div class="g-sec"><h2 class="g-sec__title">التحكّم</h2>';
+    if (!oneshot) {
+      html += '<button class="g-btn" id="mkBoot">تهيئة المحرّك</button>';
+    }
+    html += '<a class="g-btn" href="' + t.engine.fallback + '">المحرّك الكلاسيكي</a></div>';
+
+    if (oneshot) {
+      html += '<div class="g-bar" style="text-align:center">هذا المحرّك يشغّل السلسلة والبايلود معاً — كل ضغطة تعيد التشغيل من البداية.</div>';
+    }
     host.innerHTML = html;
 
     var items = host.getElementsByTagName("button");
@@ -163,33 +290,25 @@
     renderPayloads();
     renderStatus();
     setBar("الإصدار المختار: <b>" + t.label + "</b> — " +
-      (t.engine.mode === "native" ? "تشغيل مباشر من الواجهة" : "يُدار من محرّكه الكلاسيكي"));
+      (t.engine.mode === "handoff" ? "يُدار من محرّكه الكلاسيكي" : "تشغيل مباشر من الواجهة"));
   }
 
-  /* ---------- تحميل المحرّك ---------- */
-  function loadSeq(list, done) {
-    var i = 0;
-    function next() {
-      if (i >= list.length) { done(); return; }
-      var s = document.createElement("script");
-      s.src = list[i++];
-      s.onload = next;
-      s.onerror = function () { setBar("تعذّر تحميل <b>" + s.src + "</b>"); };
-      document.head.appendChild(s);
-    }
-    next();
-  }
+  /* ---------- المحرّك ---------- */
+  function adapterFor(t) { return ADAPTERS[t.engine.adapter] || null; }
 
   function bootEngine() {
     var t = state.target;
     if (!t || t.engine.mode !== "native") { return; }
     if (state.engine !== "idle") { return; }
 
+    var ad = adapterFor(t);
+    if (!ad || !ad.boot) { setBar("لا يوجد محوّل لهذا المحرّك."); return; }
+
     state.engine = "loading";
     renderStatus();
-    setBar("أُهيّئ المحرّك… لا تلمس الصفحة.");
+    setBar("أُهيّئ محرّك " + t.label + "… لا تلمس الصفحة.");
 
-    window.jbdone = function () {
+    ad.boot(t.engine, function () {
       state.engine = "ready";
       renderStatus();
       setBar("المحرّك جاهز. اختر بايلوداً.");
@@ -198,64 +317,40 @@
         state.pending = null;
         send(p.file, p.label);
       }
-    };
-    window.allset = function () { };
-
-    loadSeq(t.engine.scripts, function () {
-      if (typeof window.poc !== "function") {
-        state.engine = "idle";
-        renderStatus();
-        setBar("لم أجد دالة التشغيل في هذا المحرّك. استخدم <b>المحرّك الكلاسيكي</b>.");
-        return;
-      }
-      setTimeout(function () {
-        try { window.poc(); }
-        catch (e) { state.engine = "idle"; renderStatus(); setBar("فشل المحرّك: " + e); }
-      }, 60);
     });
   }
 
-  /* ---------- إرسال بايلود ---------- */
   function use(btn) {
-    var item = { file: btn.getAttribute("data-file"), label: btn.getAttribute("data-label") };
-    if (state.engine === "ready") { send(item.file, item.label); return; }
-    state.pending = item;
-    bootEngine();
-    if (state.engine === "idle") {
-      setBar("هذا الإصدار يُدار من محرّكه الكلاسيكي. افتحه من الزر أعلاه.");
+    var t = state.target;
+    var file = btn.getAttribute("data-file");
+    var label = btn.getAttribute("data-label");
+    if (!t) { return; }
+
+    if (t.engine.mode === "oneshot") {
+      var ad = adapterFor(t);
+      if (!ad || !ad.run) { setBar("لا يوجد محوّل لهذا المحرّك."); return; }
+      if (!state.isPS4) { setBar("وضع المعاينة على الحاسوب — الاستغلال لا يعمل خارج الجهاز."); return; }
+      setBar("أشغّل <b>" + label + "</b> عبر محرّك " + t.label + "…");
+      ad.run(t.engine, file, label, function (l) {
+        setBar('<span class="g-log">' + l + "</span> — أُرسل.");
+      });
+      return;
     }
+
+    if (state.engine === "ready") { send(file, label); return; }
+    state.pending = { file: file, label: label };
+    bootEngine();
   }
 
   function send(file, label) {
+    var t = state.target;
     if (!state.isPS4) { setBar("وضع المعاينة على الحاسوب — الاستغلال لا يعمل خارج الجهاز."); return; }
-    if (!window.chain || !window.p) { setBar("المحرّك غير جاهز بعد."); return; }
-
+    var ad = adapterFor(t);
+    if (!ad || !ad.send) { setBar("لا يوجد محوّل إرسال لهذا المحرّك."); return; }
     setBar("أجلب <b>" + label + "</b>…");
-    var req = new XMLHttpRequest();
-    req.responseType = "arraybuffer";
-    req.open("GET", file);
-    req.onreadystatechange = function () {
-      if (req.readyState !== 4) { return; }
-      if (req.status && req.status !== 200) {
-        setBar("تعذّر جلب الملف (" + req.status + "): <b>" + file + "</b>");
-        return;
-      }
-      try {
-        var PLD = req.response;
-        var buf = window.chain.syscall(477, 0, PLD.byteLength * 4, 7, 0x1002, -1, 0);
-        var pl = window.p.array_from_address(buf, PLD.byteLength * 4);
-        var padLen = 4 - (req.response.byteLength % 4) % 4;
-        var tmp = new Uint8Array(req.response.byteLength + padLen);
-        tmp.set(new Uint8Array(req.response), 0);
-        pl.set(new Uint32Array(tmp.buffer), 0);
-        var pthread = window.p.malloc(0x10);
-        window.chain.call(window.libKernelBase.add32(window.OFFSET_lk_pthread_create), pthread, 0x0, buf, 0);
-        setBar("<span class=\"g-log\">" + label + "</span> — أُرسل إلى النواة.");
-      } catch (e) {
-        setBar("فشل الإرسال: " + e);
-      }
-    };
-    req.send();
+    ad.send(t.engine, file, label, function (l) {
+      setBar('<span class="g-log">' + l + "</span> — أُرسل إلى النواة.");
+    });
   }
 
   /* ---------- الكاش ---------- */
@@ -313,7 +408,12 @@
     state.fw = detectFirmware();
     state.target = pickTarget(state.fw);
 
-    if (!state.isPS4) {
+    // ?fw=505 يفرض الإصدار — مفيد للمعاينة، أو إذا لم يُعرَف الجهاز من الـUA.
+    var forced = (window.location.search || "").match(/[?&]fw=([0-9a-z]+)/i);
+    if (forced) {
+      var ft = targetById(forced[1]);
+      if (ft) { state.target = ft; }
+    } else if (!state.isPS4) {
       state.target = targetById("900");
       setBar("وضع المعاينة على الحاسوب — الواجهة تعمل، والاستغلال يحتاج البلايستيشن.");
     }
@@ -323,7 +423,6 @@
     renderStatus();
     startQuotes();
     wireCache();
-
     setInterval(renderStatus, 1500);
 
     if (state.isPS4 && state.target) {

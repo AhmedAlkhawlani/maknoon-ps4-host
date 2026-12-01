@@ -62,10 +62,10 @@ def collect(catalog):
     for u in css_urls(os.path.join(GOLD, "assets", "gold.css")):
         items.add(u)
 
-    # 3) سكربتات المحرّك وبايلودات الهدف القابل للتشغيل المباشر
+    # 3) سكربتات المحرّك وبايلودات كل هدف يُشغَّل من الواجهة (native أو oneshot)
     for t in catalog.get("targets", []):
         eng = t.get("engine", {})
-        if eng.get("mode") != "native":
+        if eng.get("mode") not in ("native", "oneshot"):
             continue
         for s in eng.get("scripts", []):
             items.add(os.path.normpath(os.path.join(GOLD, s)))
