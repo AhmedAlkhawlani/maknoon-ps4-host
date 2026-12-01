@@ -1,59 +1,88 @@
 /*
- * notify.c — إشعار نظام PlayStation 4 يحمل توقيع مكنون
- * =====================================================
- * بايلود صغير لا يفعل شيئاً سوى إظهار إشعار في الزاوية العليا،
- * على هيئة إشعارات النظام نفسها (لا داخل المتصفح).
+ * notify.c — إشعار نظام PlayStation 4 بتوقيع مكنون
+ * =================================================
+ * يبني خمسة بايلودات مختلفة في النبرة: notify-v1.bin … notify-v5.bin
  *
- * الواجهة المستخدمة:
- *     sceSysUtilSendSystemNotificationWithText(type, text)
- * من /system/common/lib/libSceSysUtil.sprx
- * وهي نفس الواجهة التي تستعملها بايلودات restore/*/payload.bin
- * وps4-hen. النوع 222 هو «إشعار نظام» عادي.
+ * مكتوب على واجهة ps4-payload-sdk الحقيقية (Scene-Collective)،
+ * مقروءة من مصدرها لا من الذاكرة:
  *
- * لماذا نحلّ الدالة وقت التشغيل بدل ربطها وقت البناء؟
- *   لأن بعض إصدارات الـSDK لا تصدّر هذه الدالة في stubs،
- *   فـ sceKernelLoadStartModule + sceKernelDlsym يعملان مع أي إصدار.
+ *     libPS4/include/sysutil.h
+ *       extern int (*sceSysUtilSendSystemNotificationWithText)
+ *                  (int messageType, char *message);
  *
- * البناء: انظر build.sh المجاور.
- * تحذير: لم يُختبر على جهاز حقيقي. اختبره أولاً على بايلود منفصل
- *         قبل ربطه تلقائياً بعد GoldHEN.
+ *     libPS4/source/sysutil.c
+ *       initSysUtil() يحمّل libSceSysUtil.sprx ويحلّ الدالة بنفسه
+ *
+ *     libPS4/crt0.s
+ *       _start: jmp _main          ← لذا نقطة الدخول هي _main
+ *
+ * أي أن الحلّ اليدوي بـ dlsym غير لازم — الـSDK يفعله أصلاً.
+ *
+ * ⚠️ حدّ المنصّة (مهم):
+ *   هذه الواجهة تأخذ **نصاً فقط**، والأيقونة تأتي من موارد النظام
+ *   عبر cxml://psnotification/... — لا تقبل صورة أو شعاراً مخصّصاً.
+ *   لذلك «تصاميم» إشعارات النظام الخمسة هنا هي **نبرات كلام**،
+ *   لا أشكال. الأشكال الخمسة (v1..v5) موجودة في كرت المتصفح
+ *   عبر gold/toast-lab.html لأنها المكان الوحيد الذي يقبل شعاراً.
+ *
+ * البناء: انظر Makefile و workflow.yml المجاورين.
+ * تحذير: لم يُختبر على جهاز. اختبره على بايلود منفصل قبل ربطه.
  */
 
-#include <stddef.h>
-#include <stdint.h>
+#include "ps4.h"
 
-/* نعلنهما بأنفسنا حتى لا نعتمد على ترويسات إصدار معيّن من الـSDK. */
-extern int sceKernelLoadStartModule(const char *path, size_t args,
-                                    const void *argp, uint32_t flags,
-                                    const void *opt, uint32_t *pRes);
-extern int sceKernelDlsym(int handle, const char *symbol, void **addr);
+#ifndef VARIANT
+#define VARIANT 1
+#endif
 
+#ifndef NOTIFY_TYPE
 #define NOTIFY_TYPE 222
-#define NOTIFY_LIB "/system/common/lib/libSceSysUtil.sprx"
+#endif
 
-/* نص الإشعار. الأسطر القصيرة أفضل — النظام يقصّ الطويل.
-   غيّر هذا النص وحده إن أردت صياغة أخرى. */
+#if VARIANT == 1
+/* الرسمي — الاسم والدور كاملين */
 static const char NOTIFY_TEXT[] =
     "مفتاح مكنون\n"
-    "احمد الخولاني — صيانة وتعبئة ألعاب PS3 PS4 PS5\n"
+    "تم تفعيل GoldHEN بنجاح\n"
+    "احمد الخولاني — 775057134";
+
+#elif VARIANT == 2
+/* المختصر — سطران فقط */
+static const char NOTIFY_TEXT[] =
+    "مكنون — GoldHEN يعمل\n"
+    "احمد الخولاني · 775057134";
+
+#elif VARIANT == 3
+/* التحية — نبرة دافئة */
+static const char NOTIFY_TEXT[] =
+    "طاب لعبك\n"
+    "احمد الخولاني لصيانة ألعاب PS3 PS4 PS5\n"
     "775057134";
 
-typedef int (*notify_text_fn)(int type, const char *text);
+#elif VARIANT == 4
+/* الافتتاح — نبرة مِفتاح مكنون */
+static const char NOTIFY_TEXT[] =
+    "أُذِن للجهاز بالانفتاح\n"
+    "مِفتاح مكنون — احمد الخولاني\n"
+    "775057134";
+
+#else
+/* التوقيع — الاسم في الصدارة */
+static const char NOTIFY_TEXT[] =
+    "احمد الخولاني\n"
+    "لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5\n"
+    "775057134 — مع تحياتي";
+
+#endif
 
 int _main(void) {
-    uint32_t res = 0;
-    notify_text_fn notify = NULL;
+    initKernel();
+    initLibc();
+    initSysUtil();
 
-    int lib = sceKernelLoadStartModule(NOTIFY_LIB, 0, NULL, 0, NULL, &res);
-    if (lib < 0) {
-        return 1;
+    if (sceSysUtilSendSystemNotificationWithText) {
+        sceSysUtilSendSystemNotificationWithText(NOTIFY_TYPE, (char *)NOTIFY_TEXT);
     }
 
-    if (sceKernelDlsym(lib, "sceSysUtilSendSystemNotificationWithText",
-                       (void **)&notify) < 0 || notify == NULL) {
-        return 2;
-    }
-
-    notify(NOTIFY_TYPE, NOTIFY_TEXT);
     return 0;
 }
