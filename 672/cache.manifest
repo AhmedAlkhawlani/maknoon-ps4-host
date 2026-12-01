@@ -1,69 +1,30 @@
 CACHE MANIFEST
-# مِفتاح مكنون — PS4 6.72 · v2 · 2026-12-01
-# كل ملف تستخدمه الصفحة أو السكربت يجب أن يكون هنا، وإلا اختفى أوفلاين.
-# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
-#
+# مفتاح مكنون — PS4 6.72 · حزمة مستقلة
+# build=8619bf34
+# لا تُحرّره بيدك: python3 672/tools/build_manifest.py
+# جذر واحد · بلا مسارات خارجة · 20 ملفاً · 1.71 MB
+
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
 index.html
-frontend.js
+install.html
+gold.css
+app.js
+install.js
+brand/mark.svg
+brand/favicon.svg
+brand/quotes.js
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+engine.js
+jb.js
+exp_loader.js
 goldhen_2.4b18.14.bin
-jb2.js
-OystersMenu-v1.3.8-v1.00.bin
-OystersMenu-v1.3.8-v1.13.bin
-OystersMenu-v1.3.8-v1.19.bin
-OystersMenu-v1.3.8-v1.24.bin
-OystersMenu-v1.3.8-v1.29.bin
-payload.js
-pl_App2usb.bin
-pl_AvatarBackup.bin
-pl_AvatarRestore.bin
-pl_DBbackup.bin
-pl_DBrestore.bin
-pl_DumperG.bin
-pl_DumperGU.bin
-pl_DumperM.bin
-pl_DumperU.bin
-pl_FanThresh.js
-pl_FTP.bin
-pl_FWspoof.js
-pl_GTA_ArabicGuy100.bin
-pl_GTA_ArabicGuy127.bin
-pl_GTA_ArabicGuy132.bin
-pl_GTA_Lamance-v0.9-1.38.bin
-pl_HDD_Backup.bin
-pl_HDD_Restore.bin
-pl_hen_2.1.3.bin
-pl_hen_2.1.3b.bin
-pl_HistoryBlocker.bin
-pl_KernelDumper.bin
-pl_LinuxBaikal.bin
-pl_LinuxUSB.bin
-pl_loader.js
-pl_loaderBL.js
-pl_loaderFW.js
-pl_loaderWeb.js
-pl_mira.bin
-pl_OfflineCacheBackup.bin
-pl_OfflineCacheRestore.bin
-pl_Orbis-Toolbox-672.bin
-pl_PS4Debug.bin
-pl_SaveDataBackup.bin
-pl_SaveDataRestore.bin
-pl_ToDex.bin
-pl_TrophyBackup.bin
-pl_TrophyRestore.bin
-pl_UpdatesDisable.bin
-pl_UpdatesEnable.bin
-pl_WebRTE.bin
-WildeModz-1.46.bin
+notify-v1.bin
+notify-v2.bin
+notify-v3.bin
+notify-v4.bin
+notify-v5.bin
 
 NETWORK:
 *
