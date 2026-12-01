@@ -36,6 +36,19 @@
     }
   }
 
+  /* معاينة حالة التثبيت على الحاسوب: المتصفح لا يملك applicationCache،
+     فيُظهر الأزرار فوراً. ?installing=1 يُبقي حالة التثبيت ظاهرة
+     وذلك لرؤية الشكل كما يظهر على البلايستيشن عند أول زيارة. */
+  function previewInstall() {
+    var pct = 0;
+    strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
+    var iv = setInterval(function () {
+      pct += 6;
+      if (pct >= 62) { clearInterval(iv); return; }
+      strip(true, "جارٍ تثبيت الحزمة… <b>" + pct + "%</b>", pct);
+    }, 200);
+  }
+
   function wireCache() {
     var app = window.applicationCache;
     if (!app || app.status === 1 || app.status === 4) { cacheSettled = true; showRun(); return; }
@@ -286,6 +299,11 @@
 
     if (typeof window.MK_INIT === "function") {
       try { window.MK_INIT(function () { }); } catch (e) { }
+    }
+
+    if (/[?&]installing=/.test(window.location.search || "")) {
+      previewInstall();
+      return;
     }
 
     wireCache();

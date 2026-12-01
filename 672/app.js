@@ -120,6 +120,19 @@
     if (document.body) { document.body.className = ""; }
   }
 
+  /* معاينة حالة التثبيت على الحاسوب: المتصفح لا يملك applicationCache،
+     فيُظهر الأزرار فوراً. ?installing=1 يُبقي حالة التثبيت ظاهرة
+     وذلك لرؤية الشكل كما يظهر على البلايستيشن عند أول زيارة. */
+  function previewInstall() {
+    var pct = 0;
+    strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
+    var iv = setInterval(function () {
+      pct += 6;
+      if (pct >= 62) { clearInterval(iv); return; }
+      strip(true, "جارٍ تثبيت الحزمة… <b>" + pct + "%</b>", pct);
+    }, 200);
+  }
+
   function wireCache() {
     var app = window.applicationCache;
     if (!app) { cacheSettled = true; showRun(); return; }
@@ -507,6 +520,11 @@
     var q = window.location.search || "";
     if (/[?&]toast=/.test(q)) {
       setTimeout(function () { announce("GoldHEN v2.4b18.14"); }, 400);
+    }
+
+    if (/[?&]installing=/.test(window.location.search || "")) {
+      previewInstall();
+      return;
     }
 
     wireCache();
