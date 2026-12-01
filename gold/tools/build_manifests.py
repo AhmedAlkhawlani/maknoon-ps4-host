@@ -51,6 +51,7 @@ def collect(catalog):
 
     # 1) ملفات الواجهة الثابتة
     for rel in ("index.html",
+                "toast-lab.html",
                 "assets/gold.css",
                 "assets/shell.js",
                 "assets/catalog.js",

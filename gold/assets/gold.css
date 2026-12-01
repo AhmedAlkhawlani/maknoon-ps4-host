@@ -447,6 +447,61 @@ a { color: #D4AF37; text-decoration: none; }
   color: #6E6A60;
 }
 
+/* ---------- تنويعات الإشعار ---------- */
+
+/* v2 — الوسام: الشعار في الوسط والنص تحتَه */
+.g-toast--v2 { text-align: center; padding-top: 16px; }
+.g-toast--v2 .g-toast__mark {
+  float: none;
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 10px;
+}
+.g-toast--v2 .g-toast__body { margin-right: 0; text-align: center; }
+.g-toast--v2 .g-toast__title { text-align: center; }
+
+/* v3 — الشريط: حدّ ذهبي علوي وعنوان على شريط ملوّن */
+.g-toast--v3 {
+  border-top: 3px solid #D4AF37;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  padding-top: 14px;
+}
+.g-toast--v3 .g-toast__title {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background-color: rgba(212, 175, 55, .16);
+  font-size: 13.5px;
+  color: #F0C75E;
+}
+
+/* v4 — الحدّ الأدنى: بلا صندوق، خط ذهبي جانبي فقط */
+.g-toast--v4 {
+  background-color: transparent;
+  border: 0;
+  border-right: 2px solid rgba(212, 175, 55, .55);
+  border-radius: 0;
+  padding: 6px 16px 6px 8px;
+}
+.g-toast--v4 .g-toast__mark,
+.g-toast--v4 .g-toast__rule,
+.g-toast--v4 .g-toast__role,
+.g-toast--v4 .g-toast__plat,
+.g-toast--v4 .g-toast__bye { display: none; }
+.g-toast--v4 .g-toast__body { margin-right: 0; }
+.g-toast--v4 .g-toast__phone { margin-top: 2px; }
+
+/* v5 — الانقسام: شعار كبير يفصله خيط ذهبي عن النص */
+.g-toast--v5 .g-toast__mark { width: 54px; height: 54px; margin-left: 0; }
+.g-toast--v5 .g-toast__body {
+  margin-right: 68px;
+  padding-right: 13px;
+  border-right: 1px solid rgba(212, 175, 55, .3);
+}
+
 /* ---------- شاشات كبيرة ---------- */
 @media (min-width: 1500px) {
   .g-wrap { max-width: 1290px; }

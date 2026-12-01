@@ -444,6 +444,30 @@
   /* ---------- إشعار النجاح ---------- */
   var toastTimer = null;
 
+  /* خمسة تصاميم وخمس نبرات — يُختار أحدهما عشوائياً عند كل نجاح،
+     أو يُثبَّت تصميم من gold/toast-lab.html ويُحفظ في localStorage. */
+  var VARIANTS = ["v1", "v2", "v3", "v4", "v5"];
+
+  var TONES = [
+    { ok: "تم التفعيل بنجاح", role: "لصيانة وتعبئة ألعاب البلايستيشن", bye: "مع تحياتي" },
+    { ok: "الجهاز مفتوح — طاب لعبك", role: "صيانة وتعبئة ألعاب البلايستيشن", bye: "بكل سرور" },
+    { ok: "جاهز", role: "لصيانة وتعبئة ألعاب البلايستيشن", bye: "مع أطيب التحيات" },
+    { ok: "أُذِن للجهاز بالانفتاح", role: "لصيانة وتعبئة ألعاب البلايستيشن", bye: "وتقبّل الله" },
+    { ok: "تمّ — بلا عناء", role: "صيانة وتعبئة ألعاب البلايستيشن", bye: "في خدمتك" }
+  ];
+
+  function pickVariant() {
+    var pinned = null;
+    try { pinned = window.localStorage.getItem("mkToastStyle"); } catch (e) { }
+    if (pinned && pinned !== "random") { return pinned; }
+    return VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
+  }
+
+  function setLine(root, cls, text) {
+    var els = root.getElementsByClassName(cls);
+    if (els.length) { els[0].innerHTML = text; }
+  }
+
   function hideToast() {
     var t = $("mkToast");
     if (t) { t.className = "g-toast"; }
@@ -452,9 +476,14 @@
   function announce(label) {
     var t = $("mkToast");
     if (!t) { return; }
-    var title = $("mkToastTitle");
-    if (title) { title.innerHTML = label || "GoldHEN"; }
-    t.className = "g-toast g-toast--in";
+
+    var tone = TONES[Math.floor(Math.random() * TONES.length)];
+    t.className = "g-toast g-toast--" + pickVariant() + " g-toast--in";
+    setLine(t, "g-toast__title", label || "GoldHEN");
+    setLine(t, "g-toast__ok", tone.ok);
+    setLine(t, "g-toast__role", tone.role);
+    setLine(t, "g-toast__bye", tone.bye);
+
     if (toastTimer) { clearTimeout(toastTimer); }
     toastTimer = setTimeout(hideToast, 9000);
   }

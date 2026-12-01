@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِفتاح مكنون — معرض الإشعارات</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="stylesheet" href="assets/gold.css">
+<style>
+  .lab-bar {
+    margin: 16px auto 0;
+    max-width: 720px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #8A8578;
+  }
+  .lab-status {
+    margin: 12px auto 0;
+    max-width: 720px;
+    padding: 10px 14px;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: #D4AF37;
+  }
+  .lab-grid { margin: 22px 0 0; text-align: center; }
+  .lab-cell {
+    display: inline-block;
+    width: 330px;
+    margin: 8px;
+    vertical-align: top;
+    text-align: center;
+  }
+  .lab-cell .g-toast {
+    position: static;
+    width: 100%;
+    max-width: none;
+    top: auto;
+    opacity: 1;
+    cursor: pointer;
+  }
+  .lab-cell .g-toast:hover { border-color: #D4AF37; }
+  .lab-name {
+    display: block;
+    margin-top: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #6E6A60;
+    letter-spacing: .04em;
+  }
+  .lab-cell--on .lab-name { color: #D4AF37; }
+</style>
+</head>
+<body>
+
+<div class="g-wrap">
+
+  <div class="g-top">
+    <img class="g-mark" src="assets/brand/mark.svg" alt="شعار مكنون الذهبي">
+    <span class="g-name">مِفتاح مكنون</span>
+    <span class="g-chip">LAB</span>
+  </div>
+
+  <div class="g-hero">
+    <div class="g-kicker">Notification Lab</div>
+    <h1 class="g-title">معرض الإشعارات</h1>
+    <p class="g-lead">
+      هذا ما يظهر بعد نجاح GoldHEN. الافتراضي أن يتغيّر التصميم والنبرة عشوائياً
+      في كل مرة — وإن أعجبك واحد فاضغط عليه ليُثبَّت.
+    </p>
+  </div>
+
+  <div class="lab-grid" id="mkLab"></div>
+
+  <div class="lab-status" id="mkLabStatus">جارٍ القراءة…</div>
+
+  <div class="g-sec">
+    <button class="g-btn" id="mkLabRandom">تصميم عشوائي في كل مرة</button>
+    <a class="g-btn" href="index.html">رجوع إلى المضيف</a>
+  </div>
+
+  <div class="g-foot">
+    <span class="g-credit">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
+    <span class="g-credit">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DESIGNS = [
+    { id: "v1", name: "البطاقة — الشعار يميناً والنص مرصوف" },
+    { id: "v2", name: "الوسام — الشعار في الوسط" },
+    { id: "v3", name: "الشريط — حدّ ذهبي علوي" },
+    { id: "v4", name: "الحدّ الأدنى — خط جانبي فقط" },
+    { id: "v5", name: "الانقسام — شعار كبير وخيط فاصل" }
+  ];
+
+  var SAMPLE = "GoldHEN v2.4b18.14";
+
+  function toastHtml(v) {
+    return '' +
+      '<div class="g-toast g-toast--' + v + ' g-toast--in" data-v="' + v + '">' +
+      '<img class="g-toast__mark" src="assets/brand/mark.svg" alt="">' +
+      '<div class="g-toast__body">' +
+      '<span class="g-toast__title">' + SAMPLE + '</span>' +
+      '<span class="g-toast__ok">تم التفعيل بنجاح</span>' +
+      '<span class="g-toast__rule"></span>' +
+      '<span class="g-toast__name">احمد الخولاني</span>' +
+      '<span class="g-toast__role">لصيانة وتعبئة ألعاب البلايستيشن</span>' +
+      '<span class="g-toast__plat" dir="ltr">PS3 · PS4 · PS5</span>' +
+      '<span class="g-toast__phone" dir="ltr">775057134</span>' +
+      '<span class="g-toast__bye">مع تحياتي</span>' +
+      '</div></div>';
+  }
+
+  function get() {
+    try { return window.localStorage.getItem("mkToastStyle") || "random"; }
+    catch (e) { return "random"; }
+  }
+
+  function set(v) {
+    try { window.localStorage.setItem("mkToastStyle", v); } catch (e) { }
+    render();
+  }
+
+  function render() {
+    var current = get();
+    var host = document.getElementById("mkLab");
+    var html = "";
+    for (var i = 0; i < DESIGNS.length; i++) {
+      var d = DESIGNS[i];
+      var on = current === d.id;
+      html += '<div class="lab-cell' + (on ? " lab-cell--on" : "") + '" data-v="' + d.id + '">' +
+        toastHtml(d.id) +
+        '<span class="lab-name">' + d.name + (on ? "  ✓ مثبّت" : "") + '</span>' +
+        "</div>";
+    }
+    host.innerHTML = html;
+
+    var cells = host.getElementsByTagName("div");
+    for (var k = 0; k < cells.length; k++) {
+      if (!cells[k].getAttribute("data-v")) { continue; }
+      cells[k].onclick = function () { set(this.getAttribute("data-v")); };
+    }
+
+    var status = document.getElementById("mkLabStatus");
+    if (status) {
+      status.innerHTML = current === "random"
+        ? "الوضع الحالي: <b>عشوائي</b> — تصميم ونبرة مختلفان في كل نجاح."
+        : "الوضع الحالي: مثبّت على <b>" + current + "</b> — لن يتغيّر بعد الآن.";
+    }
+  }
+
+  var rnd = document.getElementById("mkLabRandom");
+  if (rnd) { rnd.onclick = function () { set("random"); }; }
+
+  render();
+})();
+</script>
+
+</body>
+</html>
