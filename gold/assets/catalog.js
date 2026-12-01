@@ -118,7 +118,7 @@ var MK_CATALOG = {
       "id": "900",
       "label": "9.00",
       "min": 9.00,
-      "max": 9.60,
+      "max": 9.00,
       "engine": {
         "mode": "native",
         "adapter": "900",

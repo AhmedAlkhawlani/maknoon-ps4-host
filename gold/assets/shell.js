@@ -142,10 +142,13 @@
 
   function pickChain(eng, fw) {
     var list = eng.chains || [];
+    /* في المعاينة (بلا جهاز) نعرض أول سلسلة للتوضيح فقط. */
+    if (fw === null) { return list.length ? list[0] : null; }
     for (var i = 0; i < list.length; i++) {
-      if (fw !== null && fw >= list[i].min && fw <= list[i].max) { return list[i]; }
+      if (fw >= list[i].min && fw <= list[i].max) { return list[i]; }
     }
-    return list.length ? list[0] : null;
+    /* لا نُسقط على أول سلسلة: إصدار غير مغطّى يجب أن يُقال صراحةً. */
+    return null;
   }
   function loadSeq(list, done) {
     var i = 0;
@@ -503,20 +506,19 @@
 
   /* ---------- الإشعار التلقائي بعد GoldHEN ---------- */
   /* يُرسل «بطاقة مكنون» مرة واحدة بعد نجاح GoldHEN، بمهلة تسمح
-     للسلسلة بالاستقرار. الزر اليدوي يبقى كما هو. */
+     للسلسلة بالاستقرار. الزر اليدوي يبقى كما هو.
+     محرّك 6.72 مستثنى عمداً: كل بايلود فيه يعيد السلسلة كاملة،
+     وإعادة تشغيلها تلقائياً تهدّد استقرار الجهاز — فيكتفى بالكارت
+     البصري الذي يظهر عبر announce(). */
   function autoNotify(label) {
     if (!/goldhen/i.test(label || "")) { return; }
     var t = state.target;
-    var oneshot = t && t.engine.mode === "oneshot";
+    if (t && t.engine.mode === "oneshot") { return; }
     setTimeout(function () {
       var card = ITEMS["maknoon-card"];
       if (!card || !card.random || !card.random.length) { return; }
-      if (oneshot) {
-        use("maknoon-card");
-      } else {
-        send(card.random[Math.floor(Math.random() * card.random.length)], card.label);
-      }
-    }, oneshot ? 6000 : 4000);
+      send(card.random[Math.floor(Math.random() * card.random.length)], card.label);
+    }, 4000);
   }
 
   /* ---------- الإقلاع ---------- */
