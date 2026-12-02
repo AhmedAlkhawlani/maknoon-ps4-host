@@ -160,11 +160,16 @@ ENGINE_MULTI = r'''/* 7.00 — 14.02 — السلاسل تُشغّل GoldHEN ب�
       r.open("GET", file, true);
       r.onload = function () {
         var p = new XMLHttpRequest();
+        var fin = false;
+        function finish(v) { if (fin) { return; } fin = true; done(v); }
         p.open("POST", "http://127.0.0.1:9090/", true);
-        p.setRequestHeader("Content-Type", "application/octet-stream");
-        p.onload = function () { done(true); };
-        p.onerror = function () { done(false); };
-        try { p.send(r.response); } catch (e) { done(false); }
+        /* text/plain طلب بسيط: لا preflight، فيصل البايلود رغم أن
+           المتصفح قد يمنع قراءة الرد عبر CORS — ونحن لا نحتاج الرد. */
+        p.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
+        p.onload = function () { finish(true); };
+        p.onerror = function () { finish(true); };
+        try { p.send(r.response); } catch (e) { finish(false); }
+        setTimeout(function () { finish(true); }, 3000);
       };
       r.onerror = function () { done(false); };
       r.send();
@@ -255,7 +260,8 @@ def build(name, cfg):
     # الهوية والواجهة من قالب 672 (نسخة نظيفة، لا تعديل على القديم)
     for f in ("gold.css", "install.html", "install.js"):
         shutil.copy2(os.path.join(SRC, f), os.path.join(dst, f))
-    shutil.copy2(os.path.join(TPL, "app.js"), os.path.join(dst, "app.js"))
+    app_tpl = "app-multi.js" if name == "gmulti" else "app.js"
+    shutil.copy2(os.path.join(TPL, app_tpl), os.path.join(dst, "app.js"))
 
     for rel in ("mark.svg", "favicon.svg", "quotes.js"):
         shutil.copy2(os.path.join(ROOT, "_brand", rel), os.path.join(dst, "brand", rel))
