@@ -87,17 +87,32 @@
   </div>
 </div>
 
-<div class="toast" id="mkToast" role="status">
-  <img class="toast__mark" src="brand/mark.svg" alt="">
-  <div class="toast__body">
-    <span class="toast__title" id="mkToastTitle">GoldHEN</span>
-    <span class="toast__ok">تم التفعيل بنجاح</span>
-    <span class="toast__rule"></span>
-    <span class="toast__name">احمد الخولاني</span>
-    <span class="toast__role">لصيانة وتعبئة ألعاب البلايستيشن</span>
-    <span class="toast__plat" dir="ltr">PS3 · PS4 · PS5</span>
-    <span class="toast__phone" dir="ltr">775057134</span>
-    <span class="toast__bye">مع تحياتي</span>
+<!-- بوابة ملء الشاشة: المتصفح يرفض الملء بلا ضغطة، فأول ضغطة تُنفّذه -->
+<div class="gate" id="mkGate">
+  <div class="gate__cell">
+    <img class="gate__mark" src="brand/mark.svg" alt="شعار مكنون">
+    <div class="gate__title">ملء الشاشة</div>
+    <div class="gate__sub">
+      اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا للمتابعة
+    </div>
+    <button class="gate__btn" type="button">ابدأ</button>
+  </div>
+</div>
+
+<!-- بطاقة «جاهز»: التوقيع الذهبي + العودة للقائمة في بطاقة واحدة -->
+<div class="ready" id="mkReady" role="status">
+  <div class="ready__cell">
+    <div class="ready__card">
+      <img class="ready__mark" src="brand/mark.svg" alt="">
+      <span class="ready__title">GoldHEN</span>
+      <span class="ready__ok">تم التفعيل بنجاح</span>
+      <span class="ready__rule"></span>
+      <span class="ready__name">احمد الخولاني</span>
+      <span class="ready__role">لصيانة وتعبئة ألعاب البلايستيشن</span>
+      <span class="ready__plat" dir="ltr">PS3 · PS4 · PS5</span>
+      <span class="ready__phone" dir="ltr">775057134</span>
+      <span class="ready__go">اضغط زر <b>PS</b> للعودة إلى القائمة</span>
+    </div>
   </div>
 </div>
 
@@ -107,8 +122,7 @@
 <!-- المحرّك في آخر الصفحة: الواجهة تُرسم أولاً، ثم تُهيّأ الأوليات.
      الترتيب إلزامي: engine.js يعرّف addrof/read_ptr_at، وjb.js يعرّف
      jailbreak() الذي يستدعيها، ثم app.js يربط الأزرار. -->
-<script src="engine.js"></script>
-<script src="jb.js"></script>
+<!-- الترتيب إلزامي: config ثم engine ثم app. لا سكربت غير موجود. -->
 <script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>

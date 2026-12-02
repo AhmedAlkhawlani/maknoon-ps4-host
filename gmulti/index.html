@@ -49,8 +49,20 @@
         <span class="fwcard__note">هذه الصفحة لإصدار 7 — 14</span>
       </div>
 
-      <!-- لا أزرار هنا: شاشة تلقائية مثل g2all، التصميم وحده مختلف -->
+      <!-- شاشة تلقائية مثل g2all. الزر مخفي، ولا يظهر إلا إذا ألغيتَ العدّاد. -->
       <div class="statusline" id="mkMsgs">جارٍ تجهيز السلسلة…</div>
+
+      <div class="auto" id="mkAuto" style="display:none">
+        <span class="auto__tick">&#10003;</span>
+        <span class="auto__txt" id="mkAutoText">يبدأ التفعيل تلقائياً بعد <b>5</b> ثوانٍ</span>
+        <button class="auto__x" id="mkAutoCancel" type="button">إلغاء</button>
+      </div>
+
+      <div id="mkRun" style="display:none">
+        <div class="sec">
+          <button class="item item--gold" id="mkGoldhen" type="button">GoldHEN</button>
+        </div>
+      </div>
 
       <p class="fs-hint" id="mkFsHint">
         لملء الشاشة اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا
@@ -65,28 +77,36 @@
   </div>
 </div>
 
-<div class="toast" id="mkToast" role="status">
-  <img class="toast__mark" src="brand/mark.svg" alt="">
-  <div class="toast__body">
-    <span class="toast__title" id="mkToastTitle">GoldHEN</span>
-    <span class="toast__ok">تم التفعيل بنجاح</span>
-    <span class="toast__rule"></span>
-    <span class="toast__name">احمد الخولاني</span>
-    <span class="toast__role">لصيانة وتعبئة ألعاب البلايستيشن</span>
-    <span class="toast__plat" dir="ltr">PS3 · PS4 · PS5</span>
-    <span class="toast__phone" dir="ltr">775057134</span>
-    <span class="toast__bye">مع تحياتي</span>
+<!-- بوابة ملء الشاشة: المتصفح يرفض الملء بلا ضغطة، فأول ضغطة تُنفّذه -->
+<div class="gate" id="mkGate">
+  <div class="gate__cell">
+    <img class="gate__mark" src="brand/mark.svg" alt="شعار مكنون">
+    <div class="gate__title">ملء الشاشة</div>
+    <div class="gate__sub">
+      اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا للمتابعة
+    </div>
+    <button class="gate__btn" type="button">ابدأ</button>
   </div>
 </div>
 
-<span id="passCounter" style="display:none"></span>
-<span id="failCounter" style="display:none"></span>
+<!-- بطاقة «جاهز»: التوقيع الذهبي + العودة للقائمة في بطاقة واحدة -->
+<div class="ready" id="mkReady" role="status">
+  <div class="ready__cell">
+    <div class="ready__card">
+      <img class="ready__mark" src="brand/mark.svg" alt="">
+      <span class="ready__title">GoldHEN</span>
+      <span class="ready__ok">تم التفعيل بنجاح</span>
+      <span class="ready__rule"></span>
+      <span class="ready__name">احمد الخولاني</span>
+      <span class="ready__role">لصيانة وتعبئة ألعاب البلايستيشن</span>
+      <span class="ready__plat" dir="ltr">PS3 · PS4 · PS5</span>
+      <span class="ready__phone" dir="ltr">775057134</span>
+      <span class="ready__go">اضغط زر <b>PS</b> للعودة إلى القائمة</span>
+    </div>
+  </div>
+</div>
 
-<!-- المحرّك في آخر الصفحة: الواجهة تُرسم أولاً، ثم تُهيّأ الأوليات.
-     الترتيب إلزامي: engine.js يعرّف addrof/read_ptr_at، وjb.js يعرّف
-     jailbreak() الذي يستدعيها، ثم app.js يربط الأزرار. -->
-<script src="engine.js"></script>
-<script src="jb.js"></script>
+<!-- الترتيب إلزامي: config ثم engine ثم app. لا سكربت غير موجود. -->
 <script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>

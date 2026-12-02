@@ -741,6 +741,169 @@ body.installing .stage { background-color: #0C0E11; }
 }
 
 /* ---------- شاشات ---------- */
+
+/* ============================================================
+   بوابة ملء الشاشة — إلزامية قبل البدء
+   المتصفح يرفض requestFullscreen() بلا ضغطة مستخدم، فهذه البوابة
+   تلتقط أول ضغطة (أي زر على اليد) وتُنفّذ الملء بدلاً منها.
+   ============================================================ */
+.gate {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 200;
+  display: none;
+  background-color: #0C0E11;
+  text-align: center;
+}
+
+.gate--in { display: table; width: 100%; height: 100%; }
+
+.gate__cell {
+  display: table-cell;
+  vertical-align: middle;
+  padding: 24px;
+}
+
+.gate__mark {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border: 0;
+}
+
+.gate__title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #E9E4D8;
+}
+
+.gate__sub {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #A8A296;
+}
+
+.gate__btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 42px;
+  border: 1px solid rgba(212, 175, 55, .7);
+  border-radius: 10px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #D4AF37;
+  cursor: pointer;
+}
+
+/* ============================================================
+   بطاقة «جاهز» — التوقيع والعودة للقائمة في بطاقة واحدة بالمنتصف
+   ============================================================ */
+.ready {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 210;
+  display: none;
+  background-color: rgba(6, 7, 9, .74);
+}
+
+.ready--in { display: table; width: 100%; height: 100%; }
+
+.ready__cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+  padding: 20px;
+}
+
+.ready__card {
+  display: inline-block;
+  width: 470px;
+  max-width: 90%;
+  padding: 26px 28px 24px;
+  border: 1px solid rgba(212, 175, 55, .6);
+  border-radius: 16px;
+  background-color: #14171C;
+  text-align: right;
+}
+
+.ready__mark {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 10px;
+  border: 0;
+}
+
+.ready__title {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #E9E4D8;
+  direction: ltr;
+  text-align: center;
+}
+
+.ready__ok {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #D4AF37;
+  text-align: center;
+}
+
+.ready__rule {
+  display: block;
+  height: 1px;
+  margin: 12px 0 10px;
+  background-color: rgba(212, 175, 55, .25);
+  font-size: 0;
+  line-height: 0;
+}
+
+.ready__name { display: block; font-size: 17px; font-weight: 700; line-height: 1.5; color: #E9E4D8; }
+.ready__role { display: block; font-size: 12px; line-height: 1.7; color: #9A9384; }
+
+.ready__plat {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  color: #6E6A60;
+}
+
+.ready__phone {
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: #D4AF37;
+}
+
+.ready__go {
+  display: block;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(212, 175, 55, .55);
+  border-radius: 10px;
+  background-color: rgba(212, 175, 55, .08);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #F0C75E;
+  text-align: center;
+}
+
+.ready__go b { color: #fff; }
+
 @media (min-width: 1500px) {
   .wrap { max-width: 1290px; }
   .mark { width: 52px; height: 52px; }
@@ -757,6 +920,19 @@ body.installing .stage { background-color: #0C0E11; }
   .toast__name { font-size: 17px; }
   .toast__phone { font-size: 18px; }
   .toast__title { font-size: 16px; }
+  .gate__mark { width: 104px; height: 104px; }
+  .gate__title { font-size: 36px; }
+  .gate__sub { font-size: 20px; }
+  .gate__btn { font-size: 19px; padding: 14px 48px; }
+  .ready__card { width: 560px; padding: 34px 36px 30px; }
+  .ready__mark { width: 80px; height: 80px; }
+  .ready__title { font-size: 21px; }
+  .ready__ok { font-size: 17px; }
+  .ready__name { font-size: 20px; }
+  .ready__role { font-size: 14px; }
+  .ready__plat { font-size: 12px; }
+  .ready__phone { font-size: 22px; }
+  .ready__go { font-size: 17px; padding: 13px 16px; }
 }
 
 @media (max-height: 620px) {

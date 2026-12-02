@@ -18,6 +18,60 @@
   function pill(t, c) { return '<span class="pill' + (c ? " " + c : "") + '">' + t + "</span>"; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
+  /* ============================================================
+     ملء الشاشة — بوابة إلزامية
+     المتصفح يرفض requestFullscreen() بلا ضغطة مستخدم، فنعرض بوابة
+     كبيرة، وأول ضغطة تُنفّذ الملء ثم يبدأ العدّاد.
+     ============================================================ */
+  var gateOpen = false, gateDone = false;
+
+  function fsEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement ||
+      document.webkitCurrentFullScreenElement || null;
+  }
+
+  function requestFs() {
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen ||
+      el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (!fn) { return; }
+    try { fn.call(el); } catch (e) { }
+  }
+
+  function exitFs() {
+    var fn = document.exitFullscreen || document.webkitExitFullscreen ||
+      document.webkitCancelFullScreen || document.mozCancelFullScreen;
+    if (!fn) { return; }
+    try { fn.call(document); } catch (e) { }
+  }
+
+  function openGate() {
+    if (gateOpen || gateDone) { return; }
+    var g = $("mkGate");
+    if (!g) { gateDone = true; return; }
+    gateOpen = true;
+    g.className = "gate gate--in";
+  }
+
+  function closeGate() {
+    var g = $("mkGate");
+    if (g) { g.className = "gate"; }
+    gateOpen = false;
+    gateDone = true;
+    requestFs();
+    tryAuto();
+  }
+
+  function wireGate() {
+    var g = $("mkGate");
+    if (g) { g.onclick = closeGate; } else { gateDone = true; }
+    document.addEventListener("keydown", function (e) {
+      if (!gateOpen) { return; }
+      if (e && e.preventDefault) { e.preventDefault(); }
+      closeGate();
+    }, false);
+  }
+
   function showRun() {
     var r = $("mkRun");
     if (r) { r.style.display = "block"; }
@@ -78,18 +132,43 @@
 
   function probeHen() {
     if (!state.isPS4) { probeSettled = true; tryAuto(); return; }
-    var done = false;
-    var el = document.createElement("script");
-    var timer = setTimeout(function () { finish(null); }, 2500);
+
+    /* ٥٠٠ms فقط مع إلغاء صريح: لا نُعلّق المتصفح.
+       مسارَان بالتوازي: XHR بمهلة، ووسم script يرى ردّ الخادم
+       حتى لو منع CORS قراءة الرد. أيّهما أثبت الوجود كفى. */
+    var done = false, hits = 0, xhr = null, el = null, timer = null;
+
     function finish(v) {
       if (done) { return; }
-      done = true; clearTimeout(timer);
-      state.hen = v; probeSettled = true; renderStatus(); tryAuto();
+      if (v === true) { done = true; }
+      else { hits++; if (hits < 2) { return; } done = true; }
+      if (timer) { clearTimeout(timer); timer = null; }
+      try { if (xhr) { xhr.onload = xhr.onerror = xhr.ontimeout = null; xhr.abort(); } } catch (e) { }
+      try {
+        if (el && el.parentNode) { el.onload = el.onerror = null; el.parentNode.removeChild(el); }
+      } catch (e) { }
+      state.hen = (v === true); probeSettled = true; renderStatus(); tryAuto();
     }
-    el.onload = function () { finish(true); };
-    el.onerror = function () { finish(false); };
-    el.src = "http://127.0.0.1:9090/";
-    document.head.appendChild(el);
+
+    timer = setTimeout(function () { finish(false); }, 500);
+
+    try {
+      xhr = new XMLHttpRequest();
+      xhr.open("GET", "http://127.0.0.1:9090/?p=" + new Date().getTime(), true);
+      xhr.timeout = 500;
+      xhr.onload = function () { finish(true); };
+      xhr.onerror = function () { finish(false); };
+      xhr.ontimeout = function () { try { xhr.abort(); } catch (e) { } finish(false); };
+      xhr.send();
+    } catch (e) { finish(false); }
+
+    try {
+      el = document.createElement("script");
+      el.onload = function () { finish(true); };
+      el.onerror = function () { finish(false); };
+      el.src = "http://127.0.0.1:9090/?s=" + new Date().getTime();
+      document.head.appendChild(el);
+    } catch (e) { finish(false); }
   }
 
   function autoRow(show, html) {
@@ -121,14 +200,23 @@
   }
 
   function tryAuto() {
-    if (autoDone || !cacheSettled || !probeSettled) { return; }
-    autoDone = true;
+    if (!cacheSettled || !probeSettled) { return; }
     if (!state.isPS4) { return; }
+
     if (state.hen === true) {
-      bar('<span class="good">GoldHEN يعمل مسبقاً.</span> لا حاجة لإعادة التفعيل — وإن أردت، اضغط الزر.');
+      if (autoDone) { return; }
+      autoDone = true;
+      /* لا نعيد التفعيل ولا نملأ الشاشة: رسالة واحدة فقط. */
+      exitFs();
+      bar('<span class="good">تم بالفعل تفعيل GoldHEN مسبقاً.</span> ' +
+        "لا حاجة لإعادة التفعيل — وإن أردت، اضغط الزر.");
       var g = $("mkGoldhen"); if (g) { g.innerHTML = "إعادة التفعيل"; }
       return;
     }
+
+    if (!gateDone) { openGate(); return; }
+    if (autoDone) { return; }
+    autoDone = true;
     startCountdown();
   }
 
@@ -147,19 +235,24 @@
     if (els.length) { els[0].innerHTML = text; }
   }
 
+  /* بطاقة «جاهز» في المنتصف: تدمج التوقيع الذهبي ورسالة العودة للقائمة
+     في بطاقة واحدة. تُغلق بالنقر، وتُخرجنا من ملء الشاشة عند ظهورها. */
+  function showReady(text) {
+    var r = $("mkReady");
+    if (!r) { return; }
+    var els = r.getElementsByClassName("ready__ok");
+    if (els.length && text) { els[0].innerHTML = text; }
+    r.className = "ready ready--in";
+    exitFs();
+  }
+
+  function hideReady() {
+    var r = $("mkReady");
+    if (r) { r.className = "ready"; }
+  }
+
   function announce(label) {
-    var t = $("mkToast");
-    if (!t) { return; }
-    var tones = pick(TONES);
-    var pinned = null;
-    try { pinned = window.localStorage.getItem("mkToastStyle"); } catch (e) { }
-    var variant = (pinned && pinned !== "random") ? pinned : pick(["v1", "v2", "v3", "v4", "v5"]);
-    t.className = "toast toast--" + variant + " toast--in";
-    setLine(t, "toast__title", label || "GoldHEN");
-    setLine(t, "toast__ok", tones.ok);
-    setLine(t, "toast__bye", tones.bye);
-    if (toastTimer) { clearTimeout(toastTimer); }
-    toastTimer = setTimeout(function () { t.className = "toast"; }, 10000);
+    showReady(pick(TONES).ok);
   }
 
   /* ---------- التشغيل ---------- */
@@ -277,19 +370,17 @@
     var x = $("mkAutoCancel"); if (x) { x.onclick = function () { cancelCountdown(false); }; }
     var at = $("mkAutoText");
     if (at) { at.onclick = function () { cancelCountdown(true); runMain(false); }; }
-    var t = $("mkToast"); if (t) { t.onclick = function () { t.className = "toast"; }; }
+    var rd = $("mkReady");
+    if (rd) { rd.onclick = hideReady; }
 
-    var once = function () {
-      var el = document.documentElement;
-      var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen;
-      if (fn) { try { fn.call(el); } catch (e) { } }
-      document.removeEventListener("click", once, false);
-      document.removeEventListener("keydown", once, false);
-    };
-    document.addEventListener("click", once, false);
-    document.addEventListener("keydown", once, false);
+    if (!state.isPS4) { gateDone = true; }
+    wireGate();
+
     var hint = $("mkFsHint");
-    if (hint) { hint.onclick = function () { once(); }; }
+    if (hint) { hint.onclick = function (e) { if (e && e.preventDefault) { e.preventDefault(); } requestFs(); }; }
+
+    /* محاولة مبكّرة: قد يقبلها المتصفح فيمتلئ فوراً بلا بوابة. */
+    requestFs();
 
     renderStatus();
     setInterval(renderStatus, 1500);

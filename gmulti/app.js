@@ -1,20 +1,26 @@
 /* ============================================================
-   مِفتاح مكنون — gmulti 7.00—14.02
+   مِفتاح مكنون — gmulti 5.05 — 14.02
    شاشة تلقائية بلا أزرار: نفس آلية g2all، بتصميم مكنون الذهبي.
+   ES5 خالص: بلا let/const، بلا arrow، بلا Promise، بلا قوالب نصية.
 
    الترتيب:
      ١. كاش واحد يُثبَّت تلقائياً (شريط نسبة).
-     ٢. يُفحص GoldHEN: إن كان يعمل مسبقاً لا نُعيد السلسلة.
-     ٣. تُحقن السلسلة المناسبة للإصدار فوراً — لا زر ولا عدّاد.
-     ٤. يُنتظر GoldHEN فعلياً على المنفذ 9090.
-     ٥. إشعار مكنون: بطاقة بصرية في الصفحة + إشعار نظام على الجهاز.
+     ٢. فحص سريع (٥٠٠ms) هل GoldHEN يعمل مسبقاً.
+        إن كان يعمل: لا ملء شاشة، لا عدّاد، رسالة واحدة فقط.
+     ٣. بوابة ملء الشاشة: «اضغط □ أو أي زر للمتابعة».
+     ٤. عدّاد ٥ ثوانٍ ✓ قابل للإلغاء. الإلغاء يُظهر الزر اليدوي وحده.
+     ٥. تُحقن السلسلة المناسبة، ثم يُنتظر GoldHEN على 9090.
+     ٦. بطاقة «جاهز» في المنتصف + إشعار النظام + خروج من ملء الشاشة.
    ============================================================ */
 (function (window, document) {
   "use strict";
 
   var CFG = window.MK_CFG;
-  var state = { isPS4: false, fw: null, hen: null, started: false, cached: false };
+  var state = { isPS4: false, fw: null, hen: null, started: false, busy: false };
   var cacheSettled = false, probeSettled = false;
+  var gateOpen = false, gateDone = false, countStarted = false;
+  var autoTimer = null, autoLeft = 0;
+  var AUTO_SECONDS = 5;
 
   function $(id) { return document.getElementById(id); }
 
@@ -27,10 +33,91 @@
     return '<span class="pill' + (c ? " " + c : "") + '">' + t + "</span>";
   }
 
-  function showRun() {
-    if (document.body) { document.body.className = ""; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  /* ============================================================
+     ملء الشاشة — البوابة
+     المتصفح يرفض requestFullscreen() بلا ضغطة مستخدم، فنعرض بوابة
+     كبيرة، وأول ضغطة (أي زر على اليد أو نقرة) تُنفّذ الملء.
+     ============================================================ */
+  function fsEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement ||
+      document.webkitCurrentFullScreenElement || null;
   }
 
+  function requestFs() {
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen ||
+      el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (!fn) { return; }
+    try { fn.call(el); } catch (e) { /* رفض المتصفح — نبقى على مقاس الشاشة */ }
+  }
+
+  function exitFs() {
+    var fn = document.exitFullscreen || document.webkitExitFullscreen ||
+      document.webkitCancelFullScreen || document.mozCancelFullScreen;
+    if (!fn) { return; }
+    try { fn.call(document); } catch (e) { }
+  }
+
+  function openGate() {
+    if (gateOpen || gateDone) { return; }
+    var g = $("mkGate");
+    if (!g) { gateDone = true; return; }
+    gateOpen = true;
+    g.className = "gate gate--in";
+  }
+
+  function closeGate() {
+    var g = $("mkGate");
+    if (g) { g.className = "gate"; }
+    gateOpen = false;
+    gateDone = true;
+    requestFs();          /* داخل معالج الضغطة: مسموح */
+    decide();
+  }
+
+  function wireGate() {
+    var g = $("mkGate");
+    if (!g) { gateDone = true; return; }
+    g.onclick = closeGate;
+    document.addEventListener("keydown", function (e) {
+      if (!gateOpen) { return; }
+      if (e && e.preventDefault) { e.preventDefault(); }
+      closeGate();
+    }, false);
+  }
+
+  /* ============================================================
+     بطاقة «جاهز» في المنتصف — تدمج التوقيع ورسالة العودة للقائمة
+     ============================================================ */
+  var TONES = [
+    "تم التفعيل بنجاح",
+    "الجهاز مفتوح — طاب لعبك",
+    "جاهز",
+    "أُذِن للجهاز بالانفتاح",
+    "تمّ — بلا عناء"
+  ];
+
+  function showReady(text) {
+    var r = $("mkReady");
+    if (!r) { return; }
+    var els = r.getElementsByClassName("ready__ok");
+    if (els.length && text) { els[0].innerHTML = text; }
+    r.className = "ready ready--in";
+    exitFs();             /* بعد النجاح نُصغّر ملء الشاشة كما طُلب */
+  }
+
+  function hideReady() {
+    var r = $("mkReady");
+    if (r) { r.className = "ready"; }
+  }
+
+  function announce() { showReady(pick(TONES)); }
+
+  /* ============================================================
+     ١) الكاش
+     ============================================================ */
   function strip(show, text, pct, cls) {
     var b = $("mkCacheStrip");
     if (!b) { return; }
@@ -43,11 +130,14 @@
     }
   }
 
-  /* ---------- ١) الكاش ---------- */
+  function showRun() {
+    if (document.body) { document.body.className = ""; }
+  }
+
   function wireCache() {
     var app = window.applicationCache;
     if (!app || app.status === 1 || app.status === 4) {
-      cacheSettled = true; showRun(); maybeRun(); return;
+      cacheSettled = true; showRun(); decide(); return;
     }
 
     strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
@@ -59,7 +149,7 @@
     function settle(text, cls, pct) {
       if (text) { strip(true, text, pct, cls); setTimeout(function () { strip(false); }, 7000); }
       else { strip(false); }
-      cacheSettled = true; showRun(); maybeRun();
+      cacheSettled = true; showRun(); decide();
     }
     app.addEventListener("cached", function () {
       settle('<span class="good">تم تثبيت الحزمة — تعمل الآن بلا إنترنت.</span>', "strip--done", 100);
@@ -73,74 +163,160 @@
     }, false);
   }
 
-  /* ---------- ٢) فحص GoldHEN ---------- */
+  /* ============================================================
+     ٢) فحص GoldHEN — ٥٠٠ms وإلغاء صريح، لا تعليق للمتصفح
+     مسارَان بالتوازي: XHR بمهلة وإلغاء، ووسم script يرى ردّ
+     الخادم حتى لو منع CORS قراءته. أيّهما أثبت الوجود كفى.
+     ============================================================ */
   function probeHen() {
-    if (!state.isPS4) { probeSettled = true; maybeRun(); return; }
-    var done = false;
-    var el = document.createElement("script");
-    var timer = setTimeout(function () { finish(null); }, 2500);
+    if (!state.isPS4) { probeSettled = true; decide(); return; }
+
+    var done = false, hits = 0, xhr = null, el = null, timer = null;
+
     function finish(v) {
       if (done) { return; }
-      done = true; clearTimeout(timer);
-      state.hen = v; probeSettled = true; renderStatus(); maybeRun();
+      if (v === true) { done = true; }
+      else {
+        hits++;
+        if (hits < 2) { return; }
+        done = true;
+      }
+      if (timer) { clearTimeout(timer); timer = null; }
+      try {
+        if (xhr) { xhr.onload = xhr.onerror = xhr.ontimeout = null; xhr.abort(); }
+      } catch (e) { }
+      try {
+        if (el && el.parentNode) {
+          el.onload = el.onerror = null;
+          el.parentNode.removeChild(el);
+        }
+      } catch (e) { }
+      state.hen = (v === true);
+      probeSettled = true;
+      renderStatus();
+      decide();
     }
-    el.onload = function () { finish(true); };
-    el.onerror = function () { finish(false); };
-    el.src = "http://127.0.0.1:9090/?probe=" + new Date().getTime();
-    document.head.appendChild(el);
+
+    timer = setTimeout(function () { finish(false); }, 500);
+
+    try {
+      xhr = new XMLHttpRequest();
+      xhr.open("GET", "http://127.0.0.1:9090/?p=" + new Date().getTime(), true);
+      xhr.timeout = 500;
+      xhr.onload = function () { finish(true); };
+      xhr.onerror = function () { finish(false); };
+      xhr.ontimeout = function () {
+        try { xhr.abort(); } catch (e) { }
+        finish(false);
+      };
+      xhr.send();
+    } catch (e) { finish(false); }
+
+    try {
+      el = document.createElement("script");
+      el.onload = function () { finish(true); };
+      el.onerror = function () { finish(false); };
+      el.src = "http://127.0.0.1:9090/?s=" + new Date().getTime();
+      document.head.appendChild(el);
+    } catch (e) { finish(false); }
   }
 
-  /* ---------- ٤) انتظار جاهزية GoldHEN ---------- */
+  /* ============================================================
+     ٤) انتظار جاهزية GoldHEN بعد حقن السلسلة
+     ============================================================ */
   function waitForHen(cb, n) {
     if (n > 30 || !state.isPS4) { cb(false); return; }
     var s = document.createElement("script");
-    var t = setTimeout(function () { s.onload = s.onerror = null; waitForHen(cb, n + 1); }, 1000);
+    var t = setTimeout(function () {
+      s.onload = s.onerror = null;
+      waitForHen(cb, n + 1);
+    }, 1000);
     s.onload = function () { clearTimeout(t); cb(true); };
     s.onerror = function () { clearTimeout(t); waitForHen(cb, n + 1); };
     s.src = "http://127.0.0.1:9090/?wait=" + n;
     document.head.appendChild(s);
   }
 
-  /* ---------- ٥) البطاقة البصرية ---------- */
-  var TONES = [
-    { ok: "تم التفعيل بنجاح", bye: "مع تحياتي" },
-    { ok: "الجهاز مفتوح — طاب لعبك", bye: "بكل سرور" },
-    { ok: "جاهز", bye: "مع أطيب التحيات" },
-    { ok: "أُذِن للجهاز بالانفتاح", bye: "وتقبّل الله" },
-    { ok: "تمّ — بلا عناء", bye: "في خدمتك" }
-  ];
-
-  function announce() {
-    var t = $("mkToast");
-    if (!t) { return; }
-    var tone = TONES[Math.floor(Math.random() * TONES.length)];
-    var variants = ["v1", "v2", "v3", "v4", "v5"];
-    var pinned = null;
-    try { pinned = window.localStorage.getItem("mkToastStyle"); } catch (e) { }
-    var v = (pinned && pinned !== "random") ? pinned : variants[Math.floor(Math.random() * variants.length)];
-    t.className = "toast toast--" + v + " toast--in";
-    var title = t.getElementsByClassName("toast__title");
-    var ok = t.getElementsByClassName("toast__ok");
-    var bye = t.getElementsByClassName("toast__bye");
-    if (title.length) { title[0].innerHTML = "GoldHEN"; }
-    if (ok.length) { ok[0].innerHTML = tone.ok; }
-    if (bye.length) { bye[0].innerHTML = tone.bye; }
-    setTimeout(function () { t.className = "toast"; }, 10000);
+  /* ============================================================
+     ٥) العدّاد — ٥ ثوانٍ، والإلغاء يكشف الزر اليدوي وحده
+     ============================================================ */
+  function autoRow(show, html) {
+    var box = $("mkAuto");
+    if (!box) { return; }
+    box.style.display = show ? "block" : "none";
+    if (html) {
+      var t = $("mkAutoText");
+      if (t) { t.innerHTML = html; }
+    }
   }
 
-  /* ---------- ٣) التشغيل التلقائي ---------- */
-  function maybeRun() {
-    if (state.started || !cacheSettled || !probeSettled) { return; }
-    state.started = true;
+  function revealManual() {
+    var r = $("mkRun");
+    if (r) { r.style.display = "block"; }
+  }
 
+  function cancelCountdown(silent) {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    autoRow(false);
+    revealManual();
+    if (!silent) {
+      msg("أُلغي التشغيل التلقائي — اضغط <b>GoldHEN</b> متى شئت.");
+    }
+  }
+
+  function startCountdown() {
+    if (state.busy) { return; }
+    autoLeft = AUTO_SECONDS;
+    autoRow(true, "يبدأ التفعيل تلقائياً بعد <b>" + autoLeft + "</b> ثوانٍ");
+    msg("جهازك <b>" + (state.fw || CFG.fw) + "</b>. التشغيل التلقائي جاهز — ولا تلمس الصفحة بعد بدئه.");
+    if (autoTimer) { clearInterval(autoTimer); }
+    autoTimer = setInterval(function () {
+      autoLeft--;
+      if (autoLeft <= 0) {
+        clearInterval(autoTimer); autoTimer = null; autoRow(false);
+        runMain(true);
+        return;
+      }
+      autoRow(true, "يبدأ التفعيل تلقائياً بعد <b>" + autoLeft + "</b> ثوانٍ");
+    }, 1000);
+  }
+
+  /* ============================================================
+     ٣) القرار — يُنتظر الكاش والفحص معاً
+     ============================================================ */
+  var decided = false;
+
+  function decide() {
+    if (!cacheSettled || !probeSettled) { return; }
     if (!state.isPS4) {
       msg("وضع المعاينة — السلاسل تعمل على البلايستيشن فقط.");
       return;
     }
+
     if (state.hen === true) {
-      msg('<span class="good">GoldHEN يعمل مسبقاً.</span> لم نُعد تشغيل السلسلة.');
+      if (decided) { return; }
+      decided = true;
+      exitFs();
+      msg('<span class="good">تم بالفعل تفعيل GoldHEN مسبقاً.</span> لا حاجة لإعادة التفعيل.');
       return;
     }
+
+    if (!gateDone) { openGate(); return; }
+    if (countStarted) { return; }
+    countStarted = true;
+    decided = true;
+    startCountdown();
+  }
+
+  /* ============================================================
+     ٦) التشغيل
+     ============================================================ */
+  function runMain(automatic) {
+    if (autoTimer) { cancelCountdown(true); }
+    if (state.started) { return; }
+    state.started = true;
+    state.busy = true;
+
     if (typeof window.MK_SEND !== "function") {
       msg('<span class="bad">لم يُحمَّل محرّك السلاسل.</span>');
       return;
@@ -148,25 +324,32 @@
 
     msg("جارٍ تشغيل السلسلة… <span class=\"log\">لا تلمس الصفحة.</span>");
 
-    window.MK_SEND("", "GoldHEN", function (ok) {
+    window.MK_SEND("", CFG.label, function (ok) {
+      state.busy = false;
+
       if (!ok) {
-        if (window.MK_NOTE) { msg('<span class="bad">' + window.MK_NOTE + "</span>"); window.MK_NOTE = ""; }
-        else { msg('<span class="bad">تعذّرت السلسلة.</span> أعد فتح الصفحة ثم جرّب مرة واحدة.'); }
+        if (window.MK_NOTE) {
+          msg('<span class="bad">' + window.MK_NOTE + "</span>");
+          window.MK_NOTE = "";
+        } else {
+          msg('<span class="bad">تعذّرت السلسلة.</span> أعد فتح الصفحة ثم جرّب مرة واحدة.');
+        }
+        revealManual();
         return;
       }
 
       msg("نُفّذت السلسلة — <span class=\"log\">في انتظار GoldHEN…</span>");
 
-      /* إشعار نظام مؤكد: لا نرسل البطاقة قبل أن يصبح binloader جاهزاً. */
-      waitForHen(function (ready) {
+      waitForHen(function () {
         msg('<span class="good">تم تفعيل GoldHEN.</span>');
-        announce();                      /* إشعار الويب — بطاقة مكنون */
+        announce();
 
-        var file = CFG.cards[Math.floor(Math.random() * CFG.cards.length)];
+        var file = pick(CFG.cards);
         window.MK_SEND(file, "بطاقة مكنون", function (sent) {
           msg('<span class="good">تم تفعيل GoldHEN.</span> ' +
             (sent ? "أُرسل إشعار مكنون إلى النظام."
-                  : "أُرسلت البطاقة على الشاشة — تعذّر تأكيد إشعار النظام."));
+                  : "البطاقة على الشاشة — تعذّر تأكيد إشعار النظام."));
+          showReady();
         });
       }, 0);
     });
@@ -189,30 +372,25 @@
     var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
     state.isPS4 = m !== null;
     state.fw = m ? parseFloat(m[1]) : null;
+    if (!state.isPS4) { gateDone = true; }
 
-    var once = function () {
-      var el = document.documentElement;
-      var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen;
-      if (fn) { try { fn.call(el); } catch (e) { } }
-      document.removeEventListener("click", once, false);
-      document.removeEventListener("keydown", once, false);
-    };
-    document.addEventListener("click", once, false);
-    document.addEventListener("keydown", once, false);
-    var hint = $("mkFsHint");
-    if (hint) { hint.onclick = function () { once(); }; }
+    wireGate();
 
-    var t = $("mkToast");
-    if (t) { t.onclick = function () { t.className = "toast"; }; }
+    var g = $("mkGoldhen");
+    if (g) { g.onclick = function () { runMain(false); }; }
+    var x = $("mkAutoCancel");
+    if (x) { x.onclick = function () { cancelCountdown(false); }; }
+    var at = $("mkAutoText");
+    if (at) { at.onclick = function () { cancelCountdown(true); runMain(false); }; }
+    var rd = $("mkReady");
+    if (rd) { rd.onclick = hideReady; }
 
     renderStatus();
 
-    /* ?toast=1 — معاينة إشعار الويب على الحاسوب للتأكد من ظهور البطاقة. */
     if (/[?&]toast=/.test(window.location.search || "")) {
       setTimeout(function () { announce(); }, 400);
     }
 
-    /* معاينة حالة التثبيت على الحاسوب */
     if (/[?&]installing=/.test(window.location.search || "")) {
       var pct = 0;
       strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
@@ -224,9 +402,19 @@
       return;
     }
 
+    /* محاولة مبكّرة: قد يقبلها المتصفح فيمتلئ فوراً بلا بوابة. */
+    requestFs();
+
     wireCache();
     probeHen();
-    setTimeout(function () { cacheSettled = true; probeSettled = true; maybeRun(); }, 12000);
+
+    /* صمّام أمان: لا نترك المستخدم معلّقاً لو صمت المتصفح. */
+    setTimeout(function () {
+      cacheSettled = true;
+      probeSettled = true;
+      showRun();
+      decide();
+    }, 12000);
   }
 
   if (document.readyState === "loading") {

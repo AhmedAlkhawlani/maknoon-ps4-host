@@ -300,6 +300,8 @@ def build(name, cfg):
     html = html.replace('<span class="fwcard__fw">6.72</span>', '<span class="fwcard__fw">%s</span>' % cfg["fw"])
     html = html.replace("هذه الصفحة لا تعمل إلا على 6.72", "هذه الصفحة لإصدار %s" % cfg["fw"])
     html = html.replace('href="classic.html"', 'href="%s"' % cfg["classic"])
+    # لا نُبقي مراجع قالب 6.72 (engine.js/jb.js) ثم نضيف مراجع الإصدار.
+    html = html.replace('<script src="engine.js"></script>\n<script src="jb.js"></script>\n', '')
     html = html.replace('<script src="app.js"></script>',
                         '<script src="config.js"></script>\n<script src="engine.js"></script>\n<script src="app.js"></script>')
     open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write(html)
