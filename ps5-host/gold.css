@@ -1,0 +1,329 @@
+/* ============================================================
+   مِفتاح مكنون — PS5
+   CSS كلاسيكي عمداً: بلا Grid، بلا flex، بلا var()، بلا rem.
+   السبب: نفس الهوية تعمل على متصفح PS5 وعلى GitHub Pages
+   وعلى أي متصفح قديم دون أي فرق بصري.
+   ============================================================ */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0C0E11;
+  color: #E9E4D8;
+  font-family: Tahoma, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: center;
+}
+
+a { color: #D4AF37; text-decoration: none; }
+a:hover { color: #F0C75E; }
+
+/* ---------- الترويسة ---------- */
+.p5top {
+  padding: 16px 0 12px;
+  border-bottom: 1px solid #262A31;
+  text-align: right;
+  width: 94%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.p5mark {
+  float: right;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  margin: 0 0 0 12px;
+}
+
+.p5brand {
+  padding-top: 4px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #F0C75E;
+  letter-spacing: 0.5px;
+}
+
+.p5tag {
+  font-size: 12px;
+  color: #8A8578;
+}
+
+.p5chip {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 9px;
+  border: 1px solid #D4AF37;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #D4AF37;
+  vertical-align: middle;
+}
+
+/* ---------- الحاوية ---------- */
+.p5wrap {
+  width: 94%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0 26px;
+  text-align: center;
+}
+
+.p5title {
+  margin: 6px 0 4px;
+  font-size: 27px;
+  font-weight: bold;
+  color: #E9E4D8;
+}
+
+.p5sub {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #9A9384;
+}
+
+/* ---------- شريط الجهاز المكتشف ---------- */
+.banner {
+  display: none;
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  border: 1px solid #D4AF37;
+  background-color: #1A1710;
+  font-size: 12.5px;
+  color: #F0C75E;
+}
+
+.banner.on { display: block; }
+
+/* ---------- أرقام سريعة ---------- */
+.p5stats {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.stat {
+  display: inline-block;
+  *display: inline;
+  zoom: 1;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 31%;
+  min-width: 190px;
+  margin: 6px 4px;
+  padding: 14px 10px 12px;
+  border: 1px solid #2E323A;
+  background-color: #14171C;
+  vertical-align: top;
+}
+
+.stat .num {
+  display: block;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #F0C75E;
+}
+
+.stat .lbl {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  color: #8A8578;
+}
+
+/* ---------- الصناديق ---------- */
+.p5box {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid #2E323A;
+  background-color: #14171C;
+  text-align: right;
+  font-size: 13px;
+  color: #B4AFA2;
+}
+
+.p5box h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #F0C75E;
+  letter-spacing: 0.3px;
+}
+
+.p5box h2 .n {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  border: 1px solid #D4AF37;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+  color: #D4AF37;
+  vertical-align: middle;
+}
+
+.p5box p { margin: 0 0 9px; }
+.p5box p:last-child { margin-bottom: 0; }
+.p5box b { color: #E9E4D8; }
+.p5box code {
+  padding: 1px 5px;
+  background-color: #0F1216;
+  border: 1px solid #262A31;
+  font-family: Courier, "Courier New", monospace;
+  font-size: 12px;
+  color: #F0C75E;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.p5box ol {
+  margin: 8px 18px 0 0;
+  padding: 0;
+}
+
+.p5box li { margin: 0 0 7px; }
+
+.p5note {
+  border-color: #3A3427;
+  background-color: #17140E;
+}
+
+/* ---------- بطاقات التنزيل ---------- */
+.p5dl { margin: 0 0 16px; text-align: center; }
+
+.dl {
+  display: inline-block;
+  *display: inline;
+  zoom: 1;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 46%;
+  min-width: 260px;
+  margin: 6px;
+  padding: 16px 14px 14px;
+  border: 1px solid #2E323A;
+  background-color: #14171C;
+  vertical-align: top;
+  text-align: center;
+}
+
+.dl .ico {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #6E6A60;
+}
+
+.dl .nm {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #E9E4D8;
+}
+
+.dl .sz {
+  display: block;
+  margin: 3px 0 8px;
+  font-size: 11.5px;
+  color: #8A8578;
+  direction: ltr;
+}
+
+.dl .desc {
+  display: block;
+  min-height: 46px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9A9384;
+}
+
+.dl .btn {
+  display: block;
+  padding: 11px 8px;
+  background-color: #D4AF37;
+  color: #0B0D10;
+  font-size: 13.5px;
+  font-weight: bold;
+}
+
+.dl .btn:hover { background-color: #F0C75E; color: #0B0D10; }
+
+.dl .sha {
+  display: block;
+  margin: 9px 0 0;
+  font-family: Courier, "Courier New", monospace;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #5E5A50;
+  direction: ltr;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ---------- جدول مصغّر ---------- */
+.p5tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+}
+
+.p5tbl th,
+.p5tbl td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #262A31;
+  text-align: right;
+  color: #B4AFA2;
+}
+
+.p5tbl th {
+  font-size: 11.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #D4AF37;
+  background-color: #101317;
+}
+
+.p5tbl td.v {
+  color: #E9E4D8;
+  direction: ltr;
+  text-align: left;
+  font-family: Courier, "Courier New", monospace;
+  font-size: 11.5px;
+}
+
+/* ---------- روابط سفلية ---------- */
+.p5back {
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+/* ---------- التذييل ---------- */
+.p5foot {
+  padding-top: 14px;
+  border-top: 1px solid #262A31;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #8A8578;
+}
+
+.p5foot b { color: #C9C3B6; }
+.p5foot .tel { color: #D4AF37; font-weight: bold; }
+.p5foot .fine {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #5E5A50;
+}
+
+@media screen and (max-width: 760px) {
+  .stat { width: 100%; margin: 6px 0; }
+  .dl { width: 100%; min-width: 0; margin: 6px 0; }
+  .dl .desc { min-height: 0; }
+  .p5mark { width: 44px; height: 44px; }
+  .p5tbl th, .p5tbl td { padding: 6px 6px; font-size: 11.5px; }
+}

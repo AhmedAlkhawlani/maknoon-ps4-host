@@ -1,0 +1,23 @@
+ps5-host/official — مرجع المصدر الرسمي
+=======================================
+
+المستودع : https://github.com/itsPLK/ps5-webkit-autoloader
+الإصدار  : v0.8.4   (نُشر 2026-11-23)
+الرخصة  : GNU General Public License v3.0  — النص الكامل في LICENSE
+
+الملفات هنا منزّلة حرفياً من صفحة الإصدار الرسمية ولم يُعدّل منها أي بايت:
+
+  webkit-autoloader-host_v0.8.4.py
+      https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.8.4/webkit-autoloader-host_v0.8.4.py
+
+  webkit-autoloader-installer_v0.8.4.elf
+      https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.8.4/webkit-autoloader-installer_v0.8.4.elf
+
+التحقق من السلامة:
+      shasum -a 256 -c SHA256SUMS
+
+التوثيق التفصيلي (الفحص، المنافذ، الذاكرة، العمل أوفلاين):
+      ../../docs/ps5-host-sources.md
+
+بموجب GPL-3.0 فإن إعادة توزيع هذين الملفين تُلزم بتوفير المصدر المقابل،
+وهو متاح كاملاً في المستودع أعلاه على وسم v0.8.4.

@@ -3,59 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِفتاح مكنون — PS5 قيد التجهيز</title>
+<title>مِفتاح مكنون — PS5 · تثبيت لمرة واحدة</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="mark.png">
-<style>
-body {
-  margin: 0; padding: 0;
-  background-color: #0B0D10;
-  color: #E9E4D8;
-  font-family: Tahoma, "Segoe UI", Arial, Helvetica, sans-serif;
-  font-size: 14px; line-height: 1.8;
-  text-align: center;
-}
-a { color: #D4AF37; text-decoration: none; }
-a:hover { color: #F0C75E; }
-.page { width: 92%; max-width: 720px; margin: 0 auto; padding: 40px 0 24px; }
-.mark { width: 84px; height: 84px; border: 0; }
-h1 { margin: 16px 0 4px; font-size: 30px; color: #F0C75E; }
-.sub { margin: 0; font-size: 14px; color: #9A9384; }
-.box {
-  margin: 26px 0 0; padding: 22px 18px;
-  border: 1px solid #2E323A; background-color: #14171C;
-}
-.box p { margin: 0 0 10px; color: #B4AFA2; }
-.badge {
-  display: inline-block; padding: 5px 16px;
-  border: 1px solid #D4AF37; color: #F0C75E;
-  font-size: 12px; letter-spacing: 1px;
-}
-.back { display: inline-block; margin-top: 22px; font-size: 13px; }
-.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid #262A31; font-size: 12px; color: #7E796D; }
-.foot b { color: #C9C3B6; }
-</style>
+<link rel="stylesheet" href="gold.css">
 </head>
 <body>
-<div class="page">
 
-  <img src="mark.png" width="84" height="84" alt="شعار مكنون" class="mark">
-  <h1>PS5</h1>
-  <p class="sub">PLAYSTATION 5 — مضيف الجيل الجديد</p>
+<div class="p5top">
+  <img src="mark.png" width="56" height="56" alt="شعار مكنون" class="p5mark">
+  <div class="p5brand"><span class="p5chip">PS5</span>مِفتاح مكنون</div>
+  <div class="p5tag">PLAYSTATION 5 — مسار التثبيت لمرة واحدة</div>
+</div>
 
-  <div class="box">
-    <span class="badge">قيد التجهيز</span>
-    <p>نُجهّز مسارات PS5 على مراحل نظيفة، بنفس معايير الاستقرار التي بُنيت عليها صفحات PS4.</p>
-    <p>ستُفتح هذه الصفحة تلقائياً من بوابة الأجيال عند اكتمالها.</p>
+<div class="p5wrap">
+
+  <h1 class="p5title">PS5 · مفتاح مكنون</h1>
+  <p class="p5sub">ثبّت مرة واحدة على الجهاز، ثم يعمل أوفلاين تماماً — بلا حاسوب وبلا إنترنت.</p>
+
+  <div class="banner" id="banner"></div>
+
+  <div class="p5stats">
+    <div class="stat">
+      <span class="num" dir="ltr">3.00 – 13.60</span>
+      <span class="lbl">نطاق إصدارات PS5 المدعوم</span>
+    </div>
+    <div class="stat">
+      <span class="num">مرة واحدة</span>
+      <span class="lbl">ثم لا حاجة لأي سيرفر بعدها</span>
+    </div>
+    <div class="stat">
+      <span class="num">صفر</span>
+      <span class="lbl">روابط خارجية وقت التشغيل</span>
+    </div>
   </div>
 
-  <a class="back" href="../index.html">&#8592; العودة إلى بوابة الأجيال</a>
+  <div class="p5box">
+    <h2>نظرة عامة — الفرق عن PS4</h2>
+    <p>في PS4 يحتاج الجهاز إلى السيرفر في <b>كل تشغيل</b>. أما PS5 فطريقته مختلفة جذرياً:
+       المثبّت يعمل <b>على الجهاز نفسه</b>، يعبّئ الصفحة في الكاش، وينشئ تطبيقاً على الشاشة الرئيسية
+       باسم <code>WKAL00001</code>.</p>
+    <p>بعد <b>إعادة تشغيل واحدة</b> يفتح العميل التطبيق من الشاشة الرئيسية ويعمل كل شيء محلياً
+       داخل الجهاز. لا حاجة للحاسوب ولا للإنترنت ولا لقطعة الشبكة بعد ذلك.</p>
+    <p>أي أن المضيف المرفق يُستخدم <b>مرة واحدة فقط لكل جهاز</b> — وليس في كل جلسة لعب.</p>
+  </div>
 
-  <div class="foot">
+  <div class="p5box">
+    <h2><span class="n">1</span>جهّز فلاشة البايلودات</h2>
+    <p>أنشئ مجلداً باسم <code>ps5_autoloader</code> في <b>جذر فلاشة USB</b>
+       (أو في المسار الداخلي <code>/data/ps5_autoloader</code> — الفلاشة لها الأولوية).</p>
+    <p>ضع داخله ملفات البايلودات <code>.elf</code> / <code>.bin</code> التي تستخدمها،
+       ومعها ملف <code>autoload.txt</code>. نموذج جاهز ومشروح موجود في
+       <a href="ps5_autoloader/autoload.txt" download>ps5_autoloader/autoload.txt</a>
+       وشرحه في <a href="ps5_autoloader/README_AR.txt" download>README_AR.txt</a>.</p>
+  </div>
+
+  <div class="p5box">
+    <h2><span class="n">2</span>شغّل المضيف على حاسوبك</h2>
+    <p>على حاسوب متصل بنفس شبكة PS5 (كابل أو واي فاي)، شغّل:</p>
+    <p><code>python3 webkit-autoloader-host_v0.8.4.py</code></p>
+    <p>سيطبع لك عنوان <b>IP</b> الحاسوب، ويخبرك أن DNS جاهز.
+       يتطلب <b>Python 3.11+</b> فقط — بلا أي مكتبة خارجية وبلا <code>pip</code>.</p>
+    <p>على Windows يكفي النقر المزدوج على نسخة <code>.exe</code> من صفحة الإصدارات الرسمية
+       إن لم يكن Python مثبتاً.</p>
+  </div>
+
+  <div class="p5box">
+    <h2><span class="n">3</span>وجّه DNS الجهاز إلى الحاسوب</h2>
+    <p>في PS5: <b>الإعدادات ← الشبكة ← إعداد اتصال الإنترنت ← إعداد يدوي</b>،
+       ثم في <b>إعدادات DNS</b> ضع <b>DNS الأساسي</b> = عنوان الحاسوب الذي طبعه المضيف.</p>
+    <p>المضيف يعيد توجيه <code>manuals.playstation.net</code> إلى نفسه فقط،
+       ويرفض كل اسم آخر — وهذا يمنع تحديثات النظام واتصال PSN أثناء العملية.</p>
+  </div>
+
+  <div class="p5box">
+    <h2><span class="n">4</span>افتح دليل المستخدم وثبّت</h2>
+    <p>في PS5: <b>الإعدادات ← دليل المستخدم (User's Guide)</b>.
+       تُفتح صفحة التثبيت تلقائياً من الحاسوب.</p>
+    <p>اضغط زر التثبيت وانتظر حتى ينتهي — يعبّئ الكاش وينشئ تطبيق
+       <b>WebKit Autoloader</b> على الشاشة الرئيسية. لا تُغلق الجهاز أثناء ذلك.</p>
+  </div>
+
+  <div class="p5box">
+    <h2><span class="n">5</span>أعد التشغيل مرة واحدة</h2>
+    <p>أعد تشغيل PS5، ثم شغّل <b>WebKit Autoloader</b> من الشاشة الرئيسية.
+       يعمل كل شيء من داخل الجهاز: بلا حاسوب، بلا إنترنت، بلا فلاشة.</p>
+    <p>يمكنك بعدها إعادة DNS إلى <b>تلقائي</b> في إعدادات الشبكة.</p>
+  </div>
+
+  <div class="p5dl">
+    <div class="dl">
+      <span class="ico">HOST · PC</span>
+      <span class="nm">المضيف الرسمي</span>
+      <span class="sz">2.95 MB · Python 3.11+</span>
+      <span class="desc">يشغّل DNS + HTTPS على حاسوبك ليصل PS5 إلى صفحة التثبيت. يُستخدم مرة واحدة فقط.</span>
+      <a class="btn" href="official/webkit-autoloader-host_v0.8.4.py" download>تنزيل المضيف</a>
+      <span class="sha">SHA-256 753f01f0…</span>
+    </div>
+    <div class="dl">
+      <span class="ico">INSTALLER · PS5</span>
+      <span class="nm">مثبّت التطبيق</span>
+      <span class="sz">1.80 MB · x86-64 ELF</span>
+      <span class="desc">يُرسل إلى الجهاز عبر elfldr أو Payload Manager لمن هو مفتوح أصلاً. يعبّئ الكاش وينشئ التطبيق.</span>
+      <a class="btn" href="official/webkit-autoloader-installer_v0.8.4.elf" download>تنزيل المثبّت</a>
+      <span class="sha">SHA-256 6224b1d4…</span>
+    </div>
+  </div>
+
+  <div class="p5box">
+    <h2>ملف البايلودات — autoload.txt</h2>
+    <p>اسم ملف واحد في كل سطر، حساس لحالة الأحرف، ويجب أن يطابق اسم الملف حرفياً.
+       أضف سطراً مثل <code>!1000</code> لجعل المحمّل ينتظر 1000 مللي ثانية قبل البايلود التالي.</p>
+    <p>إن لم يوجد <code>autoload.txt</code> إطلاقاً، يشغّل المحمّل <b>Payload Manager</b>
+       تلقائياً لتختار البايلودات من واجهة الويب — وهذا سلوك رسمي مقصود.</p>
+    <p><a href="ps5_autoloader/autoload.txt" download>نزّل النموذج الجاهز</a> ·
+       <a href="ps5_autoloader/README_AR.txt" download>اقرأ الشرح العربي</a></p>
+  </div>
+
+  <div class="p5box p5note">
+    <h2>ملاحظات للمشغّل</h2>
+    <table class="p5tbl">
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>مكتبات Python</td><td class="v">stdlib only — 0 pip</td></tr>
+      <tr><td>DNS</td><td class="v">UDP 53 (--dns-port)</td></tr>
+      <tr><td>HTTPS</td><td class="v">TCP 443 (--https-port)</td></tr>
+      <tr><td>HTTP اختياري</td><td class="v">--http-port 8080</td></tr>
+      <tr><td>الذاكرة عند التشغيل</td><td class="v">~52 MB RSS</td></tr>
+    </table>
+    <p style="margin-top:10px;">كل المنافذ قابلة للتغيير عبر سطر الأوامر، فلا تعارض مع أي خدمة أخرى.
+       المضيف لا يعدّل أي ملف على الجهاز إلا عبر المثبّت الرسمي.</p>
+  </div>
+
+  <div class="p5back">
+    <a href="../index.html">&#8592; العودة إلى بوابة الأجيال</a>
+  </div>
+
+  <div class="p5foot">
     <b>احمد الخولاني</b> لصيانة وتعبئة ألعاب البلايستيشن PS3 · PS4 · PS5<br>
-    هاتف وتلجرام: <span dir="ltr">775057134</span>
+    هاتف وتلجرام: <span class="tel" dir="ltr">775057134</span>
+    <div class="fine">
+      الملفات الرسمية مأخوذة كما هي من itsPLK/ps5-webkit-autoloader v0.8.4 · رخصة GPL-3.0 ·
+      لم يُعدّل أي سطر برمجي داخلها.
+    </div>
   </div>
 
 </div>
+
+<script type="text/javascript">
+(function () {
+  var ua = navigator.userAgent || "";
+  var up = ua.toUpperCase();
+  var b = document.getElementById("banner");
+  var i = up.indexOf("PLAYSTATION 5 ");
+  if (i < 0) { i = up.indexOf("PLAYSTATION5 "); }
+  if (i < 0) { return; }
+  var rest = ua.substr(i + 14);
+  var v = "";
+  var j = 0;
+  while (j < rest.length && j < 6) {
+    var ch = rest.charAt(j);
+    if ((ch >= "0" && ch <= "9") || ch === ".") { v += ch; j++; } else { break; }
+  }
+  var num = parseFloat(v);
+  if (!b) { return; }
+  if (isNaN(num)) {
+    b.innerHTML = "تم اكتشاف جهاز PS5. اتبع الخطوات بالترتيب أدناه.";
+    b.className = "banner on";
+    return;
+  }
+  if (num >= 3 && num <= 13.6) {
+    b.innerHTML = "تم اكتشاف PS5 على الإصدار <b dir=\"ltr\">" + v +
+      "</b> — مدعوم. اتبع الخطوات بالترتيب.";
+  } else {
+    b.innerHTML = "تم اكتشاف PS5 على الإصدار <b dir=\"ltr\">" + v +
+      "</b> — خارج النطاق المدعوم <span dir=\"ltr\">3.00 – 13.60</span>.";
+  }
+  b.className = "banner on";
+})();
+</script>
+
 </body>
 </html>
