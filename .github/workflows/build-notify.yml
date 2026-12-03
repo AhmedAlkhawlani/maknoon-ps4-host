@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "notify/**"
+      - "ps4-host/notify/**"
       - ".github/workflows/build-notify.yml"
 
 jobs:
@@ -38,14 +38,14 @@ jobs:
         run: make -C .ps4sdk/libPS4
 
       - name: Build payloads
-        run: make -C notify PS4SDK="$GITHUB_WORKSPACE/.ps4sdk/libPS4"
+        run: make -C ps4-host/notify PS4SDK="$GITHUB_WORKSPACE/.ps4sdk/libPS4"
 
       - name: List results
-        run: ls -l notify/*.bin
+        run: ls -l ps4-host/notify/*.bin
 
       - name: Upload payloads
         uses: actions/upload-artifact@v4
         with:
           name: maknoon-notify
-          path: notify/*.bin
+          path: ps4-host/notify/*.bin
           if-no-files-found: error

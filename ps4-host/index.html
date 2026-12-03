@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِفتاح مكنون — PS4 Exploit Host</title>
+<meta name="description" content="مضيف استغلال PS4 — اختر إصدار جهازك بضغطة واحدة. كل إصدار صفحة مستقلة وكاش مستقل.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="brand/maknoon-favicon.svg">
+<link rel="stylesheet" href="hub.css">
+<script src="brand/quotes.js"></script>
+</head>
+<body>
+
+<div class="stage">
+<div class="inner">
+<div class="wrap">
+
+  <div class="top">
+    <img class="mark" src="brand/maknoon-mark.svg" alt="شعار مكنون">
+    <span class="brand-name">مِفتاح مكنون</span>
+    <span class="chip">GOLD</span>
+    <span class="status" id="mkStatus"></span>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">PS4 Exploit Host</div>
+    <h1 class="title">اختر إصدار جهازك</h1>
+    <p class="lead">
+      كل إصدار صفحة مستقلة: كاشها الخاص، محرّكها الخاص، وبايلوداتها.
+      فشل إصدار لا يمسّ غيره.
+    </p>
+  </div>
+
+  <div class="quote-wrap">
+    <p class="quote" id="mkQuote"><span>&laquo;لا تجعل الألعاب تلهيك عن الصلاة&raquo;</span></p>
+  </div>
+
+  <div class="doors">
+
+    <a class="door" href="672/" data-fw="6.72">
+      <span class="door__fw">6.72</span>
+      <span class="door__tag">ذهبي · مُختبر</span>
+      <span class="door__note">
+        واجهة مكنون الكاملة، كاش مستقل 1.78 ميغابايت،
+        وتثبيت يفحص كل ملف قبل التنزيل.
+      </span>
+      <span class="door__go">ادخل</span>
+    </a>
+
+    <a class="door" href="g505/" data-fw="5.05">
+      <span class="door__fw">5.05</span>
+      <span class="door__tag">ذهبي · جديد</span>
+      <span class="door__note">
+        الصفحة الذهبية المستقلة — كاش واحد،
+        كل بايلوداتها وموداتها.
+      </span>
+      <span class="door__go">ادخل</span>
+    </a>
+
+    <a class="door" href="gmulti/">
+      <span class="door__fw door__fw--multi">7 — 14 · 9.00</span>
+      <span class="door__tag">ذهبي · جديد</span>
+      <span class="door__note">
+        تشمل 9.00 بلا فلاشة (PSFree)، وسلاسل 7.00 حتى 14.02
+        تُختار تلقائياً بصفحة وكاش مستقلين.
+      </span>
+      <span class="door__go">ادخل</span>
+    </a>
+
+  </div>
+
+  <p class="note">
+      مسارات التشغيل الذهبية كلها بلا فلاشة USB. مسار 9.00 القديم (pOOBs4)
+      يحتاج فلاشة، لذلك لا يُعرض هنا؛ إن كان جهازك 9.00 فادخل «7 — 14» —
+      فهي تشغيله عبر PSFree بلا فلاشة.
+    </p>
+
+    <div class="links">
+    <a class="btn" href="classic.html">الفهرس الكلاسيكي الكامل</a>
+    <a class="btn" href="restore/index.html">الاستعادة إلى دليل المستخدم</a>
+  </div>
+
+  <p class="note" id="mkNote">
+    للعمل دون إنترنت: افتح صفحة إصدارك مرة واحدة حتى تُثبَّت الحزمة، ثم أعد فتح المتصفح.
+  </p>
+
+  <div class="foot">
+    <span class="credit">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
+    <span class="credit">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+/* ES5 خالص — بلا arrow ولا let/const، كما في كل صفحات المضيف. */
+(function (window, document) {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  function pill(text, cls) {
+    return '<span class="pill' + (cls ? " " + cls : "") + '">' + text + "</span>";
+  }
+
+  function cachePill() {
+    if (!window.applicationCache) { return pill("الكاش: غير مدعوم", "pill--warn"); }
+    var s = window.applicationCache.status;
+    if (s === 0) { return pill("البوابة: غير مثبّتة", "pill--warn"); }
+    if (s === 2) { return pill("البوابة: تتحقّق", "pill--on"); }
+    if (s === 3) { return pill("البوابة: تُنزّل", "pill--on"); }
+    if (s === 5) { return pill("البوابة: قديمة", "pill--warn"); }
+    return pill("البوابة: مثبّتة", "pill--on");
+  }
+
+  function boot() {
+    var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
+    var fw = m ? parseFloat(m[1]) : null;
+
+    var box = $("mkStatus");
+    if (box) {
+      box.innerHTML = pill(fw ? String(fw) : "معاينة") + cachePill();
+    }
+
+    if (fw === null) {
+      var n0 = $("mkNote");
+      if (n0) { n0.innerHTML = "أنت على الحاسوب — الاستغلال لا يعمل هنا، لكن الأزرار تعمل للمعاينة."; }
+      return;
+    }
+
+    /* نُبرز بطاقة جهازك فقط. لا تحويل تلقائي: التحويل المفاجئ
+       يربك المستخدم، ويصير كارثة لو أخطأ الكشف في الإصدار. */
+    var doors = document.getElementsByTagName("a");
+    for (var i = 0; i < doors.length; i++) {
+      var d = doors[i];
+      if (!d.getAttribute || !d.getAttribute("data-fw")) { continue; }
+      if (parseFloat(d.getAttribute("data-fw")) === fw) {
+        d.className = d.className + " door--mine";
+        var note = d.getElementsByTagName("span");
+        for (var k = 0; k < note.length; k++) {
+          if (note[k].className.indexOf("door__note") !== -1) {
+            note[k].innerHTML = "إصدار جهازك — اضغط للدخول";
+          }
+        }
+      }
+    }
+
+    var n = $("mkNote");
+    if (n) {
+      n.innerHTML = "جهازك <b>" + fw + "</b>. افتح صفحته مرة واحدة حتى تُثبَّت الحزمة، " +
+        "ثم اعمل بلا إنترنت.";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, false);
+  } else {
+    boot();
+  }
+})(window, document);
+</script>
+
+</body>
+</html>

@@ -5,7 +5,7 @@
 بجذر واحد، وبلا مسار `../` في الكاش. القديم (505/ 900v3/ g2all/)
 يبقى كما هو تماماً.
 
-الاستخدام: python3 _brand/gold/build_versions.py
+الاستخدام: python3 _brand/gold/build_versions.py  (يكتب داخل ps4-host/)
 """
 
 import os
@@ -13,7 +13,9 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = os.path.join(ROOT, "672")
+# منظومة PS4 انتقلت إلى ps4-host/ — الهوية _brand/ بقيت في الجذر.
+PS4 = os.path.join(ROOT, "ps4-host")
+SRC = os.path.join(PS4, "672")
 TPL = os.path.dirname(os.path.abspath(__file__))
 
 CARDS = ["notify-v%d.bin" % i for i in range(1, 6)]
@@ -250,7 +252,7 @@ if __name__ == "__main__":
 
 
 def build(name, cfg):
-    dst = os.path.join(ROOT, name)
+    dst = os.path.join(PS4, name)
     if os.path.isdir(dst):
         print("موجود مسبقاً، تُرك كما هو:", name)
         return False
@@ -270,12 +272,12 @@ def build(name, cfg):
 
     # بايلودات البطاقة
     for i in range(1, 6):
-        shutil.copy2(os.path.join(ROOT, "payloads", "notify", "notify-v%d.bin" % i),
+        shutil.copy2(os.path.join(PS4, "payloads", "notify", "notify-v%d.bin" % i),
                      os.path.join(dst, "notify-v%d.bin" % i))
 
     # ملفات المحرّك
     for src_rel, dst_rel in cfg["copy"]:
-        s = os.path.join(ROOT, src_rel)
+        s = os.path.join(PS4, src_rel)
         d = os.path.join(dst, dst_rel)
         if os.path.isdir(s):
             shutil.copytree(s, d)

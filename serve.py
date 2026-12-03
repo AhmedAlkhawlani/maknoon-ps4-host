@@ -82,9 +82,33 @@ PREVIEW_SNIPPET = b"""
 """
 
 
+# توجيه حسب الهوست للاختبار المحلي:
+#   m.ps3  →  ps3-host/     m.ps4  →  ps4-host/     m.ps5  →  ps5-host/
+HOST_MAP = {
+    "m.ps3": "ps3-host",
+    "m.ps4": "ps4-host",
+    "m.ps5": "ps5-host",
+}
+
+
 class ExploitHostHandler(SimpleHTTPRequestHandler):
-    server_version = "PS4ExploitHost/1.0"
+    server_version = "MaknoonUnified/2.0"
     protocol_version = "HTTP/1.1"
+
+    def _host_folder(self):
+        host = (self.headers.get("Host") or "").strip().lower()
+        host = host.split(":")[0]
+        return HOST_MAP.get(host)
+
+    def translate_path(self, path):
+        resolved = super().translate_path(path)
+        folder = self._host_folder()
+        if not folder:
+            return resolved
+        rel = os.path.relpath(resolved, self.directory)
+        if rel == ".":
+            rel = ""
+        return os.path.join(self.directory, folder, rel)
 
     def guess_type(self, path):
         ext = posixpath.splitext(path)[1].lower()
@@ -228,7 +252,7 @@ def lan_addresses():
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    parser = argparse.ArgumentParser(description="Serve the PS4 exploit host locally.")
+    parser = argparse.ArgumentParser(description="Serve the unified Maknoon host locally.")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--bind", default="0.0.0.0")
     parser.add_argument("--dir", default=here)
@@ -248,14 +272,19 @@ def main():
         print("  Another program may already be using it. Try --port 8081.\n")
         raise SystemExit(1)
 
-    print("\n  PS4 Exploit Host - local server")
+    print("\n  Maknoon unified host - local server")
     print("  " + "-" * 46)
     print(f"  Serving : {root}")
     print(f"  Local   : http://127.0.0.1:{args.port}/")
     for ip in lan_addresses():
         print(f"  Console : http://{ip}:{args.port}/")
     print("  " + "-" * 46)
-    print("  Open the Console URL above in the PS4 browser.")
+    print("  Unified gate : http://127.0.0.1:%d/" % args.port)
+    print("  Host routing : send a Host header to test a generation")
+    print("                 curl -H 'Host: m.ps3' http://127.0.0.1:%d/" % args.port)
+    print("                 curl -H 'Host: m.ps4' http://127.0.0.1:%d/" % args.port)
+    print("                 curl -H 'Host: m.ps5' http://127.0.0.1:%d/" % args.port)
+    print("  PS4 console  : http://<LAN-IP>:%d/ps4-host/" % args.port)
     print("  Editing a menu? Add ?preview=1 to the page URL to see it here.")
     print("  Ctrl+C to stop.\n")
 
