@@ -33,7 +33,7 @@ EXTENSIONS = {
     ".htm": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
-    ".mjs": "text/javascript; charset=utf-8",
+    ".mjs": "application/javascript",
     ".json": "application/json",
     ".manifest": "text/cache-manifest",
     ".appcache": "text/cache-manifest",
@@ -91,6 +91,12 @@ HOST_MAP = {
     "m.ps5": "ps5-host",
 }
 
+# مجلد PS5 الحيّ: نسخة حرفية من الملفات الـ64 المضمّنة في المضيف الرسمي.
+# دليل المستخدم في PS5 يطلب /document/<lang>/ps5/<file>، فنعيد كتابته إلى
+# هذا المجلد — تماماً كما يفعل GuideHandler في المضيف الرسمي.
+LIVE_PREFIX = "/ps5-host/live/"
+DOCUMENT_MARKER = "/document/"
+
 
 class ExploitHostHandler(SimpleHTTPRequestHandler):
     server_version = "MaknoonUnified/2.0"
@@ -101,7 +107,35 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
         host = host.split(":")[0]
         return HOST_MAP.get(host)
 
+    @staticmethod
+    def _live_rewrite(path):
+        """Map the User's Guide path onto ps5-host/live/, like the official host.
+
+        /document/en/ps5/index.html  →  /ps5-host/live/index.html
+        Returns None when the path is not a User's Guide document request.
+        """
+        p = path.split("?", 1)[0].split("#", 1)[0]
+        if p.startswith(DOCUMENT_MARKER) and "/ps5/" in p:
+            return LIVE_PREFIX + p.split("/ps5/", 1)[1]
+        return None
+
+    def _is_live(self):
+        """True when this request is served out of ps5-host/live/."""
+        if self._live_rewrite(self.path) is not None:
+            return True
+        return urllib.parse.urlsplit(self.path).path.startswith(LIVE_PREFIX)
+
+    @staticmethod
+    def _is_live_file(path):
+        return "/ps5-host/live/" in path.replace(os.sep, "/")
+
     def translate_path(self, path):
+        rewritten = self._live_rewrite(path)
+        if rewritten is not None:
+            # Already project-relative. Skipping the Host prefix here matters:
+            # with Host: m.ps5 we would otherwise resolve to
+            # ps5-host/ps5-host/live/... and 404.
+            return super().translate_path(rewritten)
         resolved = super().translate_path(path)
         folder = self._host_folder()
         if not folder:
@@ -113,6 +147,11 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
 
     def guess_type(self, path):
         ext = posixpath.splitext(path)[1].lower()
+        # The live tree mirrors the official host byte-for-byte, including the
+        # MIME types it sends. The page loads ES modules, and a browser refuses
+        # to execute a module whose type is not a JavaScript MIME.
+        if ext in (".js", ".mjs") and self._is_live_file(path):
+            return "application/javascript"
         return EXTENSIONS.get(ext, "application/octet-stream")
 
     def end_headers(self):
@@ -121,7 +160,12 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
         # "/" and "/900v3/" resolve to index.html, so treat them as documents.
         if url_path.endswith("/"):
             ext = ".html"
-        if ext in NO_STORE:
+        if self._is_live():
+            # نفس ترويسات المضيف الرسمي: المحرّك يُعاد تشغيله مراراً، وملف
+            # offsets قديم يكلّف دورة إعادة تحميل كاملة على الجهاز.
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+        elif ext in NO_STORE:
             self.send_header("Cache-Control", "no-cache, must-revalidate")
         else:
             self.send_header("Cache-Control", "public, max-age=3600")
@@ -292,6 +336,9 @@ def main():
     print("                 curl -H 'Host: m.ps4' http://127.0.0.1:%d/" % args.port)
     print("                 curl -H 'Host: m.ps5' http://127.0.0.1:%d/" % args.port)
     print("  PS4 console  : http://<LAN-IP>:%d/ps4-host/" % args.port)
+    print("  PS5 live     : http://127.0.0.1:%d/ps5-host/live/" % args.port)
+    print("  PS5 guide    : http://127.0.0.1:%d/document/en/ps5/index.html" % args.port)
+    print("                 (same rewrite the official PS5 host performs)")
     print("  Editing a menu? Add ?preview=1 to the page URL to see it here.")
     print("  Ctrl+C to stop.\n")
 

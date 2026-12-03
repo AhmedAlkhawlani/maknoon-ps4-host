@@ -133,6 +133,37 @@ a:hover { color: #F0C75E; }
   color: #8A8578;
 }
 
+/* ---------- زر التشغيل المباشر ---------- */
+.p5cta {
+  margin: 0 0 18px;
+  padding: 18px 16px 16px;
+  border: 1px solid #D4AF37;
+  background-color: #1A1710;
+}
+
+.p5cta .live {
+  display: inline-block;
+  *display: inline;
+  zoom: 1;
+  min-width: 300px;
+  padding: 15px 30px;
+  background-color: #D4AF37;
+  color: #0B0D10;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.p5cta .live:hover { background-color: #F0C75E; color: #0B0D10; }
+
+.p5cta .cta-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9A9384;
+}
+
 /* ---------- الصناديق ---------- */
 .p5box {
   margin: 0 0 16px;
