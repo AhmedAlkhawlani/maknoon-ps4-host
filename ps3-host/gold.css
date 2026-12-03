@@ -1,0 +1,333 @@
+/* ============================================================
+   مِفتاح مكنون — PS3
+   CSS كلاسيكي عمداً: بلا Grid، بلا flex، بلا var()، بلا rem.
+   متصفح PS3 (2012) هو المرجع الأول.
+   ============================================================ */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0C0E11;
+  color: #E9E4D8;
+  font-family: Tahoma, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+a { color: #D4AF37; text-decoration: none; }
+a:hover { color: #F0C75E; }
+
+/* ---------- الترويسة ---------- */
+.p3top {
+  padding: 16px 0 12px;
+  border-bottom: 1px solid #262A31;
+  text-align: right;
+  width: 94%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.p3mark {
+  float: right;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  margin: 0 0 0 12px;
+}
+
+.p3brand {
+  padding-top: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #F0C75E;
+}
+
+.p3chip {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 9px;
+  border: 1px solid #D4AF37;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #D4AF37;
+  vertical-align: middle;
+}
+
+/* ---------- الحاوية ---------- */
+.p3wrap {
+  width: 94%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 0 26px;
+  text-align: center;
+}
+
+.p3title {
+  margin: 8px 0 4px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #E9E4D8;
+}
+
+.p3sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #9A9384;
+}
+
+/* ---------- صندوق الخطوات ---------- */
+.p3steps {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border: 1px solid #2E323A;
+  background-color: #14171C;
+  text-align: right;
+  font-size: 13px;
+  color: #B4AFA2;
+}
+
+.p3steps b { color: #F0C75E; }
+
+.p3steps ol {
+  margin: 8px 18px 0 0;
+  padding: 0;
+}
+
+.p3steps li { margin: 0 0 5px; }
+
+/* ---------- لوحة التثبيت ---------- */
+.p3panel {
+  margin: 0 0 16px;
+  padding: 18px 16px 14px;
+  border: 1px solid #D4AF37;
+  background-color: #14171C;
+}
+
+.p3hint {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: #9A9384;
+}
+
+#btnROP,
+#btnTrigger {
+  display: inline-block;
+  min-width: 240px;
+  padding: 13px 26px;
+  border: 1px solid #D4AF37;
+  background-color: #D4AF37;
+  color: #0B0D10;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btnROP:hover,
+#btnTrigger:hover { background-color: #F0C75E; }
+
+#btnTrigger:disabled {
+  border-color: #3A3E46;
+  background-color: #24272D;
+  color: #6E6A60;
+  cursor: default;
+}
+
+#btnReset {
+  padding: 8px 16px;
+  border: 1px solid #4A4E57;
+  background-color: #1A1D23;
+  color: #C9C3B6;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.p3opt {
+  display: inline-block;
+  margin-right: 14px;
+  font-size: 12.5px;
+  color: #9A9384;
+}
+
+/* ---------- مخرجات المحرّك ----------
+   المحرّك الرسمي يكتب ألواناً مخصّصة لخلفية فاتحة (#FFD097):
+   نجاح = <font color=%22386E38%22>  (قيمة غير صالحة ⇒ تُتجاهل)
+   فشل  = <font color='red'>        (صالحة ⇒ تبقى حمراء)
+   ورسالة ثانية تكتب style="color:#000000" ⇒ أسود غير مرئي على خلفيتنا.
+   نصحّح ذلك بالتنسيق فقط، بلا أي تعديل على المحرّك. */
+.p3result {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #7FD98A;
+}
+
+.p3result b { color: inherit; }
+.p3result h1, .p3result h2, .p3result h3 {
+  margin: 6px 0;
+  font-size: 16px;
+  color: inherit;
+}
+
+/* نتجاوز وسوم <font> التي يكتبها المحرّك بألوان مخصّصة لخلفية فاتحة.
+   القيمة غير الصالحة (%22386E38%22) تُنتج لوناً داكناً غير مقروء،
+   لذا نفرض الوراثة. أما لون الفشل فهو 'red' صالح — نُبقيه أحمر. */
+.p3result font { color: inherit !important; }
+.p3result font[color="red"] { color: #FF6B6B !important; }
+.p3result span { color: inherit !important; }
+
+.p3log {
+  margin: 10px 0 0;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border: 1px solid #262A31;
+  background-color: #0F1216;
+  text-align: left;
+  direction: ltr;
+  font-family: Courier, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8A8578;
+}
+
+/* المحرّك يضيف <hr> داخل السجل — نخفيه لأنه يظهر كخط أبيض صارخ */
+.p3log hr { display: none; }
+
+/* الحاويات الفارغة (سجل/نتيجة/تذييل) لا تُعرض كصناديق معلّقة */
+.p3log:empty, .p3result:empty, #footer:empty { display: none; }
+
+/* حاوية معلومات المتصفح: المحرّك يكتب فيها <hr> + <h3> + نص UA */
+#footer {
+  margin: 16px 0 0;
+  padding: 10px 4px 0;
+  border-top: 1px solid #262A31;
+  direction: ltr;
+  text-align: center;
+  font-family: Courier, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #6E6A60;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+#footer hr { display: none; }
+
+#footer h3 {
+  margin: 0 0 5px;
+  font-family: Tahoma, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #D4AF37;
+}
+
+/* ---------- الترجمة والتذييل ---------- */
+.p3legend {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #2E323A;
+  background-color: #101317;
+  text-align: right;
+  font-size: 12.5px;
+  color: #9A9384;
+}
+
+.p3legend b { color: #C9C3B6; }
+.p3legend ul { margin: 6px 18px 6px 0; padding: 0; }
+.p3legend li { margin: 0 0 3px; }
+
+.p3back { margin: 0 0 14px; font-size: 13px; }
+
+.p3foot {
+  padding-top: 12px;
+  border-top: 1px solid #262A31;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #8A8578;
+}
+
+.p3foot b { color: #C9C3B6; }
+.p3foot span { color: #D4AF37; font-weight: bold; }
+
+/* ---------- بطاقات الإصدارات ---------- */
+.cards { margin: 18px 0 0; text-align: center; }
+
+.card {
+  display: inline-block;
+  *display: inline;
+  zoom: 1;
+  width: 30%;
+  min-width: 200px;
+  max-width: 300px;
+  margin: 7px;
+  padding: 16px 14px 14px;
+  border: 1px solid #2E323A;
+  background-color: #14171C;
+  vertical-align: top;
+  text-align: center;
+}
+
+.card.current {
+  border: 2px solid #D4AF37;
+  background-color: #1A1D23;
+}
+
+.card .fw {
+  display: block;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: bold;
+  color: #E9E4D8;
+}
+
+.card .tag {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  color: #6E6A60;
+}
+
+.card .note {
+  display: block;
+  margin: 10px 0 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9A9384;
+  min-height: 40px;
+}
+
+.card .go {
+  display: block;
+  padding: 10px 8px;
+  background-color: #D4AF37;
+  color: #0B0D10;
+  font-size: 13.5px;
+  font-weight: bold;
+}
+
+.card .go:hover { background-color: #F0C75E; color: #0B0D10; }
+
+/* ---------- شريط الجهاز ---------- */
+.banner {
+  display: none;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #D4AF37;
+  background-color: #1A1710;
+  font-size: 12.5px;
+  color: #F0C75E;
+}
+
+.banner.on { display: block; }
+
+@media screen and (max-width: 760px) {
+  .card { width: 100%; max-width: 100%; margin: 7px 0; }
+  .card .note { min-height: 0; }
+  #btnROP, #btnTrigger { min-width: 180px; width: 100%; }
+  .p3mark { width: 44px; height: 44px; }
+}

@@ -38,6 +38,7 @@ EXTENSIONS = {
     ".manifest": "text/cache-manifest",
     ".appcache": "text/cache-manifest",
     ".bin": "application/octet-stream",
+    ".p3t": "application/octet-stream",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".png": "image/png",
@@ -124,6 +125,12 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-cache, must-revalidate")
         else:
             self.send_header("Cache-Control", "public, max-age=3600")
+        # مطابق لخادم PS3Xploit الرسمي: p3t يُنزَّل كملف، والاسم يبقى
+        # PS3HEN.p3t كي يحفظه متصفح PS3 في /dev_hdd0/theme/PS3HEN.p3t.
+        # لا نضع filename= حتى لا يغيّر المتصفح الاسم أو المسار.
+        if ext == ".p3t":
+            self.send_header("Content-Disposition", "attachment")
+            self.send_header("Accept-Ranges", "bytes")
         self.send_header("Access-Control-Allow-Origin", "*")
         super().end_headers()
 
