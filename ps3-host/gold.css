@@ -260,11 +260,11 @@ a:hover { color: #F0C75E; }
   display: inline-block;
   *display: inline;
   zoom: 1;
-  width: 30%;
-  min-width: 200px;
-  max-width: 300px;
-  margin: 7px;
-  padding: 16px 14px 14px;
+  width: 21%;
+  min-width: 150px;
+  max-width: 250px;
+  margin: 5px;
+  padding: 10px 8px 9px;
   border: 1px solid #2E323A;
   background-color: #14171C;
   vertical-align: top;
@@ -278,7 +278,7 @@ a:hover { color: #F0C75E; }
 
 .card .fw {
   display: block;
-  font-size: 34px;
+  font-size: 24px;
   line-height: 1.1;
   font-weight: bold;
   color: #E9E4D8;
@@ -286,24 +286,15 @@ a:hover { color: #F0C75E; }
 
 .card .tag {
   display: block;
-  margin-top: 3px;
-  font-size: 10.5px;
-  letter-spacing: 1px;
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
   color: #6E6A60;
-}
-
-.card .note {
-  display: block;
-  margin: 10px 0 12px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: #9A9384;
-  min-height: 40px;
 }
 
 .card .go {
   display: block;
-  padding: 10px 8px;
+  padding: 8px 6px;
   background-color: #D4AF37;
   color: #0B0D10;
   font-size: 13.5px;
@@ -327,7 +318,6 @@ a:hover { color: #F0C75E; }
 
 @media screen and (max-width: 760px) {
   .card { width: 100%; max-width: 100%; margin: 7px 0; }
-  .card .note { min-height: 0; }
   #btnROP, #btnTrigger { min-width: 180px; width: 100%; }
   .p3mark { width: 44px; height: 44px; }
 }
