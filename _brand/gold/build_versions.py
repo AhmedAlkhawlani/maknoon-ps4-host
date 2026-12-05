@@ -21,15 +21,6 @@ TPL = os.path.dirname(os.path.abspath(__file__))
 CARDS = ["notify-v%d.bin" % i for i in range(1, 6)]
 
 VERSIONS = {
-    "g900": {
-        "fw": "9.00",
-        "label": "GoldHEN v2.4b18.14",
-        "file": "goldhen_2.4b18.14.bin",
-        "classic": "../900v3/index.html",
-        "engine": ["int64.js", "rop.js", "kexploit.js", "webkit.js"],
-        "copy": [("900v3/" + s, s) for s in ["int64.js", "rop.js", "kexploit.js", "webkit.js"]] +
-                [("900v3/goldhen_2.4b18.14.bin", "goldhen_2.4b18.14.bin")],
-    },
     "g505": {
         "fw": "5.05",
         "label": "GoldHEN v2.4b18.14",
@@ -51,7 +42,8 @@ VERSIONS = {
     },
 }
 
-ENGINE_900 = r'''/* 9.00 — سلسلة webkit/kexploit ثم pthread_create */
+ENGINE_505 = r'''/* 5.05 — shellcode يُكتب ثم fcall
+   ES5 خالص: لا arrow ولا let/const — متصفح PS4 قديم. */
 (function (w) {
   function loadSeq(list, done) {
     var i = 0;
@@ -65,68 +57,21 @@ ENGINE_900 = r'''/* 9.00 — سلسلة webkit/kexploit ثم pthread_create */
     }
     next();
   }
-  w.MK_INIT = function (done) {
-    w.jbdone = function () { done(); };
-    loadSeq(["int64.js", "rop.js", "kexploit.js", "webkit.js"], function () {
-      if (typeof w.poc !== "function") { return; }
-      try { w.poc(); } catch (e) { }
-    });
-  };
-  w.MK_SEND = function (file, label, done) {
-    if (!w.chain || !w.p) { done(false); return; }
-    var req = new XMLHttpRequest();
-    req.responseType = "arraybuffer";
-    req.open("GET", file);
-    req.onreadystatechange = function () {
-      if (req.readyState !== 4) { return; }
-      if (req.status && req.status !== 200) { done(false); return; }
-      try {
-        var PLD = req.response;
-        var buf = w.chain.syscall(477, 0, PLD.byteLength * 4, 7, 0x1002, -1, 0);
-        var pl = w.p.array_from_address(buf, PLD.byteLength * 4);
-        var pad = 4 - (req.response.byteLength % 4) % 4;
-        var tmp = new Uint8Array(req.response.byteLength + pad);
-        tmp.set(new Uint8Array(req.response), 0);
-        pl.set(new Uint32Array(tmp.buffer), 0);
-        var pthread = w.p.malloc(0x10);
-        w.chain.call(w.libKernelBase.add32(w.OFFSET_lk_pthread_create), pthread, 0, buf, 0);
-        done(true);
-      } catch (e) { done(false); }
-    };
-    req.send();
-  };
-})(window);
-'''
 
-ENGINE_505 = r'''/* 5.05 — shellcode يُكتب ثم fcall */
-(function (w) {
-  function loadSeq(list, done) {
-    var i = 0;
-    function next() {
-      if (i >= list.length) { done(); return; }
-      var s = document.createElement("script");
-      s.src = list[i++];
-      s.onload = next;
-      s.onerror = function () { done(); };
-      document.head.appendChild(s);
-    }
-    next();
-  }
-  function waitFor(names, done) {
-    var t = 0, n = setInterval(function () {
+  /* ينتظر ظهور المتغيّرات التي تُنشئها السلسلة. يمرّر ok=true/false حتى
+     يعرف المستدعي إن كانت السلسلة جاهزة فعلاً أم انتهت المهلة. */
+  function waitFor(names, done, limit) {
+    var t = 0, max = limit || 100, n = setInterval(function () {
       var ok = true;
       for (var i = 0; i < names.length; i++) {
         if (typeof w[names[i]] === "undefined") { ok = false; }
       }
-      if (ok) { clearInterval(n); done(); return; }
-      if (++t > 100) { clearInterval(n); }
+      if (ok) { clearInterval(n); done(true); return; }
+      if (++t > max) { clearInterval(n); done(false); }
     }, 300);
   }
-  w.MK_INIT = function (done) {
-    loadSeq(["exploit.js"], function () { waitFor(["p", "int64"], done); });
-  };
-  w.MK_SEND = function (file, label, done) {
-    if (!w.p || !w.int64) { done(false); return; }
+
+  function send(file, done) {
     var req = new XMLHttpRequest();
     req.responseType = "arraybuffer";
     req.open("GET", file);
@@ -146,6 +91,22 @@ ENGINE_505 = r'''/* 5.05 — shellcode يُكتب ثم fcall */
       } catch (e) { done(false); }
     };
     req.send();
+  }
+
+  w.MK_INIT = function (done) {
+    loadSeq(["exploit.js"], function () { waitFor(["p", "int64"], done); });
+  };
+
+  w.MK_SEND = function (file, label, done) {
+    /* إن لم تكن السلسلة أنهت عملها بعد ننتظرها (حتى 9 ثوانٍ) بدل إعلان
+       «تعذّرت السلسلة» فوراً — الضغط المبكر كان يسبب هذا الخطأ. */
+    if (!w.p || !w.int64) {
+      waitFor(["p", "int64"], function (ok) {
+        if (ok) { send(file, done); } else { done(false); }
+      }, 30);
+      return;
+    }
+    send(file, done);
   };
 })(window);
 '''
@@ -207,7 +168,7 @@ ENGINE_MULTI = r'''/* 7.00 — 14.02 — السلاسل تُشغّل GoldHEN ب�
 })(window);
 '''
 
-ENGINES = {"g900": ENGINE_900, "g505": ENGINE_505, "gmulti": ENGINE_MULTI}
+ENGINES = {"g505": ENGINE_505, "gmulti": ENGINE_MULTI}
 
 
 def manifest_builder(folder, files):

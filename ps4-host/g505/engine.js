@@ -1,4 +1,5 @@
-/* 5.05 — shellcode يُكتب ثم fcall */
+/* 5.05 — shellcode يُكتب ثم fcall
+   ES5 خالص: لا arrow ولا let/const — متصفح PS4 قديم. */
 (function (w) {
   function loadSeq(list, done) {
     var i = 0;
@@ -12,21 +13,21 @@
     }
     next();
   }
-  function waitFor(names, done) {
-    var t = 0, n = setInterval(function () {
+
+  /* ينتظر ظهور المتغيّرات التي تُنشئها السلسلة. يمرّر ok=true/false حتى
+     يعرف المستدعي إن كانت السلسلة جاهزة فعلاً أم انتهت المهلة. */
+  function waitFor(names, done, limit) {
+    var t = 0, max = limit || 100, n = setInterval(function () {
       var ok = true;
       for (var i = 0; i < names.length; i++) {
         if (typeof w[names[i]] === "undefined") { ok = false; }
       }
-      if (ok) { clearInterval(n); done(); return; }
-      if (++t > 100) { clearInterval(n); }
+      if (ok) { clearInterval(n); done(true); return; }
+      if (++t > max) { clearInterval(n); done(false); }
     }, 300);
   }
-  w.MK_INIT = function (done) {
-    loadSeq(["exploit.js"], function () { waitFor(["p", "int64"], done); });
-  };
-  w.MK_SEND = function (file, label, done) {
-    if (!w.p || !w.int64) { done(false); return; }
+
+  function send(file, done) {
     var req = new XMLHttpRequest();
     req.responseType = "arraybuffer";
     req.open("GET", file);
@@ -46,5 +47,21 @@
       } catch (e) { done(false); }
     };
     req.send();
+  }
+
+  w.MK_INIT = function (done) {
+    loadSeq(["exploit.js"], function () { waitFor(["p", "int64"], done); });
+  };
+
+  w.MK_SEND = function (file, label, done) {
+    /* إن لم تكن السلسلة أنهت عملها بعد ننتظرها (حتى 9 ثوانٍ) بدل إعلان
+       «تعذّرت السلسلة» فوراً — الضغط المبكر كان يسبب هذا الخطأ. */
+    if (!w.p || !w.int64) {
+      waitFor(["p", "int64"], function (ok) {
+        if (ok) { send(file, done); } else { done(false); }
+      }, 30);
+      return;
+    }
+    send(file, done);
   };
 })(window);

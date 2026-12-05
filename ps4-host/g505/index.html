@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مِفتاح مكنون — PS4 5.05</title>
-<meta name="description" content="مضيف استغلال PS4 6.72 — صفحة مستقلة بهوية مكنون، تعمل أوفلاين من كاش الجهاز.">
+<meta name="description" content="مضيف استغلال PS4 5.05 — صفحة مستقلة بهوية مكنون، تعمل أوفلاين من كاش الجهاز.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="stylesheet" href="gold.css">
@@ -120,9 +120,9 @@
 <span id="failCounter" style="display:none"></span>
 
 <!-- المحرّك في آخر الصفحة: الواجهة تُرسم أولاً، ثم تُهيّأ الأوليات.
-     الترتيب إلزامي: engine.js يعرّف addrof/read_ptr_at، وjb.js يعرّف
-     jailbreak() الذي يستدعيها، ثم app.js يربط الأزرار. -->
-<!-- الترتيب إلزامي: config ثم engine ثم app. لا سكربت غير موجود. -->
+     الترتيب إلزامي: config.js يضع MK_CFG، ثم engine.js يعرّف
+     MK_INIT/MK_SEND ويحمّل exploit.js، ثم app.js يربط الأزرار.
+     لا يوجد jb.js هنا: سلسلة 5.05 كلها داخل exploit.js. -->
 <script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>

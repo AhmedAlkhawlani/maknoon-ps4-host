@@ -367,7 +367,7 @@ body.installing .stage { background-color: #0C0E11; }
 /* الشريط وسطر المحرّك يختفيان حين لا رسالة — لا فراغ ميّت */
 .bar:empty, .eng-msg:empty { display: none; }
 
-/* سطر رسائل المحرّك (jb.js يكتب فيه مباشرة عبر window.msgs) */
+/* سطر رسائل المحرّك (engine.js/app.js يكتبان فيه عبر window.msgs) */
 .eng-msg {
   margin: 6px 0 0;
   min-height: 1.5em;

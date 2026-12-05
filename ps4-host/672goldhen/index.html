@@ -38,9 +38,10 @@ function load_goldhen(){
 LoadedMSG="تم تفعيل GoldHEN v2.4b18.14 بنجاح! تمتع باللعب";
 PLfile="goldhen_2.4b18.14.bin";
 setTimeout(jailbreak, 500);
-/* لا إشعار تلقائي هنا: كل بايلود في هذا المحرّك يعيد السلسلة كاملة،
-   فإرسال البطاقة تلقائياً يعني إعادة استغلال غير مرغوبة.
-   الزر «♛ بطاقة مكنون» يبقى متاحاً يدوياً. */
+/* الإشعار التلقائي لا يعيد السلسلة أبداً: ينتظر ظهور LoadedMSG
+   (أي بدء تنفيذ GoldHEN) ثم يرسل البطاقة إلى BinLoader وحده.
+   إعادة jailbreak() لهذا المحرّك تعني استغلالاً ثانياً = Kernel Panic. */
+mkWatchHen();
 }
 
 /* بطاقة مكنون — إشعار نظام بتوقيع المالك، نبرة عشوائية كل مرة. */
@@ -55,6 +56,81 @@ function load_maknoonCard(){
 LoadedMSG="بطاقة مكنون — مع تحياتي";
 PLfile=MK_CARDS[Math.floor(Math.random()*MK_CARDS.length)];
 setTimeout(jailbreak, 300);
+}
+
+/* ============================================================
+   إشعار مكنون التلقائي — بلا إعادة سلسلة.
+   المسار الوحيد الآمن: GoldHEN BinLoader على 127.0.0.1:9020
+   (مع 9090 كبديل، لأن بعض إعدادات GoldHEN تنقل المنفذ).
+   لا نلمس p ولا نعيد jailbreak() — لذلك لا يوجد خطر Panic.
+   ES5 خالص: متصفح PS4 قديم.
+   ============================================================ */
+var MK_BL_PORTS = [9020, 9090];
+var mkNotify = { watching: false, sent: false, ticks: 0 };
+
+function mkMsg(html) {
+  var m = document.getElementById("msgs");
+  if (m) { m.innerHTML = html; }
+}
+
+/* POST خام إلى BinLoader. text/plain = طلب بسيط بلا preflight،
+   فيصل البايلود حتى لو منع المتصفح قراءة الرد عبر CORS (لا نحتاجه). */
+function mkPostBin(buf, port, cb) {
+  var x = new XMLHttpRequest();
+  var done = false;
+  function fin(ok) { if (done) { return; } done = true; cb(ok); }
+  try {
+    x.open("POST", "http://127.0.0.1:" + port + "/", true);
+    x.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
+    x.onload = function () { fin(true); };
+    x.onerror = function () { fin(false); };
+    x.send(buf);
+  } catch (e) { fin(false); return; }
+  setTimeout(function () { fin(false); }, 2500);
+}
+
+function mkRetry(n) {
+  if (mkNotify.sent || n >= 6) { mkMsg(LoadedMSG); return; }
+  setTimeout(function () { mkSendCard(n); }, 1500);
+}
+
+function mkSendCard(n) {
+  if (mkNotify.sent) { return; }
+  n = n || 0;
+  var port = MK_BL_PORTS[n % MK_BL_PORTS.length];
+  var file = MK_CARDS[Math.floor(Math.random() * MK_CARDS.length)];
+  var r = new XMLHttpRequest();
+  r.responseType = "arraybuffer";
+  r.open("GET", file, true);
+  r.onload = function () {
+    if (r.status && r.status !== 200) { mkRetry(n + 1); return; }
+    mkPostBin(r.response, port, function (ok) {
+      if (ok) {
+        mkNotify.sent = true;
+        mkMsg(LoadedMSG + " — وصل إشعار مكنون &#9819;");
+        return;
+      }
+      mkRetry(n + 1);
+    });
+  };
+  r.onerror = function () { mkRetry(n + 1); };
+  r.send();
+}
+
+/* ننتظر ظهور LoadedMSG (لحظة بدء تنفيذ GoldHEN)، ثم 4.5 ثانية استقرار. */
+function mkWatchHen() {
+  if (mkNotify.watching) { return; }
+  mkNotify.watching = true;
+  var iv = setInterval(function () {
+    var m = document.getElementById("msgs");
+    var txt = m ? (m.innerHTML || "") : "";
+    if (LoadedMSG && txt.indexOf(LoadedMSG) !== -1) {
+      clearInterval(iv);
+      setTimeout(function () { mkSendCard(0); }, 4500);
+      return;
+    }
+    if (++mkNotify.ticks > 120) { clearInterval(iv); }
+  }, 300);
 }
 </script>
 </body>
