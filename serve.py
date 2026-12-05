@@ -175,6 +175,10 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
         tail = p[len("/hen/"):].rstrip("/")
         if tail == "enabler/usb":
             return PSX_ENABLER_USB + query
+        if tail.startswith("enabler/usb/"):
+            # Assets of the USB enabler page (head.png …) live beside it in
+            # ps3-host/493/enabler/, not under ps3-host/hen/.
+            return PSX_ENABLER_USB + tail[len("enabler/usb/"):] + query
         if tail == "enabler":
             return PSX_ENABLER_FLASH + query
         return "/%s/%s%s" % (PSX_HEN_ROOT, tail, query)
