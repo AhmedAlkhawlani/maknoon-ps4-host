@@ -12,33 +12,63 @@
     else { w.location.href = url; }
   }
 
+  /* سلاسل 5.05 المستوردة تكتب في msgs وتستدعي success/fail. صفحة gmulti
+     لا تعرّف success/fail، وبعض الكاشات القديمة لا تعرّف msgs؛ نوفّر
+     الثلاثة قبل تحميل السلسلة حتى لا تتوقف عند آخر خطوة. */
+  function ensureGlobals() {
+    if (!w.msgs) {
+      var el = document.getElementById ? document.getElementById("msgs") : null;
+      w.msgs = el || { innerHTML: "", style: {} };
+    }
+    if (typeof w.success !== "function") { w.success = function () { }; }
+    if (typeof w.fail !== "function") {
+      w.fail = function (m) { w.MK_NOTE = String(m || ""); };
+    }
+  }
+
+  /* بطاقة مكنون عبر BinLoader: تُنفَّذ في سياق GoldHEN لا في ساندبوكس
+     المتصفح، فتنجح كتابة /user/data/maknoon_icon.png وتظهر الأيقونة.
+     نجرّب 9090 (GoldHEN) ثم 9020 (BinLoader الكلاسيكي). */
+  function postBin(file, done) {
+    var r = new XMLHttpRequest();
+    r.responseType = "arraybuffer";
+    r.open("GET", file, true);
+    r.onload = function () {
+      if (r.status && r.status !== 200) { done(false); return; }
+      var ports = [9090, 9020], i = 0;
+      function next() {
+        if (i >= ports.length) { done(false); return; }
+        var port = ports[i++], p = new XMLHttpRequest(), fin = false;
+        function finish(v) {
+          if (fin) { return; }
+          fin = true;
+          if (v) { done(true); } else { next(); }
+        }
+        try {
+          p.open("POST", "http://127.0.0.1:" + port + "/", true);
+          p.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
+          p.onload = function () { finish(true); };
+          p.onerror = function () { finish(false); };
+          p.send(r.response);
+        } catch (e) { finish(false); }
+        setTimeout(function () { finish(false); }, 2500);
+      }
+      next();
+    };
+    r.onerror = function () { done(false); };
+    r.send();
+  }
+
   w.MK_INIT = function (done) {
+    ensureGlobals();
     if (detectedFw() === 6.72) { go672(); done(false); return; }
     done();
   };
   w.MK_SEND = function (file, label, done) {
+    ensureGlobals();
     if (detectedFw() === 6.72) { go672(); done(false); return; }
-    /* بطاقة مكنون: سلاسل g2all لا تقرأ PLfile، فنرسل البايلود
-       إلى binloader الخاص بـ GoldHEN على المنفذ 9090 بعد تفعيله. */
     if (file && file.indexOf("notify-") === 0) {
-      var r = new XMLHttpRequest();
-      r.responseType = "arraybuffer";
-      r.open("GET", file, true);
-      r.onload = function () {
-        var p = new XMLHttpRequest();
-        var fin = false;
-        function finish(v) { if (fin) { return; } fin = true; done(v); }
-        p.open("POST", "http://127.0.0.1:9090/", true);
-        /* text/plain طلب بسيط: لا preflight، فيصل البايلود رغم أن
-           المتصفح قد يمنع قراءة الرد عبر CORS — ونحن لا نحتاج الرد. */
-        p.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
-        p.onload = function () { finish(true); };
-        p.onerror = function () { finish(true); };
-        try { p.send(r.response); } catch (e) { finish(false); }
-        setTimeout(function () { finish(true); }, 3000);
-      };
-      r.onerror = function () { done(false); };
-      r.send();
+      postBin(file, done);
       return;
     }
     var fw = detectedFw();

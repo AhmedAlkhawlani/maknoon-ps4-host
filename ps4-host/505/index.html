@@ -271,11 +271,47 @@ var MK_CARDS = [
   "../payloads/notify/notify-v4.bin",
   "../payloads/notify/notify-v5.bin"
 ];
+/* الإرسال عبر BinLoader أولاً: البايلود يُنفَّذ في سياق GoldHEN فينجح
+   fopen("/user/data/maknoon_icon.png") وتظهر الأيقونة. إن كان المنفذان
+   مغلقين نرجع إلى p.fcall (إشعار نصي بلا أيقونة) كما كان. */
+function mkCardPost(buf, port, cb) {
+  var x = new XMLHttpRequest(), done = false;
+  function fin(v) { if (done) { return; } done = true; cb(v); }
+  try {
+    x.open("POST", "http://127.0.0.1:" + port + "/", true);
+    x.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
+    x.onload = function () { fin(true); };
+    x.onerror = function () { fin(false); };
+    x.send(buf);
+  } catch (e) { fin(false); return; }
+  setTimeout(function () { fin(false); }, 2500);
+}
+function mkCardFallback(file) {
+  PLfile = file;
+  load_payload();
+}
+function mkCardSend() {
+  var file = MK_CARDS[Math.floor(Math.random() * MK_CARDS.length)];
+  var r = new XMLHttpRequest();
+  r.responseType = "arraybuffer";
+  r.open("GET", file, true);
+  r.onload = function () {
+    if (r.status && r.status !== 200) { mkCardFallback(file); return; }
+    mkCardPost(r.response, 9090, function (ok) {
+      if (ok) { msgs.innerHTML = "بطاقة مكنون — وصل الإشعار"; return; }
+      mkCardPost(r.response, 9020, function (ok2) {
+        if (ok2) { msgs.innerHTML = "بطاقة مكنون — وصل الإشعار"; return; }
+        mkCardFallback(file);
+      });
+    });
+  };
+  r.onerror = function () { mkCardFallback(file); };
+  r.send();
+}
 function load_maknoonCard(){
 msgs.innerHTML = "جارٍ إرسال بطاقة مكنون…"
 LoadedMSG = "بطاقة مكنون — مع تحياتي";
-PLfile = MK_CARDS[Math.floor(Math.random() * MK_CARDS.length)];
-load_payload();
+mkCardSend();
 }
 
 function load_arabicGuy100(){

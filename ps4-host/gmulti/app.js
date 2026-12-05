@@ -21,6 +21,7 @@
   var gateOpen = false, gateDone = false, countStarted = false;
   var autoTimer = null, autoLeft = 0;
   var AUTO_SECONDS = 5;
+  var HEN_PORTS = [9090, 9020, 2121];
 
   function $(id) { return document.getElementById(id); }
 
@@ -134,106 +135,145 @@
     if (document.body) { document.body.className = ""; }
   }
 
-  function wireCache() {
+  var engineStarted = false;
+
+  /* شاشة الكاش: تبقى الصفحة ثابتة، ولا تُحمَّل السلسلة ولا يبدأ العدّاد. */
+  function cacheDone(text, cls) {
+    cacheSettled = false;
+    if (document.body) { document.body.className = "installing"; }
+    strip(true, text, 100, cls || "strip--done");
+    msg(text);
+  }
+
+  function startEngine() {
+    if (engineStarted) { return; }
+    engineStarted = true;
+    cacheSettled = true;
+    showRun();
+    probeHen();
+  }
+
+  /* لا نسمح بأي استغلال قبل استقرار الكاش. الحالة الوحيدة الآمنة هي
+     IDLE (1). أي تثبيت/تحقق/تنزيل/تحديث جاهز يُبقي الصفحة على شاشة
+     الكاش، حتى لو استغرق دقائق. */
+  function cacheGate() {
     var app = window.applicationCache;
-    if (!app || app.status === 1 || app.status === 4) {
-      cacheSettled = true; showRun(); decide(); return;
+    var hasManifest = document.documentElement && document.documentElement.getAttribute &&
+      document.documentElement.getAttribute("manifest");
+    if (!app || !hasManifest) { return true; }
+    if (app.status === 1) { return true; }
+
+    cacheSettled = false;
+    if (document.body) { document.body.className = "installing"; }
+    if (app.status === 0) { strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0); }
+    else if (app.status === 2) { strip(true, "يتحقّق من الحزمة…", 0); }
+    else if (app.status === 3) { strip(true, "جارٍ تنزيل الحزمة…", 0); }
+    else if (app.status === 4) {
+      cacheDone("تم تحديث الكاش — أغلق المتصفح وأعد فتحه الآن.", "strip--done");
+    } else if (app.status === 5) {
+      cacheDone("الحزمة قديمة — أغلق المتصفح وأعد فتحه لتثبيت نسخة جديدة.", "strip--bad");
     }
 
-    strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0);
     app.addEventListener("progress", function (e) {
       var pct = e && e.total ? Math.round(e.loaded / e.total * 100) : 0;
-      strip(true, "جارٍ تثبيت الحزمة… <b>" + pct + "%</b>", pct);
+      strip(true, "جارٍ تنزيل الحزمة… <b>" + pct + "%</b>", pct);
     }, false);
-
-    function settle(text, cls, pct) {
-      if (text) { strip(true, text, pct, cls); setTimeout(function () { strip(false); }, 7000); }
-      else { strip(false); }
-      cacheSettled = true; showRun(); decide();
-    }
     app.addEventListener("cached", function () {
-      settle('<span class="good">تم تثبيت الحزمة — تعمل الآن بلا إنترنت.</span>', "strip--done", 100);
+      cacheDone("تم تثبيت الكاش بنجاح — أغلق المتصفح وأعد فتحه الآن.", "strip--done");
     }, false);
-    app.addEventListener("noupdate", function () { settle(null); }, false);
     app.addEventListener("updateready", function () {
-      settle('<span class="good">حُدِّثت الحزمة — أعد فتح الصفحة لتطبيقها.</span>', "strip--done", 100);
+      cacheDone("تم تحديث الكاش — أغلق المتصفح وأعد فتحه الآن.", "strip--done");
+    }, false);
+    app.addEventListener("noupdate", function () {
+      /* لا تثبيت ولا تحديث: الكاش مستقر فعلاً، يمكن البدء. */
+      if (app.status === 1) { startEngine(); }
     }, false);
     app.addEventListener("error", function () {
-      settle('<span class="bad">تعذّر تثبيت الحزمة.</span> <a href="install.html">صفحة التثبيت</a>', "strip--bad", 0);
+      cacheDone("تعذّر تثبيت الحزمة — افتح صفحة التثبيت ثم أعد المحاولة.", "strip--bad");
     }, false);
+    return false;
   }
 
   /* ============================================================
-     ٢) فحص GoldHEN — ٥٠٠ms وإلغاء صريح، لا تعليق للمتصفح
-     مسارَان بالتوازي: XHR بمهلة وإلغاء، ووسم script يرى ردّ
-     الخادم حتى لو منع CORS قراءته. أيّهما أثبت الوجود كفى.
+     ٢) فحص GoldHEN — منافذ متعددة، بلا localStorage
+     XHR يقبل أي رد HTTP (حتى 404)، ووسم script يتجاوز CORS.
      ============================================================ */
-  function probeHen() {
-    if (!state.isPS4) { probeSettled = true; decide(); return; }
-
-    var done = false, hits = 0, xhr = null, el = null, timer = null;
-
-    function finish(v) {
-      if (done) { return; }
-      if (v === true) { done = true; }
-      else {
-        hits++;
-        if (hits < 2) { return; }
-        done = true;
-      }
+  function probePort(port, cb) {
+    var done = false, xhr = null, el = null, timer = null;
+    function cleanup() {
       if (timer) { clearTimeout(timer); timer = null; }
-      try {
-        if (xhr) { xhr.onload = xhr.onerror = xhr.ontimeout = null; xhr.abort(); }
-      } catch (e) { }
+      try { if (xhr) { xhr.onload = xhr.onerror = xhr.ontimeout = null; xhr.abort(); } } catch (e) { }
       try {
         if (el && el.parentNode) {
           el.onload = el.onerror = null;
           el.parentNode.removeChild(el);
         }
       } catch (e) { }
-      state.hen = (v === true);
-      probeSettled = true;
-      renderStatus();
-      decide();
     }
-
-    timer = setTimeout(function () { finish(false); }, 500);
-
+    function finish(v) {
+      if (done) { return; }
+      done = true; cleanup(); cb(v);
+    }
+    timer = setTimeout(function () { finish(false); }, 600);
     try {
       xhr = new XMLHttpRequest();
-      xhr.open("GET", "http://127.0.0.1:9090/?p=" + new Date().getTime(), true);
-      xhr.timeout = 500;
+      xhr.open("GET", "http://127.0.0.1:" + port + "/?p=" + new Date().getTime(), true);
+      xhr.timeout = 600;
       xhr.onload = function () { finish(true); };
       xhr.onerror = function () { finish(false); };
-      xhr.ontimeout = function () {
-        try { xhr.abort(); } catch (e) { }
-        finish(false);
-      };
+      xhr.ontimeout = function () { finish(false); };
       xhr.send();
     } catch (e) { finish(false); }
-
     try {
       el = document.createElement("script");
       el.onload = function () { finish(true); };
       el.onerror = function () { finish(false); };
-      el.src = "http://127.0.0.1:9090/?s=" + new Date().getTime();
+      el.src = "http://127.0.0.1:" + port + "/?s=" + new Date().getTime();
       document.head.appendChild(el);
     } catch (e) { finish(false); }
+  }
+
+  function probeHen() {
+    if (!state.isPS4) { probeSettled = true; decide(); return; }
+    var settled = false, round = 0, pending = HEN_PORTS.length;
+    function finish(v) {
+      if (settled) { return; }
+      settled = true;
+      state.hen = v; probeSettled = true; renderStatus(); decide();
+    }
+    function runRound() {
+      pending = HEN_PORTS.length;
+      for (var i = 0; i < HEN_PORTS.length; i++) {
+        (function (port) {
+          probePort(port, function (ok) {
+            if (settled) { return; }
+            if (ok) { finish(true); return; }
+            pending--;
+            if (pending === 0) {
+              if (round < 1) { round++; runRound(); }
+              else { finish(false); }
+            }
+          });
+        })(HEN_PORTS[i]);
+      }
+    }
+    runRound();
   }
 
   /* ============================================================
      ٤) انتظار جاهزية GoldHEN بعد حقن السلسلة
      ============================================================ */
   function waitForHen(cb, n) {
-    if (n > 30 || !state.isPS4) { cb(false); return; }
+    if (n > 24 || !state.isPS4) { cb(false); return; }
+    var port = HEN_PORTS[n % HEN_PORTS.length];
     var s = document.createElement("script");
     var t = setTimeout(function () {
       s.onload = s.onerror = null;
       waitForHen(cb, n + 1);
-    }, 1000);
+    }, 700);
     s.onload = function () { clearTimeout(t); cb(true); };
     s.onerror = function () { clearTimeout(t); waitForHen(cb, n + 1); };
-    s.src = "http://127.0.0.1:9090/?wait=" + n;
+    s.src = "http://127.0.0.1:" + port + "/?wait=" + n;
     document.head.appendChild(s);
   }
 
@@ -328,6 +368,7 @@
       state.busy = false;
 
       if (!ok) {
+        state.started = false;
         if (window.MK_NOTE) {
           msg('<span class="bad">' + window.MK_NOTE + "</span>");
           window.MK_NOTE = "";
@@ -340,7 +381,19 @@
 
       msg("نُفّذت السلسلة — <span class=\"log\">في انتظار GoldHEN…</span>");
 
-      waitForHen(function () {
+      waitForHen(function (ok) {
+        if (!ok) {
+          state.hen = false;
+          state.started = false;
+          renderStatus();
+          msg('<span class="bad">لم يتأكد تفعيل GoldHEN.</span> ' +
+              "لم يستجب أي من 9090/9020/2121 — أعد المحاولة بعد ثوانٍ.");
+          revealManual();
+          return;
+        }
+
+        state.hen = true;
+        renderStatus();
         msg('<span class="good">تم تفعيل GoldHEN.</span>');
         announce();
 
@@ -361,8 +414,11 @@
     var app = window.applicationCache;
     var c = !app ? pill("الكاش: غير مدعوم", "pill--warn")
       : app.status === 0 ? pill("الكاش: غير مثبّت", "pill--warn")
-        : app.status === 3 ? pill("الكاش: يُنزّل", "pill--on")
-          : pill("الكاش: مثبّت", "pill--ok");
+        : app.status === 2 ? pill("الكاش: يتحقّق", "pill--on")
+          : app.status === 3 ? pill("الكاش: يُنزّل", "pill--on")
+            : app.status === 4 ? pill("الكاش: تحديث جاهز", "pill--warn")
+              : app.status === 5 ? pill("الكاش: قديم", "pill--warn")
+                : pill("الكاش: مثبّت", "pill--ok");
     var h = state.hen === true ? pill("GoldHEN: يعمل", "pill--ok")
       : state.hen === false ? pill("GoldHEN: لم يُكتشف") : "";
     box.innerHTML = pill(state.fw || CFG.fw) + c + h;
@@ -415,16 +471,8 @@
     /* محاولة مبكّرة: قد يقبلها المتصفح فيمتلئ فوراً بلا بوابة. */
     requestFs();
 
-    wireCache();
-    probeHen();
-
-    /* صمّام أمان: لا نترك المستخدم معلّقاً لو صمت المتصفح. */
-    setTimeout(function () {
-      cacheSettled = true;
-      probeSettled = true;
-      showRun();
-      decide();
-    }, 12000);
+    /* لا فحص ولا عدّاد قبل استقرار الكاش. */
+    if (cacheGate()) { startEngine(); }
   }
 
   if (document.readyState === "loading") {
