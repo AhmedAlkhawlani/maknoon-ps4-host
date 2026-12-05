@@ -1,6 +1,6 @@
 /* ============================================================
-   مِفتاح مكنون — gmulti 5.05 — 14.02
-   شاشة تلقائية بلا أزرار: نفس آلية g2all، بتصميم مكنون الذهبي.
+   مِفتاح مكنون — gmulti: التفعيل التلقائي الذكي الشامل
+   5.05 · 6.72 · 7.00 – 14.02 — شاشة تلقائية بلا أزرار، بتصميم مكنون الذهبي.
    ES5 خالص: بلا let/const، بلا arrow، بلا Promise، بلا قوالب نصية.
 
    الترتيب:
@@ -365,14 +365,24 @@
           : pill("الكاش: مثبّت", "pill--ok");
     var h = state.hen === true ? pill("GoldHEN: يعمل", "pill--ok")
       : state.hen === false ? pill("GoldHEN: لم يُكتشف") : "";
-    box.innerHTML = pill(CFG.fw) + c + h;
+    box.innerHTML = pill(state.fw || CFG.fw) + c + h;
   }
 
   function boot() {
     var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
     state.isPS4 = m !== null;
-    state.fw = m ? parseFloat(m[1]) : null;
+    state.fw = m ? m[1] : null;   /* النص كما أبلغ به المتصفح: 9.00 لا 9 */
     if (!state.isPS4) { gateDone = true; }
+
+    /* 6.72 له باب ذهبي مستقل. نوجّهه فوراً — قبل تثبيت الكاش وفحص 9090 —
+       كي لا تُخلط أصول 672 في كاش gmulti، ولا يظهر عدّاد مضلّل. */
+    if (state.isPS4 && parseFloat(state.fw) === 6.72) {
+      msg('<span class="good">جهازك 6.72 — جارٍ التوجيه إلى صفحتك الذهبية المستقلة.</span>');
+      renderStatus();
+      if (window.location.replace) { window.location.replace("../672/index.html"); }
+      else { window.location.href = "../672/index.html"; }
+      return;
+    }
 
     wireGate();
 

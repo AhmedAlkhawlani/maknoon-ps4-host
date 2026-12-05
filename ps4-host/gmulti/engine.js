@@ -1,7 +1,23 @@
-/* 7.00 — 14.02 — السلاسل تُشغّل GoldHEN بنفسها */
+/* التفعيل التلقائي الذكي الشامل: 5.05 · 6.72 · 7.00 – 14.02
+   6.72 يُوجَّه تلقائياً لصفحته المستقلة — بلا خلط أصولها في كاش gmulti. */
 (function (w) {
-  w.MK_INIT = function (done) { done(); };
+  function detectedFw() {
+    var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
+    return m ? parseFloat(m[1]) : 0;
+  }
+  function go672() {
+    /* تنقّل كامل إلى الباب المستقل. لا نضيف أي ملف من 672 إلى كاش gmulti. */
+    var url = "../672/index.html";
+    if (w.location && w.location.replace) { w.location.replace(url); }
+    else { w.location.href = url; }
+  }
+
+  w.MK_INIT = function (done) {
+    if (detectedFw() === 6.72) { go672(); done(false); return; }
+    done();
+  };
   w.MK_SEND = function (file, label, done) {
+    if (detectedFw() === 6.72) { go672(); done(false); return; }
     /* بطاقة مكنون: سلاسل g2all لا تقرأ PLfile، فنرسل البايلود
        إلى binloader الخاص بـ GoldHEN على المنفذ 9090 بعد تفعيله. */
     if (file && file.indexOf("notify-") === 0) {
@@ -25,8 +41,7 @@
       r.send();
       return;
     }
-    var m = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
-    var fw = m ? parseFloat(m[1]) : 0;
+    var fw = detectedFw();
     var src = null, mod = false, after = null;
     if (fw == 5.05 || fw == 5.07) { src = "505/exploit.js"; }
     else if (fw >= 7.00 && fw <= 8.52) { src = "700/alert.js"; mod = true; }
@@ -36,7 +51,7 @@
     else if (fw >= 12.00 && fw <= 14.02) { src = "slopkit/jb.js"; mod = true; }
     if (!src) {
       w.MK_NOTE = (fw == 6.72)
-        ? "إصدار 6.72 له صفحته الذهبية الخاصة — ارجع إلى البوابة واختر 6.72."
+        ? "جارٍ التوجيه إلى الصفحة الذهبية المستقلة لإصدار 6.72."
         : "الإصدار " + fw + " غير مدعوم في هذه السلسلة.";
       done(false); return;
     }
