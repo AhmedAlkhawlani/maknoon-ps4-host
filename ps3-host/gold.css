@@ -303,6 +303,25 @@ a:hover { color: #F0C75E; }
 
 .card .go:hover { background-color: #F0C75E; color: #0B0D10; }
 
+/* ---------- زر الطوارئ الثانوي ---------- */
+.btn-alt {
+  display: inline-block;
+  min-width: 240px;
+  padding: 12px 26px;
+  border: 1px solid #4A4E57;
+  background-color: #1A1D23;
+  color: #E9E4D8;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-alt:hover { border-color: #D4AF37; color: #F0C75E; }
+
+/* الأزرار كروابط: نُلغي سطر النص الزائد ونمنع اختلاف الارتفاع */
+a#btnROP, a.btn-alt { text-decoration: none; line-height: 1.4; }
+
 /* ---------- شريط الجهاز ---------- */
 .banner {
   display: none;

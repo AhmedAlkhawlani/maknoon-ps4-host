@@ -14,6 +14,22 @@ function downloadhenD()
 	window.location.href = fwVersion + 'D/PS3HEN.p3t';
 }
 
+/* حارس الإصدار: هذا المضيف يحمل بايلود 4.93 وحده.
+   أي جهاز آخر كان سيجلب 4.xx/PS3HEN.p3t غير الموجود (404 صامت)،
+   لذا نمنع إعادة التوجيه ونعرض سبباً واضحاً بدل الفشل الغامض. */
+function bootPage()
+{
+	if (typeof fwVersion === 'undefined' || fwVersion === '') { return; }
+	if (fwVersion === '4.93') { downloadhen(); return; }
+	var w = document.getElementById('fwwarn');
+	if (w)
+	{
+		w.innerHTML = 'جهازك على ' + fwVersion + ' — هذا المثبّت لـ 4.93 فقط. '
+			+ 'ثبّت HFW 4.93.1 ثم أعد فتح الصفحة. لم يُرسَل أي ملف للجهاز.';
+		w.className = 'banner on';
+	}
+}
+
 function initROP(init)
 {
 	try
@@ -126,7 +142,7 @@ function triggerX()
 </script>
 <link rel="stylesheet" href="../gold.css">
 </head>
-	<body id="bodyId" class="mkbody" onload="javascript:downloadhen()">
+	<body id="bodyId" class="mkbody" onload="javascript:bootPage()">
 
 <div class="p3top">
   <img src="../mark.png" width="54" height="54" alt="شعار مكنون" class="p3mark">
@@ -137,6 +153,8 @@ function triggerX()
 
   <h1 class="p3title">تثبيت HEN — <span dir="ltr">4.93</span></h1>
   <p class="p3sub">يتطلب <b>HFW 4.93.1</b>. اقرأ الخطوات قبل البدء.</p>
+
+  <div class="banner" id="fwwarn"></div>
 
   <div class="p3steps">
     <b>قبل البدء — بالترتيب:</b>
@@ -168,6 +186,8 @@ function triggerX()
     <div id="trigger"></div>
     <div id="footer"></div>
   </div>
+
+  <p class="p3back"><a href="enabler/">إن فشل التثبيت — وضع الطوارئ عبر USB (<span dir="ltr">PS3HEN.BIN</span>)</a></p>
 
   <div class="p3legend">
     <b>ترجمة رسائل المحرّك:</b>

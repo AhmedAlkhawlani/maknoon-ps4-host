@@ -97,6 +97,21 @@ HOST_MAP = {
 LIVE_PREFIX = "/ps5-host/live/"
 DOCUMENT_MARKER = "/document/"
 
+# ---------------------------------------------------------------------------
+# مضيف PS3Xploit الوهمي — يجعل القطعة تعمل تماماً كالموقع الرسمي بلا إنترنت.
+#
+# مكوّن HEN الإضافي (henplugin/main.c) يطلب حرفياً:
+#   http://www.ps3xploit.me/hen/hen_version.bin
+#   http://www.ps3xploit.me/hen/release/493/cex/installer/Latest_HEN_Installer_signed.pkg
+# كلاهما على المنفذ 80 وبروتوكول HTTP/1.0. فإذا وجّه الراوتر هذا النطاق إلى
+# القطعة، خدمنا الملفين من ps3-host/hen/ بنفس المسارات الرسمية.
+# ---------------------------------------------------------------------------
+PS3XPLOIT_HOSTS = {"www.ps3xploit.me", "ps3xploit.me"}
+PSX_HEN_ROOT = "ps3-host/hen"
+# صفحات المُفعّل: نسخة الفلاش تخدم /hen/enabler/، ونسخة USB تخدم /hen/enabler/usb/
+PSX_ENABLER_FLASH = "/ps3-host/hen/enabler/"
+PSX_ENABLER_USB = "/ps3-host/493/enabler/"
+
 
 class ExploitHostHandler(SimpleHTTPRequestHandler):
     server_version = "MaknoonUnified/2.0"
@@ -129,7 +144,48 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
     def _is_live_file(path):
         return "/ps5-host/live/" in path.replace(os.sep, "/")
 
+    def _is_psx(self):
+        """True when the request arrived as a ps3xploit.me virtual host."""
+        host = (self.headers.get("Host") or "").strip().lower()
+        return host.split(":")[0] in PS3XPLOIT_HOSTS
+
+    @classmethod
+    def _psx_rewrite(cls, path):
+        """Map a ps3xploit.me URL onto the local mirror.
+
+        /hen/hen_version.bin
+            -> /ps3-host/hen/hen_version.bin
+        /hen/release/493/cex/installer/Latest_HEN_Installer_signed.pkg
+            -> /ps3-host/hen/release/493/cex/installer/Latest_HEN_Installer_signed.pkg
+        /hen/enabler/       -> /ps3-host/hen/enabler/   (flash payload)
+        /hen/enabler/usb/   -> /ps3-host/493/enabler/   (USB payload)
+
+        Returns None for paths this mirror does not own, so they fall through
+        to the normal root resolution instead of turning into a blanket 404.
+        """
+        parts = urllib.parse.urlsplit(path)
+        p = parts.path
+        query = ("?" + parts.query) if parts.query else ""
+
+        if p in ("", "/"):
+            return "/ps3-host/index.html" + query
+        if not p.startswith("/hen/"):
+            return None
+
+        tail = p[len("/hen/"):].rstrip("/")
+        if tail == "enabler/usb":
+            return PSX_ENABLER_USB + query
+        if tail == "enabler":
+            return PSX_ENABLER_FLASH + query
+        return "/%s/%s%s" % (PSX_HEN_ROOT, tail, query)
+
     def translate_path(self, path):
+        if self._is_psx():
+            mapped = self._psx_rewrite(path)
+            if mapped is not None:
+                # Already project-relative — same reasoning as the PS5 live
+                # rewrite: the host prefix must not be applied twice.
+                return super().translate_path(mapped)
         rewritten = self._live_rewrite(path)
         if rewritten is not None:
             # Already project-relative. Skipping the Host prefix here matters:
@@ -160,7 +216,12 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
         # "/" and "/900v3/" resolve to index.html, so treat them as documents.
         if url_path.endswith("/"):
             ext = ".html"
-        if self._is_live():
+        if self._is_psx():
+            # نفس ما يفعله السيرفر الرسمي عبر Cloudflare: لا كاش على
+            # hen_version.bin ولا على الحزمة، كي يرى الجهاز أي تحديث فوراً.
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+        elif self._is_live():
             # نفس ترويسات المضيف الرسمي: المحرّك يُعاد تشغيله مراراً، وملف
             # offsets قديم يكلّف دورة إعادة تحميل كاملة على الجهاز.
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
@@ -336,6 +397,13 @@ def main():
     print("                 curl -H 'Host: m.ps4' http://127.0.0.1:%d/" % args.port)
     print("                 curl -H 'Host: m.ps5' http://127.0.0.1:%d/" % args.port)
     print("  PS4 console  : http://<LAN-IP>:%d/ps4-host/" % args.port)
+    print("  PS3 host     : http://<LAN-IP>:%d/ps3-host/   (4.93 + HEN 3.6.0)" % args.port)
+    print("  PS3 enabler  : http://<LAN-IP>:%d/ps3-host/493/enabler/   (USB)" % args.port)
+    print("  PS3Xploit VH : curl -H 'Host: www.ps3xploit.me' \\")
+    print("                   http://127.0.0.1:%d/hen/hen_version.bin" % args.port)
+    print("                 curl -H 'Host: www.ps3xploit.me' \\")
+    print("                   http://127.0.0.1:%d/hen/release/493/cex/installer/"
+          "Latest_HEN_Installer_signed.pkg" % args.port)
     print("  PS5 live     : http://127.0.0.1:%d/ps5-host/live/" % args.port)
     print("  PS5 guide    : http://127.0.0.1:%d/document/en/ps5/index.html" % args.port)
     print("                 (same rewrite the official PS5 host performs)")
