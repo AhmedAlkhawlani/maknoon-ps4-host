@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِفتاح مكنون — تثبيت HEN 3.6.0 على 4.93</title>
-<meta name="description" content="مضيف PS3 الموحّد — HFW 4.93.1 مع HEN 3.6.0، أوفلاين بالكامل مع حزمة .pkg الرسمية.">
+<title>Maknoon — PS3 HEN 3.6.0 (HFW 4.93.1)</title>
+<meta name="description" content="PS3 host — HFW 4.93.1 with HEN 3.6.0, fully offline with the official .pkg.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="mark.png">
 <link rel="stylesheet" href="gold.css">
@@ -12,74 +12,59 @@
 <body>
 
 <div class="p3top">
-  <img src="mark.png" width="54" height="54" alt="شعار مكنون" class="p3mark">
-  <div class="p3brand">مِفتاح مكنون<span class="p3chip">PS3</span></div>
+  <img class="p3head" src="head.png" width="1000" height="107"
+       alt="Maknoon — PS3 — Ahmed Alkhwlany, phone and Telegram 775057134">
 </div>
 
 <div class="p3wrap">
 
-  <h1 class="p3title">تثبيت HEN 3.6.0</h1>
-  <p class="p3sub">
-    الإصدار القياسي الموحّد: <b>HFW 4.93.1</b> + <b>HEN 3.6.0</b>
-    — أوفلاين 100%، بلا إنترنت وبلا <span dir="ltr">ps3xploit.me</span>.
-  </p>
-
   <div class="banner" id="uaBanner"></div>
 
   <div class="p3panel">
-    <p class="p3hint">الطريقة الرسمية — تفتح صفحة المثبّت، ثم «تهيئة المثبّت» ← «تثبيت HEN».</p>
-    <a id="btnROP" href="493/">الدخول إلى صفحة التثبيت — 4.93</a>
+    <p class="p3hint">Official method — opens the installer page. Initialize, then Install HEN.</p>
+    <a id="btnROP" href="493/">Install HEN 3.6.0 (4.93 HFW)</a>
   </div>
 
   <div class="p3panel">
     <p class="p3hint">
-      خيار الطوارئ — يُحمّل البايلود من الفلاشة بدل الفلاش.
-      يشترط وجود <span dir="ltr">PS3HEN.BIN</span> في جذر فلاشة FAT32.
+      Rescue method — loads the payload from USB instead of flash.
+      Requires <span dir="ltr">PS3HEN.BIN</span> in the root of a FAT32 stick.
     </p>
-    <a class="btn-alt" href="493/enabler/">تشغيل وضع الطوارئ (USB)</a>
+    <a class="btn-alt" href="493/enabler/">USB Rescue Enabler</a>
   </div>
 
-  <div class="p3steps">
-    <b>قبل البدء — بالترتيب:</b>
-    <ol>
-      <li>ثبّت <b>HFW 4.93.1</b> من فلاشة USB (FAT32) — الملف <span dir="ltr">PS3/UPDATE/PS3UPDAT.PUP</span>.</li>
-      <li>أوقف <b>«تأكيد إغلاق المتصفح»</b> من إعدادات المتصفح، وإلا فشل المثبّت.</li>
-      <li>امسح <b>الكاش وبيانات التصفح والكوكيز</b>.</li>
-      <li>اجعل هذه الصفحة <b>الصفحة الرئيسية (Home Page)</b> — يطلبها التثبيت التلقائي.</li>
-      <li>ادخل صفحة <b>4.93</b> ← «تهيئة المثبّت» ← «تثبيت HEN» ← انتظر.</li>
-      <li>بعد إعادة التشغيل ستظهر أيقونة <b>* Enable HEN</b> في XMB.</li>
-    </ol>
-  </div>
+  <img class="p3stepsimg" src="steps.png" width="1000" height="220"
+       alt="Before you start: install HFW 4.93.1, disable browser close confirmation, clear cache, set as home page, open 4.93, then Enable HEN appears in XMB.">
 
   <div class="p3legend">
-    <b>مهم — كيف تعمل الحزمة أوفلاين:</b>
+    <b>How the package works offline:</b>
     <ul>
-      <li>حزمة <b>3.6.0-493C</b> الرسمية مستضافة محلياً في
+      <li>The official <b>3.6.0-493C</b> package is hosted locally in
         <span dir="ltr">ps3-host/hen/release/493/cex/installer/</span>
-        وتُخدم تلقائياً عند توجيه نطاق <span dir="ltr">ps3xploit.me</span> إلى هذه القطعة.</li>
-      <li>بديل بلا شبكة إطلاقاً: ضع <span dir="ltr">HEN_UPD.pkg</span> في جذر الفلاشة —
-        المكوّن الإضافي يثبّته من USB <b>قبل</b> أي محاولة اتصال بالشبكة.</li>
-      <li><b>أخرج الفلاشة بعد التثبيت</b> — وإلا فكل مرة تُشغّل HEN سيعيد التثبيت.</li>
-      <li>هذا المضيف <b>مخصّص 4.93 فقط</b>. الأجهزة الأقدم تحتاج تثبيت HFW 4.93.1 أولاً.</li>
+        and is served automatically when <span dir="ltr">ps3xploit.me</span> points at this box.</li>
+      <li>Fully offline alternative: put <span dir="ltr">HEN_UPD.pkg</span> in the USB root —
+        the plugin installs it from USB <b>before</b> any network attempt.</li>
+      <li><b>Remove the USB stick after installing</b> — otherwise HEN reinstalls it on every boot.</li>
+      <li>This host is <b>4.93 only</b>. Older consoles need HFW 4.93.1 first.</li>
     </ul>
   </div>
 
   <div class="p3legend">
-    <b>بصمات الملفات الرسمية:</b>
+    <b>Official file fingerprints:</b>
     <ul>
-      <li><span dir="ltr">ps3hen_v100.js</span> — 105,897 بايت</li>
-      <li><span dir="ltr">4.93/PS3HEN.p3t</span> — 1,114,112 بايت —
+      <li><span dir="ltr">ps3hen_v100.js</span> — 105,897 bytes</li>
+      <li><span dir="ltr">4.93/PS3HEN.p3t</span> — 1,114,112 bytes —
         <span dir="ltr">4d67551f…</span></li>
-      <li><span dir="ltr">hen_version.bin</span> — 2 بايت —
+      <li><span dir="ltr">hen_version.bin</span> — 2 bytes —
         <span dir="ltr">03 60</span> (3.6.0)</li>
-      <li><span dir="ltr">Latest_HEN_Installer_signed.pkg</span> — 20,376,848 بايت —
+      <li><span dir="ltr">Latest_HEN_Installer_signed.pkg</span> — 20,376,848 bytes —
         <span dir="ltr">1c6e875a…</span></li>
     </ul>
   </div>
 
   <div class="p3foot">
-    <b>احمد الخولاني</b> لصيانة وتعبئة ألعاب البلايستيشن PS3 · PS4 · PS5<br>
-    هاتف وتلجرام: <span dir="ltr">775057134</span>
+    <b>Ahmed Alkhwlany</b> — PS3 · PS4 · PS5 repair and game loading<br>
+    Phone / Telegram: <span dir="ltr">775057134</span>
   </div>
 
 </div>
@@ -97,10 +82,10 @@
   if (!banner) { return; }
 
   if (v === "4.93") {
-    banner.innerHTML = "جهازك PS3 على 4.93 — جاهز. اضغط زر التثبيت أعلاه.";
+    banner.innerHTML = "Your PS3 is on 4.93 — ready. Press the install button above.";
   } else {
-    banner.innerHTML = "جهازك PS3 على " + v +
-      " — هذا المضيف مخصّص 4.93 فقط. ثبّت HFW 4.93.1 أولاً، ثم أعد فتح الصفحة.";
+    banner.innerHTML = "Your PS3 is on " + v +
+      " — this host is for 4.93 only. Install HFW 4.93.1 first, then reload this page.";
   }
   banner.className = "banner on";
 })();

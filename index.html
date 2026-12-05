@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِفتاح مكنون — بوابة الأجيال</title>
-<meta name="description" content="مِفتاح مكنون — بوابة واحدة لمضيفات PS3 وPS4 وPS5.">
+<title>Maknoon — Console Gateway</title>
+<meta name="description" content="Maknoon — one gateway for the PS3, PS4 and PS5 exploit hosts.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="_brand/mark.png">
 <link rel="stylesheet" href="hub-root.css">
@@ -13,57 +13,49 @@
 
 <div class="page">
 
-  <div class="head">
-    <picture>
-      <source srcset="_brand/mark.svg" type="image/svg+xml">
-      <img src="_brand/mark.png" width="64" height="64" alt="شعار مكنون" class="mark">
-    </picture>
-    <div class="headText">
-      <h1>مِفتاح مكنون</h1>
-      <p class="sub">بوابة الأجيال الثلاثة — PS3 · PS4 · PS5</p>
-    </div>
-  </div>
+  <img class="headimg" src="head.png" width="1000" height="119"
+       alt="Maknoon — gateway for PS3, PS4 and PS5 — Ahmed Alkhwlany, phone and Telegram 775057134">
 
   <div class="banner" id="uaBanner"></div>
 
   <div class="cards">
 
     <div class="card" id="card-ps3">
-      <span class="gen">PS3</span>
+      <span class="gen">PS3 HEN</span>
       <span class="genTag">PLAYSTATION 3</span>
       <span class="desc">
-        HFW 4.93.1 + HEN 3.6.0،
-        أوفلاين بالكامل مع حزمة .pkg الرسمية.
+        HFW 4.93.1 + HEN 3.6.0 —
+        fully offline with the official package.
       </span>
-      <a class="go" href="ps3-host/">ادخل PS3</a>
+      <a class="go" href="ps3-host/">Open PS3</a>
     </div>
 
     <div class="card" id="card-ps4">
-      <span class="gen">PS4</span>
+      <span class="gen">PS4 Host</span>
       <span class="genTag">PLAYSTATION 4</span>
       <span class="desc">
-        المسارات الذهبية: 5.05 · 6.72 · 7 — 14،
-        كلها بلا فلاشة USB.
+        Golden paths: 5.05 · 6.72 · 7 – 14,
+        none of them needs a USB stick.
       </span>
-      <a class="go" href="ps4-host/">ادخل PS4</a>
+      <a class="go" href="ps4-host/">Open PS4</a>
     </div>
 
     <div class="card" id="card-ps5">
-      <span class="gen">PS5</span>
+      <span class="gen">PS5 Host</span>
       <span class="genTag">PLAYSTATION 5</span>
       <span class="desc">
-        الإصدارات 3.00 – 13.60،
-        تثبيت لمرة واحدة ثم يعمل أوفلاين.
+        Versions 3.00 – 13.60 —
+        install once, then it runs offline.
       </span>
-      <a class="go" href="ps5-host/">ادخل PS5</a>
+      <a class="go" href="ps5-host/">Open PS5</a>
     </div>
 
   </div>
 
   <div class="foot">
-    <b>احمد الخولاني</b> لصيانة وتعبئة ألعاب البلايستيشن PS3 · PS4 · PS5<br>
-    هاتف وتلجرام: <span class="phone" dir="ltr">775057134</span>
-    <p class="tiny">اختر جيل جهازك. الأزرار تعمل على كل الأجهزة — الكشف التلقائي مجرد تلميح.</p>
+    <b>Ahmed Alkhwlany</b> — PS3 · PS4 · PS5 repair and game loading<br>
+    Phone / Telegram: <span class="phone" dir="ltr">775057134</span>
+    <p class="tiny">Pick your console generation. Every button works on any device — the auto-detect is only a hint.</p>
   </div>
 
 </div>
@@ -86,7 +78,7 @@
   var names = { ps3: "PS3", ps4: "PS4", ps5: "PS5" };
   var banner = document.getElementById("uaBanner");
   if (banner) {
-    banner.innerHTML = "جهازك " + names[key] + " — اضغط بطاقته للدخول.";
+    banner.innerHTML = "Detected " + names[key] + " — press its card to enter.";
     banner.className = "banner on";
   }
 })();

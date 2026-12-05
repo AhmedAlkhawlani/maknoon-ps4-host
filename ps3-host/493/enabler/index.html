@@ -1,10 +1,12 @@
-<html lang="ar">
+<html lang="en">
   <head>
-    <!-- مبني على html/ps3hen_enabler_usb000.html الرسمي من مستودع PS3Xploit/PS3HEN
+    <!-- Derived from the official html/ps3hen_enabler_usb000.html (PS3Xploit/PS3HEN)
          SHA-256: 7d751e3b5b25947f6ac84cc14df14dd415209917fa394534a0d5071dc1cce0ec
-         التعديل الوحيد: مظهر document.write أدناه. محرّك الاستغلال لم يُمسّ إطلاقاً. -->
+         Only the document.write presentation below was changed. The exploit
+         engine itself is byte-identical. -->
+
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>مِفتاح مكنون — طوارئ HEN 4.93</title>
+    <title>Maknoon - HEN 4.93 USB Rescue</title>
   </head>
   <body>
     <script>
@@ -1315,13 +1317,14 @@
         + '*{font-weight:100;font-size:32px !important;font-family:Tahoma,Arial,Helvetica,sans-serif;}'
         + '#a{display:table;height:100%;left:-100%;position:relative;width:100%;text-align:center;}'
         + '#b{display:table-cell;text-align:center;vertical-align:middle;width:100%;}'
-        + '#mk{display:block;margin:0 0 20px;font-size:19px !important;letter-spacing:3px;color:#D4AF37;direction:rtl;}'
+        + '#mk{display:block;margin:0 0 20px;font-size:19px !important;letter-spacing:3px;color:#D4AF37;}'
         + '#mk i{display:block;margin-top:7px;font-style:normal;font-size:12px !important;letter-spacing:0;color:#9A9384;}'
         + '#c{-webkit-animation:s 2s infinite;-webkit-border-radius:10px;background-color:#D4AF37;display:inline-block;height:48px;right:24px;position:absolute;top:28px;width:48px;}'
         + '#c.fail{background-color:#FF6B6B;}'
         + '#d{position:relative;z-index:1;}'
         + '#result{-webkit-border-radius:10px;background-color:#14171C;border:1px solid #D4AF37;display:inline-block;font-weight:700;padding:32px;padding-right:92px;position:relative;}'
-        + '#note{display:block;margin:18px 0 0;font-size:13px !important;color:#9A9384;direction:rtl;}'
+        + '#note{display:block;margin:18px 0 0;font-size:13px !important;color:#9A9384;}'
+        + '#note span{font-size:13px !important;color:#C9C3B6;font-weight:700;}'
         + '@-webkit-keyframes s{0%{-webkit-transform:rotate(0);}100%,90%{-webkit-transform:rotate(540deg);}}'
         + 'input{opacity:0;}'
         + 'b{color:#FF6B6B;}'
@@ -1329,9 +1332,9 @@
         + '</style> </head> <body> '
         + '<div id="exploit"></div><div id="trigger"></div>'
         + '<div id="a"> <input type="radio" autofocus/> <div id="b">'
-        + '<div id="mk">\u0645\u0650\u0641\u062a\u0627\u062d \u0645\u0643\u0646\u0648\u0646<i>HEN 3.6.0 &middot; HFW 4.93.1 &middot; \u0648\u0636\u0639 \u0627\u0644\u0637\u0648\u0627\u0631\u0626</i></div>'
-        + '<div id="result"> <div id="c"></div><div id="d">\u062a\u0641\u0639\u064a\u0644 <s>HEN</s>\u2026</div></div>'
-        + '<div id="note">\u0644\u0627 \u062a\u063a\u0644\u0642 \u0627\u0644\u0635\u0641\u062d\u0629 \u0642\u0628\u0644 \u0638\u0647\u0648\u0631 \u0627\u0644\u0646\u062a\u064a\u062c\u0629. \u064a\u064f\u0642\u0631\u0623 <span dir="ltr">PS3HEN.BIN</span> \u0645\u0646 \u062c\u0630\u0631 \u0627\u0644\u0641\u0644\u0627\u0634\u0629.</div>'
+        + '<div id="mk">MAKNOON<i>HEN 3.6.0 &middot; HFW 4.93.1 &middot; USB RESCUE</i></div>'
+        + '<div id="result"> <div id="c"></div><div id="d">Enabling <s>HEN</s>...</div></div>'
+        + '<div id="note">Do not close this page. Reads <span dir="ltr">PS3HEN.BIN</span> from the USB root.</div>'
         + '</div></div></body></html>'
       );
       setTimeout(function() {

@@ -25,7 +25,17 @@ a:hover { color: #F0C75E; }
   padding: 24px 0 18px;
 }
 
-/* ---------- الترويسة ---------- */
+/* ---------- الترويسة ----------
+   صورة PNG مصيَّرة بخط PlexAr المتصل: متصفح PS3 يعرض العربية مقطّعة،
+   فالشعار والعنوان والتوقيع صاروا صورة واحدة. */
+.headimg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  margin: 0;
+}
+
 .head {
   padding: 6px 0 18px;
   border-bottom: 1px solid #262A31;
