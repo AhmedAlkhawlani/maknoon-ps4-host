@@ -271,10 +271,17 @@ ps3-host/480/4.80/PS3HEN.p3t … ps3-host/493/4.93/PS3HEN.p3t
 
 ---
 
+
 ## 15. من أين يأتي البايلود؟ وهل يلزم أي `.pkg`؟ (فحص 2026-12-05)
 
-الغرض من هذا القسم: حسم سؤال «هل يحتاج التثبيت تحميل `.pkg` من الشبكة؟»
-بأدلة من البايتات لا بالافتراض. النتيجة: **لا يوجد أي تحميل `.pkg` في المنظومة.**
+> **تصحيح مهم.** النسخة الأولى من هذا القسم (كوميت `bae6773`) خلصت إلى أنه
+> «لا يوجد أي تحميل `.pkg` إطلاقاً». هذا **خطأ**، وقد صُحّح هنا بعد فحص مجلد
+> `henplugin/` في المستودع، وهو المجلد الذي يحوي إضافة VSH.
+>
+> **الخلاصة الصحيحة:** البايلود `.p3t` نفسه لا يتصل بالشبكة أبداً. لكن إضافة
+> VSH التي يحمّلها البايلود (`HENplugin.sprx`) **تنزّل حزمة `.pkg` فعلاً**
+> من `www.ps3xploit.me` على المنفذ 80 بعد إغلاق المتصفح — وهو بالضبط ما وصفه
+> المستخدم.
 
 ### 15.1 سلسلة المسار الكاملة
 
@@ -283,8 +290,10 @@ ps3-host/480/4.80/PS3HEN.p3t … ps3-host/493/4.93/PS3HEN.p3t
 | 1 | فتح الصفحة ⇒ `downloadhen()` | `<body onload="javascript:downloadhen()">` |
 | 2 | المتصفح ينزّل `4.XX/PS3HEN.p3t` | مسار **نسبي** ⇒ من خادمنا |
 | 3 | المتصفح يحفظه في `/dev_hdd0/theme/PS3HEN.p3t` | مجلد تنزيلات المتصفح |
-| 4 | المحرّك يفتح ذلك الملف ويقرأه في الذاكرة | `sc_fs_open` + `sc_fs_read` |
-| 5 | البايلود يكتب مدخل XMB | `hen_enable.xml` |
+| 4 | المحرّك يقرأه في الذاكرة | `sc_fs_open` + `sc_fs_read` بـ`0x110000` |
+| 5 | البايلود يثبّت النواة ويحمّل `HENplugin.sprx` | `prx_load_module("/dev_hdd0/HENplugin.sprx")` |
+| 6 | **الإضافة تنزّل `.pkg`** | `download_interface->DownloadURL(...)` |
+| 7 | الإضافة تثبّت الحزمة | `game_ext_plugin->installPKG("/dev_hdd0/Latest_HEN_Installer_signed.pkg")` |
 
 **الخطوة 4 بالحرف** — `ps3hen_v100.js` السطر 37:
 
@@ -292,127 +301,146 @@ ps3-host/480/4.80/PS3HEN.p3t … ps3-host/493/4.93/PS3HEN.p3t
 var usb_sp='/dev_hdd0/theme/PS3HEN.p3t';
 ```
 
-وحجم القراءة في الـ stack frame:
+وحجم القراءة `0x110000` = 1,114,112 بايت = حجم البايلود بالضبط.
 
-```js
-+syscall(sc_fs_open, usb_sp_addr, fs_flag_readonly, ...)
-+syscall_r3r5_p2p(sc_fs_read, 0x8e000000, 0x8a000000, 0x110000, ...)
-```
+### 15.2 البايلود `.p3t`: صفر روابط
 
-`0x110000` = **1,114,112 بايت** = حجم البايلود بالضبط. المسار **ثابت ولا بديل له**
-— لا `dev_usb000` ولا `dev_hdd0/hen/`.
+مسح بايتات مباشر (`grep -aob`) على المحرّك وعلى الـ14 بايلوداً:
 
-### 15.2 مسح بايتات: صفر روابط
-
-بحث مباشر في الملفات (لا `strings` فقط، بل `grep -aob` على البايتات):
-
-| النمط | المحرّك `ps3hen_v100.js` | 14 بايلوداً `PS3HEN.p3t` |
+| النمط | المحرّك | 14 بايلود |
 |---|---|---|
-| `http` | 0 | 0 |
-| `ps3xploit` | 0 | 0 |
-| `.pkg` | 0 | 0 |
-| `Latest_HEN` | 0 | 0 |
+| `http` · `ps3xploit` · `.pkg` · `Latest_HEN` | 0 | 0 |
 
-الموضعان الوحيدان لسلسلة `pkg` داخل البايلود هما اسم الملف
-`hen_pkg_manager_full.xml` — وهو مدخل XMB لمدير الحزم، لا تنزيل.
+الموضعان الوحيدان لسلسلة `pkg` داخل البايلود هما اسم `hen_pkg_manager_full.xml`
+— مدخل XMB لمدير الحزم، لا تنزيل.
 
-### 15.3 الرابط الوحيد — وفي النسخة الأونلاين فقط
+### 15.3 صفحة الأونلاين: رابط الـ`.p3t` فقط
 
-`html/hen_installer/index.html` (أونلاين) السطر 10:
+`html/hen_installer/index.html` (أونلاين):
 
 ```js
 window.location.href = 'http://ps3xploit.me/hen/installer/' + fwVersion + '/PS3HEN.p3t';
 ```
 
-`html/hen_installer/offline_local/offline/index.html` (أوفلاين):
+`offline_local/offline/index.html` (أوفلاين): نفس السطر بلا نطاق.
+الفرق سطر واحد، وصفحاتنا تستخدم النسخة النسبية (لا `ps3xploit` ولا `http://`
+في أي صفحة إصدار — مُتحقَّق).
 
-```js
-window.location.href = fwVersion + '/PS3HEN.p3t';
+### 15.4 التنزيل الحقيقي للـ`.pkg` — من `henplugin/main.c`
+
+هذا هو مصدر الالتباس الذي صُحّح. الثوابت:
+
+```c
+#define SERVER_PORT htons(80)                 // السطر 48 — HTTP لا HTTPS
+#define HOST_SERVER "www.ps3xploit.me"        // السطر 49
 ```
 
-**الفرق بين النسختين سطر واحد، والرابط يخص الـ`.p3t` لا أي `.pkg`.**
-القالب يُبنى لكل إصدار، فلا نصوص منفصلة لكل رقم:
+القالب (السطر 483) والاستدعاء (السطر 629):
+
+```c
+const wchar_t* pkg_url_tmp = L"http://www.ps3xploit.me/hen/%ls/%ls/%ls/installer/Latest_HEN_Installer%ls";
+...
+swprintf(pkg_url, sizeof(pkg_url), pkg_url_tmp,
+         build_type_path, fw_version, kernel_type, pkg_suffix);
+download_interface->DownloadURL(0, pkg_url, (wchar_t*)pkg_dl_path);   // pkg_dl_path = /dev_hdd0
+```
+
+ترتيب الوسائط هو `(build_type, fw_version, kernel_type, suffix)`، فينتج للـ4.93 CEX:
 
 ```
-http://ps3xploit.me/hen/installer/4.80/PS3HEN.p3t
-…
-http://ps3xploit.me/hen/installer/4.93/PS3HEN.p3t
-http://ps3xploit.me/hen/installer/4.82D/PS3HEN.p3t   (DEX)
+http://www.ps3xploit.me/hen/release/493/cex/installer/Latest_HEN_Installer_signed.pkg
 ```
 
-صفحاتنا تستخدم النسخة النسبية — تحقّق: لا وجود لـ`ps3xploit` في أي صفحة إصدار.
+| الجزء | القيم |
+|---|---|
+| `build_type` | `release` أو `dev` |
+| `fw_version` | `480` … `493` (تُقرأ من peek على نواة lv2) |
+| `kernel_type` | `cex` أو `dex` |
+| `suffix` | `_signed.pkg` أو `_WMM_signed.pkg` (إن وُجد webMAN-MOD) |
 
-### 15.4 ملفات `.pkg` في المستودع الرسمي: صفر
+يُحفظ في `/dev_hdd0/Latest_HEN_Installer_signed.pkg` ثم يُثبَّت عبر
+`game_ext_plugin->installPKG()` — نفس محرّك «تثبيت ملفات الحزمة» في XMB.
 
-شجرة `master` كاملة = 245 ملفاً. النتيجة:
+**شرط التشغيل** (`main.c`، السطور 1052–1080):
 
-- **لا يوجد** `Latest_HEN_Installer_3.6.0_signed.pkg`
-- **لا يوجد أي `.pkg`** إطلاقاً — لا `493C` ولا `488C`
-- الموجود بدلاً منه: `PS3HEN.BIN_CEX_480` … `PS3HEN.BIN_CEX_493`
-  (1,114,112 بايت لكل واحد، وهي نفس محتوى `.p3t` بامتداد آخر)
-- `offline.zip` نفسها = 16 مجلد إصدار + `index.html` + `ps3hen_v100.js`
-  — **لا PNG ولا XML ولا PKG**
+```c
+do_install_hen = cellFsStat("/dev_flash/vsh/resource/explore/icon/hen_enable.png", &stat);
+hen_restore    = cellFsStat("/dev_hdd0/game/PS3XPLOIT/USRDIR/hen.installed", &stat);
+do_update      = (cellFsStat("/dev_hdd0/hen_updater.off", &stat) ? hen_updater() : 0);
 
-⇒ حزم `.pkg` التي على هارد العمل **ليست من المستودع**، بل توزيع منفصل.
+if ((do_install_hen != 0) || (do_update == 1) || (hen_restore != 0)) {
+    ... downloadPKG_thread2();  installPKG_thread();
+}
+```
 
-### 15.5 حزم `.pkg` الموجودة على هارد العمل (مرجع فقط — غير منسوخة)
+⇒ على جهاز **جديد** تكون أيقونة `hen_enable.png` غير موجودة ⇒ `do_install_hen != 0`
+⇒ **التنزيل يحدث دائماً** في التثبيت الأول. وعند النجاح تُحذف الحزمة المؤقتة
+عند الإقلاع التالي:
+
+```c
+cellFsUnlink("/dev_hdd0/Latest_HEN_Installer_signed.pkg");
+```
+
+### 15.5 فحص التحديث: `hen_version.bin`
+
+`hen_updater()` يفتح TCP إلى `www.ps3xploit.me:80` ويرسل:
+
+```
+GET /hen/hen_version.bin HTTP/1.0        (أو /hen/hen_version_dev.bin)
+```
+
+ثم يقرأ **آخر بايتين** من الرد كـ`uint16` ويقارنها بـ`hen_version`.
+إن كانت أحدث ⇒ `return 1` ⇒ تنزيل الحزمة.
+
+- إن فشل التحليل (DNS أو اتصال): يطبع رسالة ويعيد `0` ⇒ **لا تحديث إجباري**.
+- لكن هذا لا يعفينا من الحاجة للحزمة، لأن شرط `do_install_hen` مستقل عنه.
+
+### 15.6 ملفات `.pkg` في المستودع: صفر
+
+شجرة `master` (245 ملفاً) لا تحوي أي `.pkg` — لا `3.6.0_signed.pkg` ولا
+`493C`/`488C`. الموجود: `PS3HEN.BIN_CEX_480` … `_493` (1,114,112 لكل واحد)،
+و`offline.zip` بلا PNG/XML/PKG. ⇒ الحزم توزيع منفصل، لا مصدر git.
+
+### 15.7 حزم `.pkg` على هارد العمل (مرجع — غير منسوخة للمشروع)
 
 | الحزمة | الحجم | الإصدار |
 |---|---|---|
-| `Latest_HEN_Installer_signed.pkg` | 20,332,064 | = 3.5.0-493C حرفياً |
+| `Latest_HEN_Installer_signed.pkg` | 20,332,064 | = 3.5.0-493C حرفياً (`e0563753…`) |
 | `Latest_HEN_Installer_3.5.0_signed-493C.pkg` | 20,332,064 | 4.93 |
 | `Latest_HEN_Installer_3.2.2_signed-489C.pkg` | 21,284,576 | 4.89 |
 | `Latest_HEN_Installer_3.2.2_signed-488C.pkg` | 20,164,944 | 4.88 |
 | `Latest_HEN_Installer_3.1.1_signed-488C.pkg` | 11,761,872 | 4.88 |
 | `Latest_HEN_Installer_3.0.2_signed-487C.pkg` | 10,960,720 | 4.87 |
 
-- الملفان الأولان **متطابقان بالبايت** (`e0563753…`) — أي أن
-  `Latest_HEN_Installer_signed.pkg` هو نفسه 3.5.0-493C.
-- حجم 3.2.2 يختلف بين `488C` (20,164,944) و`489C` (21,284,576) ⇒ الحزمة
-  **تُبنى لكل إصدار**، وليست عامة.
-- معرّف المحتوى داخل الترويسة: `CUSTOM-PS3XPLOIT_00-0000000000000000`
-  ⇒ homebrew بتوقيع مخصّص، لا حزمة Sony. (بقية الحزمة مشفّرة فلا تُسرد أسماؤها.)
+معرّف المحتوى داخل الترويسة `CUSTOM-PS3XPLOIT_00-0000000000000000` ⇒ homebrew
+بتوقيع مخصّص. الحجم يختلف بين `488C` و`489C` ⇒ الحزمة **تُبنى لكل إصدار**.
 
-### 15.6 هل تكفي استضافة `.pkg` + توجيه `ps3xploit.me` إلى القطعة؟
-
-**لا — لسببين مستقلين:**
-
-1. **لا أحد يطلب الـ`.pkg`.** لا المحرّك ولا البايلود يذكرانه؛ البايلود ينشئ
-   الأيقونة بنفسه عبر XML. استضافته لا تُقرأ.
-2. **توجيه DNS غير لازم لصفحتنا.** صفحتنا أوفلاين بمسار نسبي، فكل طلباتها
-   تذهب إلى القطعة. التوجيه يصبح مطلوباً **فقط** لو استُخدمت الصفحة الأونلاين
-   (المسار المطلق) — وعندها يجب أن تقدّم القطعة
-   `/hen/installer/<fw>/PS3HEN.p3t` وإلا فشلت.
-
-المسار الوحيد الذي يلمس PKG من USB مذكور في سجل تغييرات المشروع:
-`HEN_UPD.pkg` من `/dev_usb000` لـ«الاسترداد الطارئ» — لا للتثبيت الأول.
-
-> **تصحيح لفظي مهم:** `readme.txt` الرسمي يقول *"HEN package will be downloaded
-> and installed automatically"*. كلمة «package» هنا تعني **الـ`.p3t`**
-> (البايلود)، لا ملف `.pkg`. هذا مصدر الالتباس الشائع.
-
-### 15.7 الأيقونة — لا وجود لملف صورة
-
-البايلود يكتب مدخل XMB إلى مسارين:
+### 15.8 الأيقونة — مسارها الحقيقي
 
 ```
-/dev_hdd0/hen/xml/hen_enable.xml
-/dev_flash/hen/remap/xml/hen_enable.xml      ← المصدر الفعلي للعرض
+/dev_flash/vsh/resource/explore/icon/hen_enable.png      ← الصورة (توضعها الحزمة)
+/dev_hdd0/hen/xml/hen_enable.xml                         ← تعريف المدخل
+/dev_flash/hen/remap/xml/hen_enable.xml                  ← هدف إعادة التوجيه
 ```
 
-ولا يوجد **أي PNG** في المستودع ولا في `offline.zip` ولا داخل الـ`.p3t`
-(فُحص توقيع PNG: غير موجود). أي أن «Enable HEN» مدخل **remap** يرسمه XMB
-بنفسه، وليس أيقونة صورة قابلة للاستبدال.
+- **الأيقونة صورة PNG** في مسار `dev_flash`، ووجودها هو **علامة «HEN مثبّت»**
+  التي يفحصها الكود (`cellFsStat`) قبل كل تنزيل.
+- البايلود لا يكتب XML ولا PNG: `main.c` يستدعي فقط
+  `map_path("/dev_hdd0/hen/xml/hen_enable.xml", "/dev_flash/hen/remap/xml/hen_enable.xml", …)`
+  و`cleanup_files()` يحذف المسارات القديمة.
+- لذلك ملفات XML والـPNG تأتي **من الحزمة**، لا من البايلود ولا من المستودع.
 
-للمقارنة، البايلود ينشئ بنفس الطريقة:
-`hen_pkg_manager_full.xml` · `hfw_settings.xml` · `ps3hen_updater.xml`.
+### 15.9 الأثر على خادم القطعة — تغيّر جوهري
 
-### 15.8 الأثر على خادم القطعة
+خلافاً لما ورد في النسخة الأولى من هذا القسم، **القطعة تحتاج فعلاً**:
 
-لا يحتاج خادم Luckfox إلا خدمة `ps3-host/` كما هي:
+| المطلوب | التفصيل |
+|---|---|
+| DNS | `www.ps3xploit.me` ⇒ `192.168.1.222` (و`ps3xploit.me` أيضاً للاحتياط) |
+| HTTP 80 | لأن `SERVER_PORT = htons(80)` — لا HTTPS |
+| المسار | `/hen/release/<fw>/cex/installer/Latest_HEN_Installer_signed.pkg` |
+| الحزمة | المطابقة للإصدار (`493C` لـ4.93 · `488C` لـ4.88 …) |
+| اختياري | `/hen/hen_version.bin` ببايتين (rev صغير) لمنع رسالة خطأ التحديث |
 
-- لا DNS لـ`ps3xploit.me`
-- لا استضافة `.pkg`
-- لا مسار `/hen/installer/`
-
-البايلود يُطلب بمسار نسبي واحد، والباقي يحدث داخل الجهاز.
+بدون ذلك: التثبيت الأول على جهاز جديد يفشل عند خطوة الأيقونة، لأن الإضافة
+لا تجد الحزمة. **هذا أهم فرق عملي اكتُشف في هذه الجولة.**
