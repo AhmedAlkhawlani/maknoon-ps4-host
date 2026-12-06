@@ -38,42 +38,42 @@
 
   <div class="doors">
 
+    <a class="door" href="505/" data-fw="5.05">
+      <span class="door__fw">5.05</span>
+      <span class="door__tag">ذهبي · مستقل مضمون</span>
+      <span class="door__note">
+        الصفحة المستقلة المعتمدة لإصدار 5.05: محرّك واحد، كاش واحد،
+        وبايلوداتها كاملة — الأثبت على العتاد.
+      </span>
+      <span class="door__go">ادخل</span>
+    </a>
+
     <a class="door" href="672/" data-fw="6.72">
       <span class="door__fw">6.72</span>
-      <span class="door__tag">ذهبي · مُختبر</span>
+      <span class="door__tag">ذهبي · مستقل مضمون</span>
       <span class="door__note">
-        واجهة مكنون الكاملة، كاش مستقل 1.78 ميغابايت،
-        وتثبيت يفحص كل ملف قبل التنزيل.
+        الصفحة المستقلة المعتمدة لإصدار 6.72: واجهة مكنون الكاملة،
+        وكاش مستقل يفحص كل ملف قبل التنزيل.
       </span>
       <span class="door__go">ادخل</span>
     </a>
 
-    <a class="door" href="g505/" data-fw="5.05">
-      <span class="door__fw">5.05</span>
-      <span class="door__tag">ذهبي · جديد</span>
-      <span class="door__note">
-        الصفحة الذهبية المستقلة — كاش واحد،
-        كل بايلوداتها وموداتها.
-      </span>
-      <span class="door__go">ادخل</span>
-    </a>
-
-    <a class="door" href="gmulti/">
-      <span class="door__fw door__fw--multi">5.05 · 6.72 · 7.00 – 14.02</span>
-      <span class="door__tag">ذهبي · تلقائي ذكي</span>
-      <span class="door__note">
-        التفعيل التلقائي الذكي الشامل: 5.05 و6.72 يُوجَّهان إلى صفحتيهما المستقلتين،
-        و7.00–14.02 و9.00 بلا فلاشة (PSFree) — بصفحة وكاش مستقلين.
-      </span>
-      <span class="door__go">ادخل</span>
-    </a>
-
-    <a class="door" href="wobkot/">
+    <a class="door" href="wobkot/" data-fw-min="9.00" data-fw-max="14.02">
       <span class="door__fw door__fw--multi">9.00 – 14.02</span>
-      <span class="door__tag">ذهبي · بصمة ذهبية</span>
+      <span class="door__tag">ذهبي · الحديث</span>
       <span class="door__note">
-        محرّك wobkot (JSC) بلا فلاشة: واجهة مكنون الذهبية،
-        إشعار بالبصمة الذهبية بعد التفعيل، وكاش واحد يعمل أوفلاين.
+        محرّك wobkot (JSC) بلا فلاشة بهوية مكنون: إشعار بالبصمة الذهبية
+        بعد التفعيل، وكاش واحد يعمل أوفلاين.
+      </span>
+      <span class="door__go">ادخل</span>
+    </a>
+
+    <a class="door" href="g2all/index.html" data-fw-min="7.00">
+      <span class="door__fw door__fw--multi">5.05 · 7.00 – 14.02</span>
+      <span class="door__tag">ذهبي · الشامل</span>
+      <span class="door__note">
+        المضيف الشامل بنكهة مكنون: يقرأ إصدار الجهاز ويختار الاستغلال تلقائياً،
+        ولكل إصدار صفحته وكاشه المستقل.
       </span>
       <span class="door__go">ادخل</span>
     </a>
@@ -81,10 +81,9 @@
   </div>
 
   <p class="note">
-      مسارات التشغيل الذهبية كلها بلا فلاشة USB. مسار 9.00 القديم (pOOBs4)
-      يحتاج فلاشة، لذلك لا يُعرض هنا؛ إن كان جهازك 9.00 فادخل «5.05 · 6.72 · 7.00 – 14.02» —
-      فهي تشغيله عبر PSFree بلا فلاشة. وإن كان 5.05 أو 6.72 فستُوجَّه تلقائياً إلى صفحته المستقلة.
-    </p>
+      الأركان الأربعة بلا فلاشة USB. جهاز 5.05 أو 6.72 ← صفحته المستقلة المضمونة؛
+      و9.00 – 14.02 ← «wobkot» أو المضيف الشامل «g2all». لا تُعرض هنا أي صفحات قديمة محذوفة.
+  </p>
 
     <div class="links">
     <a class="btn" href="classic.html">الفهرس الكلاسيكي الكامل</a>
@@ -139,21 +138,30 @@
       return;
     }
 
-    /* نُبرز بطاقة جهازك فقط. لا تحويل تلقائي: التحويل المفاجئ
-       يربك المستخدم، ويصير كارثة لو أخطأ الكشف في الإصدار. */
+    /* نُبرز أول باب يطابق إصدار الجهاز: مطابقة دقيقة (data-fw) أو مدى
+       (data-fw-min / data-fw-max). ترتيب الأبواب في الصفحة هو الأولوية،
+       فنُبرز باباً واحداً فقط. لا تحويل تلقائي — الاختيار يبقى للمستخدم. */
     var doors = document.getElementsByTagName("a");
     for (var i = 0; i < doors.length; i++) {
       var d = doors[i];
-      if (!d.getAttribute || !d.getAttribute("data-fw")) { continue; }
-      if (parseFloat(d.getAttribute("data-fw")) === fw) {
-        d.className = d.className + " door--mine";
-        var note = d.getElementsByTagName("span");
-        for (var k = 0; k < note.length; k++) {
-          if (note[k].className.indexOf("door__note") !== -1) {
-            note[k].innerHTML = "إصدار جهازك — اضغط للدخول";
-          }
+      if (!d.getAttribute) { continue; }
+      var exact = d.getAttribute("data-fw");
+      var lo = d.getAttribute("data-fw-min");
+      var hi = d.getAttribute("data-fw-max");
+      var hit = false;
+      if (exact) { hit = parseFloat(exact) === fw; }
+      else if (lo || hi) {
+        hit = (!lo || fw >= parseFloat(lo)) && (!hi || fw <= parseFloat(hi));
+      }
+      if (!hit) { continue; }
+      d.className = d.className + " door--mine";
+      var note = d.getElementsByTagName("span");
+      for (var k = 0; k < note.length; k++) {
+        if (note[k].className.indexOf("door__note") !== -1) {
+          note[k].innerHTML = "إصدار جهازك — اضغط للدخول";
         }
       }
+      break;
     }
 
     var n = $("mkNote");
