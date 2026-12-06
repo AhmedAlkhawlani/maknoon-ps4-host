@@ -217,7 +217,7 @@ class ExploitHostHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         url_path = urllib.parse.urlsplit(self.path).path
         ext = posixpath.splitext(url_path)[1].lower()
-        # "/" and "/900v3/" resolve to index.html, so treat them as documents.
+        # "/" and "/505/" resolve to index.html, so treat them as documents.
         if url_path.endswith("/"):
             ext = ".html"
         if self._is_psx():

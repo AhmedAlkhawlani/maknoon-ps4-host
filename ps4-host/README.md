@@ -63,7 +63,7 @@ https://ahmedalkhawlani.github.io/maknoon-ps4-host/
 الاستغلال لا يعمل خارج الكونسول، لذلك تبقى صفحات الإصدارات على شاشة «Loading». لمعاينة القائمة على الماك أضف `?preview=1`:
 
 ```
-http://localhost:8080/900v3/index.html?preview=1
+http://localhost:8080/505/index.html?preview=1
 ```
 
 وضع المعاينة يحذف السكربتات ويعرض الواجهة فقط — وهو ميزة في `serve.py` ولا يعمل على GitHub Pages.
@@ -79,10 +79,10 @@ maknoon-ps4-host/
 ├── serve.py              سيرفر محلي: MIME صحيح · Range · وضع معاينة
 ├── start.sh              مشغّل مختصر
 ├── brand/                الشعار + favicon + خطوط Plex العربية
-├── 505/ 672/ 672goldhen/ 900goldhen/ 900v3/
-│                         صفحات الإصدارات + البايلودات + ملفات الكاش
-├── g2all/                GoldHEN متعدد الإصدارات (اختيار تلقائي)
+├── 505/ 672/             البابان الذهبيان المستقلان (5.05 · 6.72)
+├── g2all/                المضيف الشامل متعدد الإصدارات بهوية مكنون الذهبية
 ├── wobkot/               محرّك wobkot لـ 9.00–14.02 (واجهة مكنون الذهبية)
+├── gold/                 وحدة الإصدار الذهبي المنفصلة (5.05 + سلاسل 7–14)
 └── ../docs/              مراجع توثيقية: ps4-g2all.md · ps4-wobkot.md
 ```
 
@@ -93,7 +93,7 @@ maknoon-ps4-host/
 
 ## إضافة بايلود جديد
 
-1. ضع ملف `.bin` في مجلد الإصدار المناسب (مثل `900v3/`).
+1. ضع ملف `.bin` في مجلد الإصدار المناسب (مثل `672/`).
 2. أضف زرًا في `index.html` داخل `<div id="menu">`:
 
 ```html
@@ -132,7 +132,7 @@ function load_myPayload(){
 | كل صفحات HTML | `200` |
 | `cache.manifest` | `text/cache-manifest` |
 | `*.bin` | `application/octet-stream` |
-| `/900v3/` بدون `index.html` | `200` (فهرس تلقائي) |
+| `/payloads/notify/` بدون `index.html` | `200` (فهرس تلقائي) |
 | بصمة SHA-256 للبايلودات | مطابقة للنسخة المحلية |
 
 ---

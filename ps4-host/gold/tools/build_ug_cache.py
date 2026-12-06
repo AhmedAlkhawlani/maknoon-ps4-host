@@ -72,7 +72,7 @@ def manifest_entries():
 
 
 def url_path(entry):
-    """../900v3/x.bin  →  /900v3/x.bin   ·   assets/gold.css → /assets/gold.css"""
+    """../505/x.bin  →  /505/x.bin   ·   assets/gold.css → /assets/gold.css"""
     return posixpath.normpath("/" + entry)
 
 
