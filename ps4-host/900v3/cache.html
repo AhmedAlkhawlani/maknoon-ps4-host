@@ -16,13 +16,30 @@
 <script src="../brand/quotes.js"></script>
 
 <script>
-/* العودة إلى صفحة الإصدار نفسها — لا إلى البوابة الذهبية.
-   history.go(-(history.length-1)) كان يرتد بكل تاريخ التصفح،
-   فيهبط المستخدم على البوابة بدل صفحة إصداره. */
-try{history.replaceState(null,null,'index.html');}catch(e){}
-try{location.replace('index.html');}catch(e){try{history.back();}catch(e2){}}
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));setTimeout(function(){window.msgs.innerHTML="تثبيت الحزمة المحلية: " + Percent + "%";},500)}
-function DisplayCacheProgress(){setTimeout(function(){window.msgs.innerHTML="تم تثبيت الحزمة بنجاح ✔";},1500);setTimeout(function(){window.msgs.innerHTML="أغلق المتصفح الآن وأعد فتحه…";},3500);}window.applicationCache.addEventListener("progress",DLProgress,false);window.applicationCache.oncached=function(e){DisplayCacheProgress();};window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+/* منع حلقة الارتداد: لا تحويل أثناء التنزيل ولا عند الاكتمال.
+   التحويل التلقائي الوحيد المسموح: فتح الصفحة والكاش مثبّت سلفاً (IDLE). */
+(function () {
+  var app = window.applicationCache;
+  if (app && app.status === 1) {
+    try { location.replace('index.html'); } catch (e) { }
+    return;
+  }
+  function show(text) { if (window.msgs) { window.msgs.innerHTML = text; } }
+  if (!app) { return; }
+  app.addEventListener('progress', function (e) {
+    var pct = (e && e.total) ? Math.round(e.loaded / e.total * 100) : 0;
+    show('تثبيت الحزمة المحلية: ' + pct + '%');
+  }, false);
+  app.oncached = function () {
+    show('تم تثبيت الكاش بنجاح — أغلق المتصفح وأعد فتحه');
+  };
+  app.onupdateready = function () {
+    show('تم تثبيت الكاش بنجاح — أغلق المتصفح وأعد فتحه');
+  };
+  app.onerror = function () {
+    show('تعذّر تثبيت الحزمة — امسح بيانات المتصفح وأعد فتحه…');
+  };
+})();
 </script>
 <hr>
 <br>

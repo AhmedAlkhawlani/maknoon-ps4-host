@@ -2,17 +2,17 @@
    مِفتاح مكنون — محرّك الصفحات الذهبية (قالب مشترك)
    ES5 خالص. يقرأ MK_CFG من config.js وMK_INIT/MK_SEND من engine.js.
 
-   دورة الدخول: كاش تلقائي بعدّاد → فحص GoldHEN → عدّاد ٥ ثوانٍ
-   → تشغيل → إشعار مكنون تلقائياً بعد النجاح.
+   دورة الدخول: كاش تلقائي → عدّاد ٥ ثوانٍ → حقن GoldHEN بـp.fcall
+   → نجاح فوري → بطاقة مكنون بعد 3.5 ثوانٍ (بلا أي فحص شبكة).
    ============================================================ */
 (function (window, document) {
   "use strict";
 
   var CFG = window.MK_CFG;
   var state = { isPS4: false, busy: false, done: false, hen: null, notified: false, autoLeft: 0 };
-  var autoTimer = null, autoDone = false, cacheSettled = false, probeSettled = false;
+  var autoTimer = null, autoDone = false, cacheSettled = false;
   var AUTO_SECONDS = 5, AUTO_CARD = true;
-  var HEN_PORTS = [9090, 9020, 2121];
+  var CARD_DELAY = 3500;   /* بعد نجاح GoldHEN مباشرة، بلا فحص 9090 */
 
   function $(id) { return document.getElementById(id); }
   function bar(html) { var b = $("mkBar"); if (b) { b.innerHTML = html; } }
@@ -129,7 +129,7 @@
       bar("تعذّر تثبيت الحزمة — اضغط «تشغيل التهكير يدوياً» للعمل أونلاين.");
       return;
     }
-    probeHen();
+    tryAuto();
   }
 
   /* في متصفح PS4، فصل السلك يُطلق error حتى مع كاش مثبّت. هذا ليس فشلاً:
@@ -194,69 +194,6 @@
     return false;
   }
 
-  /* فحص منفذ واحد: XHR يقبل أي رد HTTP (حتى 404)، ووسم script
-     يتجاوز CORS. أيّهما أثبت أن الخادم حيّ كفى. */
-  function probePort(port, cb) {
-    var done = false, xhr = null, el = null, timer = null;
-    function cleanup() {
-      if (timer) { clearTimeout(timer); timer = null; }
-      try { if (xhr) { xhr.onload = xhr.onerror = xhr.ontimeout = null; xhr.abort(); } } catch (e) { }
-      try {
-        if (el && el.parentNode) { el.onload = el.onerror = null; el.parentNode.removeChild(el); }
-      } catch (e) { }
-    }
-    function finish(v) {
-      if (done) { return; }
-      done = true; cleanup(); cb(v);
-    }
-    timer = setTimeout(function () { finish(false); }, 600);
-    try {
-      xhr = new XMLHttpRequest();
-      xhr.open("GET", "http://127.0.0.1:" + port + "/?p=" + new Date().getTime(), true);
-      xhr.timeout = 600;
-      xhr.onload = function () { finish(true); };
-      xhr.onerror = function () { finish(false); };
-      xhr.ontimeout = function () { finish(false); };
-      xhr.send();
-    } catch (e) { finish(false); }
-    try {
-      el = document.createElement("script");
-      el.onload = function () { finish(true); };
-      el.onerror = function () { finish(false); };
-      el.src = "http://127.0.0.1:" + port + "/?s=" + new Date().getTime();
-      document.head.appendChild(el);
-    } catch (e) { finish(false); }
-  }
-
-  /* فحص 9090 (GoldHEN) و9020 (BinLoader) و2121 (FTP) بدورتين
-     سريعتين. لا نستخدم localStorage: العلامة تبقى بعد إعادة التشغيل. */
-  function probeHen() {
-    if (!state.isPS4) { probeSettled = true; tryAuto(); return; }
-    var settled = false, round = 0, pending = HEN_PORTS.length;
-    function finish(v) {
-      if (settled) { return; }
-      settled = true;
-      state.hen = v; probeSettled = true; renderStatus(); tryAuto();
-    }
-    function runRound() {
-      pending = HEN_PORTS.length;
-      for (var i = 0; i < HEN_PORTS.length; i++) {
-        (function (port) {
-          probePort(port, function (ok) {
-            if (settled) { return; }
-            if (ok) { finish(true); return; }
-            pending--;
-            if (pending === 0) {
-              if (round < 1) { round++; runRound(); }
-              else { finish(false); }
-            }
-          });
-        })(HEN_PORTS[i]);
-      }
-    }
-    runRound();
-  }
-
   function autoRow(show, html) {
     var box = $("mkAuto");
     if (!box) { return; }
@@ -286,19 +223,8 @@
   }
 
   function tryAuto() {
-    if (!cacheSettled || !probeSettled) { return; }
+    if (!cacheSettled) { return; }
     if (!state.isPS4) { return; }
-
-    if (state.hen === true) {
-      if (autoDone) { return; }
-      autoDone = true;
-      /* لا نعيد التفعيل ولا نملأ الشاشة: رسالة واحدة فقط. */
-      exitFs();
-      bar('<span class="good">تم بالفعل تفعيل GoldHEN مسبقاً.</span> ' +
-        "لا حاجة لإعادة التفعيل — وإن أردت، اضغط الزر.");
-      var g = $("mkGoldhen"); if (g) { g.innerHTML = "إعادة التفعيل"; }
-      return;
-    }
 
     if (!gateDone) { openGate(); return; }
     if (autoDone) { return; }
@@ -347,52 +273,27 @@
     if (b) { b.className = on ? "item item--gold item--busy" : "item item--gold"; }
   }
 
-  /* انتظار حقيقي متعدد المنافذ: 9090 (GoldHEN) ثم 9020 (BinLoader
-     الكلاسيكي) ثم 2121 (FTP إن كان مفعّلاً). أي رد يثبت أن الخادم حيّ. */
-  function waitForHen(cb, n) {
-    if (n > 24 || !state.isPS4) { cb(false); return; }
-    var port = HEN_PORTS[n % HEN_PORTS.length];
-    var s = document.createElement("script");
-    var t = setTimeout(function () {
-      s.onload = s.onerror = null;
-      waitForHen(cb, n + 1);
-    }, 700);
-    s.onload = function () { clearTimeout(t); cb(true); };
-    s.onerror = function () { clearTimeout(t); waitForHen(cb, n + 1); };
-    s.src = "http://127.0.0.1:" + port + "/?mk=" + n;
-    document.head.appendChild(s);
-  }
-
   function done(isCard) {
     state.busy = false;
     if (isCard) {
       bar('<span class="good">أُرسلت بطاقة مكنون.</span> إشعار النظام يظهر الآن.');
-      announce("بطاقة مكنون");
+      announce("بطاقة مكنون");   /* البطاقة الذهبية في المنتصف */
       return;
     }
+    /* انتهاء p.fcall بنجاح = نجاح مؤكد. لا منافذ ولا 9090 في 5.05. */
+    state.done = true; state.hen = true;
     busyOn(false);
-    bar('<span class="good">أُرسل البايلود.</span> أتحقّق من GoldHEN على المنافذ 9090/9020/2121…');
-    setTimeout(function () {
-      waitForHen(function (ok) {
-        if (!ok) {
-          state.done = false; state.hen = false;
-          bar('<span class="bad">لم يتأكد تفعيل GoldHEN.</span> ' +
-              "لم يستجب أي من 9090/9020/2121 — أعد المحاولة بعد ثوانٍ.");
-          renderStatus();
-          return;
-        }
-        state.done = true; state.hen = true;
-        renderStatus();
-        if (AUTO_CARD && !state.notified) {
-          state.notified = true;
-          bar('<span class="good">تم التفعيل.</span> أُرسل إشعار مكنون…');
-          runCard(true);
-        } else {
-          bar('<span class="good">تم التفعيل.</span> الجهاز مفتوح — يمكنك الآن تشغيل ألعابك.');
-          announce(CFG.label);
-        }
-      }, 0);
-    }, 4200);
+    renderStatus();
+    bar('<span class="good">تم تفعيل GoldHEN بنجاح.</span> البطاقة الذهبية بعد 3.5 ثوانٍ…');
+    if (AUTO_CARD && !state.notified) {
+      state.notified = true;
+      setTimeout(function () {
+        bar('<span class="good">تم التفعيل.</span> أُرسل إشعار مكنون…');
+        runCard(true);
+      }, CARD_DELAY);
+    } else {
+      announce(CFG.label);
+    }
   }
 
   function failed(isCard) {
@@ -453,8 +354,7 @@
             : app.status === 4 ? pill("الكاش: تحديث جاهز", "pill--warn")
               : app.status === 5 ? pill("الكاش: قديم", "pill--warn")
                 : pill("الكاش: مثبّت", "pill--ok");
-    var h = state.hen === true ? pill("GoldHEN: يعمل", "pill--ok")
-      : state.hen === false ? pill("GoldHEN: لم يُكتشف") : "";
+    var h = state.hen === true ? pill("GoldHEN: يعمل", "pill--ok") : "";
     box.innerHTML = pill(CFG.fw) + c + h +
       (state.busy ? pill("المحرّك: يعمل", "pill--on") : pill("المحرّك: خامل"));
   }
