@@ -26,20 +26,34 @@ ASSET_EXT = (".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".ico",
 def manifest_entries(path):
     base = os.path.dirname(path)
     out, bad = [], []
+    section = "CACHE:"
     with open(path, encoding="utf-8", errors="replace") as fh:
         for raw in fh.read().splitlines():
             if raw != raw.rstrip():
                 bad.append(("مسافة زائدة", raw))
             s = raw.strip()
-            if not s or s.startswith("#") or s == "*":
+            if not s or s.startswith("#"):
                 continue
             up = s.upper()
-            if up.startswith("CACHE MANIFEST") or up in ("CACHE:", "NETWORK:", "FALLBACK:"):
+            if up.startswith("CACHE MANIFEST"):
+                section = "CACHE:"
+                continue
+            if up in ("CACHE:", "NETWORK:", "FALLBACK:"):
+                section = up
+                continue
+            if s == "*":
                 continue
             if "\\" in s:
                 bad.append(("شرطة خلفية", s))
                 continue
-            out.append(os.path.normpath(os.path.join(base, s.split("?")[0])))
+            if section == "CACHE:":
+                out.append(os.path.normpath(os.path.join(base, s.split("?")[0])))
+            elif section == "FALLBACK:":
+                parts = s.split()
+                if len(parts) == 2:
+                    target = os.path.normpath(os.path.join(base, parts[1].split("?")[0]))
+                    if not os.path.isfile(target):
+                        bad.append(("FALLBACK 404", s))
     return out, bad
 
 

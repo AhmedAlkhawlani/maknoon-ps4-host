@@ -20,6 +20,7 @@
    التحويل التلقائي الوحيد المسموح: فتح الصفحة والكاش مثبّت سلفاً (IDLE). */
 (function () {
   var app = window.applicationCache;
+  var hadCache = app && app.status !== 0;
   if (app && app.status === 1) {
     try { location.replace('index.html'); } catch (e) { }
     return;
@@ -37,6 +38,11 @@
     show('تم تثبيت الكاش بنجاح — أغلق المتصفح وأعد فتحه');
   };
   app.onerror = function () {
+    /* في متصفح PS4: فصل السلك مع كاش مثبّت يُطلق error، لكنه ليس فشلاً. */
+    if (hadCache || app.status !== 0) {
+      show('تأكيد وضع الأوفلاين التام — الحزمة مثبّتة على الجهاز.');
+      return;
+    }
     show('تعذّر تثبيت الحزمة — امسح بيانات المتصفح وأعد فتحه…');
   };
 })();

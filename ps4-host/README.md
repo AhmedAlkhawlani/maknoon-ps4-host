@@ -81,8 +81,13 @@ maknoon-ps4-host/
 ├── brand/                الشعار + favicon + خطوط Plex العربية
 ├── 505/ 672/ 672goldhen/ 900goldhen/ 900v3/
 │                         صفحات الإصدارات + البايلودات + ملفات الكاش
-└── g2all/                GoldHEN متعدد الإصدارات (اختيار تلقائي)
+├── g2all/                GoldHEN متعدد الإصدارات (اختيار تلقائي)
+├── wobkot/               محرّك wobkot لـ 9.00–14.02 (واجهة مكنون الذهبية)
+└── ../docs/              مراجع توثيقية: ps4-g2all.md · ps4-wobkot.md
 ```
+
+> التوثيق التفصيلي: [`docs/ps4-g2all.md`](../docs/ps4-g2all.md) ·
+> [`docs/ps4-wobkot.md`](../docs/ps4-wobkot.md)
 
 ---
 

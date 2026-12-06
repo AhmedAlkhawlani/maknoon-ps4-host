@@ -1,5 +1,6 @@
 CACHE MANIFEST
-# مِفتاح مكنون — Multi FW · 9.00–9.60 · v4 · 2026-12-06
+# مِفتاح مكنون — Multi FW · 9.00–9.60 · v5 · 2026-12-06
+# build=33bf199c
 # تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
 # brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
 #
@@ -14,6 +15,9 @@ CACHE:
 ../brand/quotes.js
 cache900.html
 index.html
+index900.html
+mkboot.js
+mknotify.js
 goldhen_2.4b18.14.bin
 900/alert.js
 900/config.js
@@ -42,6 +46,10 @@ goldhen_2.4b18.14.bin
 ../payloads/notify/notify-v3.bin
 ../payloads/notify/notify-v4.bin
 ../payloads/notify/notify-v5.bin
+
+FALLBACK:
+index.html index900.html
+cache900.html index900.html
 
 NETWORK:
 *
