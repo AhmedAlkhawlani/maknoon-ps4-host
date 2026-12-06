@@ -105,6 +105,7 @@
   }
 
   var engineStarted = false;
+  var hadCache = false;   /* وُجد كاش سابق عند بدء الصفحة */
 
   /* شاشة الكاش: تبقى الصفحة ثابتة، ولا تُحمَّل السلسلة ولا يبدأ العدّاد. */
   function cacheDone(text, cls) {
@@ -131,34 +132,23 @@
     probeHen();
   }
 
-  /* فشل الكاش لا يُقفل الشاشة: نُظهر التشغيل اليدوي أونلاين. */
+  /* في متصفح PS4، فصل السلك يُطلق error حتى مع كاش مثبّت. هذا ليس فشلاً:
+     إن وُجد كاش سابق نُعلن الأوفلاين ونكمل التشغيل التلقائي. */
   function cacheError() {
+    var app = window.applicationCache;
+    var offline = hadCache || (app && app.status !== 0);
+    if (offline) {
+      strip(true, '<span class="good">تأكيد وضع الأوفلاين التام — الحزمة مثبّتة على الجهاز.</span>', 100, "strip--done");
+      bar("تأكيد وضع الأوفلاين التام — التشغيل التلقائي جاهز.");
+      if (!engineStarted) { startEngine(); }
+      return;
+    }
     cacheSettled = false;
     strip(true, '<span class="bad">تعذّر تثبيت الحزمة — يمكنك التهكير يدوياً أونلاين.</span>', 0, "strip--bad");
     startEngine(true);
   }
 
-  /* لا نسمح بأي استغلال قبل استقرار الكاش. الحالة الوحيدة الآمنة هي
-     IDLE (1). أي تثبيت/تحقق/تنزيل/تحديث جاهز يُبقي الصفحة على شاشة
-     الكاش، حتى لو استغرق دقائق. */
-  function cacheGate() {
-    var app = window.applicationCache;
-    var hasManifest = document.documentElement && document.documentElement.getAttribute &&
-      document.documentElement.getAttribute("manifest");
-    if (!app || !hasManifest) { return true; }
-    if (app.status === 1) { return true; }
-
-    cacheSettled = false;
-    if (document.body) { document.body.className = "installing"; }
-    if (app.status === 0) { strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0); }
-    else if (app.status === 2) { strip(true, "يتحقّق من الحزمة…", 0); }
-    else if (app.status === 3) { strip(true, "جارٍ تنزيل الحزمة…", 0); }
-    else if (app.status === 4) {
-      cacheDone("تم تحديث الكاش — أغلق المتصفح وأعد فتحه الآن.", "strip--done");
-    } else if (app.status === 5) {
-      cacheDone("الحزمة قديمة — أغلق المتصفح وأعد فتحه لتثبيت نسخة جديدة.", "strip--bad");
-    }
-
+  function wireCacheEvents(app) {
     app.addEventListener("progress", function (e) {
       var pct = e && e.total ? Math.round(e.loaded / e.total * 100) : 0;
       strip(true, "جارٍ تنزيل الحزمة… <b>" + pct + "%</b>", pct);
@@ -176,6 +166,31 @@
     app.addEventListener("error", function () {
       cacheError();
     }, false);
+  }
+
+  /* لا نسمح بأي استغلال قبل استقرار الكاش. الحالة الوحيدة الآمنة هي
+     IDLE (1). أي تثبيت/تحقق/تنزيل/تحديث جاهز يُبقي الصفحة على شاشة
+     الكاش، حتى لو استغرق دقائق. */
+  function cacheGate() {
+    var app = window.applicationCache;
+    var hasManifest = document.documentElement && document.documentElement.getAttribute &&
+      document.documentElement.getAttribute("manifest");
+    if (!app || !hasManifest) { return true; }
+
+    hadCache = app.status !== 0;
+    wireCacheEvents(app);
+    if (app.status === 1) { return true; }
+
+    cacheSettled = false;
+    if (document.body) { document.body.className = "installing"; }
+    if (app.status === 0) { strip(true, "جارٍ تثبيت الحزمة… <b>0%</b>", 0); }
+    else if (app.status === 2) { strip(true, "يتحقّق من الحزمة…", 0); }
+    else if (app.status === 3) { strip(true, "جارٍ تنزيل الحزمة…", 0); }
+    else if (app.status === 4) {
+      cacheDone("تم تحديث الكاش — أغلق المتصفح وأعد فتحه الآن.", "strip--done");
+    } else if (app.status === 5) {
+      cacheDone("الحزمة قديمة — أغلق المتصفح وأعد فتحه لتثبيت نسخة جديدة.", "strip--bad");
+    }
     return false;
   }
 

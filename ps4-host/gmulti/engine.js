@@ -90,6 +90,11 @@
     s.src = src;
     s.onerror = function () { done(false); };
     s.onload = function () {
+      /* 5.05/5.07: نُشغّل السلسلة صريحاً هنا عند الجاهزية — بلا مؤقّت
+         مبكر أثناء تحميل الصفحة أو فحص الكاش. */
+      if ((fw == 5.05 || fw == 5.07) && typeof w.exploit === "function") {
+        try { w.exploit(); } catch (e) { }
+      }
       if (after && typeof w[after] === "function") {
         setTimeout(function () { try { w[after](); } catch (e) { } }, 500);
       }

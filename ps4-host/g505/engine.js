@@ -66,52 +66,24 @@
     req.send();
   }
 
-  /* بطاقة مكنون عبر BinLoader: تُنفَّذ في سياق GoldHEN لا في ساندبوكس
-     المتصفح، فتنجح كتابة /user/data/maknoon_icon.png وتظهر الأيقونة.
-     نجرّب 9090 (GoldHEN) ثم 9020 (BinLoader الكلاسيكي). */
-  function postBin(file, done) {
-    var r = new XMLHttpRequest();
-    r.responseType = "arraybuffer";
-    r.open("GET", file, true);
-    r.onload = function () {
-      if (r.status && r.status !== 200) { done(false); return; }
-      var ports = [9090, 9020], i = 0;
-      function next() {
-        if (i >= ports.length) { done(false); return; }
-        var port = ports[i++], p = new XMLHttpRequest(), fin = false;
-        function finish(v) {
-          if (fin) { return; }
-          fin = true;
-          if (v) { done(true); } else { next(); }
-        }
-        try {
-          p.open("POST", "http://127.0.0.1:" + port + "/", true);
-          p.setRequestHeader("Content-Type", "text/plain;charset=x-user-defined");
-          p.onload = function () { finish(true); };
-          p.onerror = function () { finish(false); };
-          p.send(r.response);
-        } catch (e) { finish(false); }
-        setTimeout(function () { finish(false); }, 2500);
-      }
-      next();
-    };
-    r.onerror = function () { done(false); };
-    r.send();
-  }
-
   w.MK_INIT = function (done) {
     ensureGlobals();
-    loadSeq(["exploit.js"], function () { waitFor(["p", "int64"], done); });
+    loadSeq(["exploit.js"], function () {
+      /* تشغيل صريح عند الجاهزية — لا مؤقّت عشوائي أثناء تحميل الصفحة. */
+      if (typeof w.exploit === "function") {
+        try { w.exploit(); } catch (e) { }
+      }
+      waitFor(["p", "int64"], done);
+    });
   };
 
   w.MK_SEND = function (file, label, done) {
     ensureGlobals();
     if (file && file.indexOf("notify-") === 0) {
-      postBin(file, function (ok) {
-        if (ok) { done(true); return; }
-        /* احتياط: تنفيذ مباشر بلا أيقونة إن كان المنفذان مغلقين. */
-        send(file, done);
-      });
+      /* أوفلاين 100%: فصل السلك يُطفئ 127.0.0.1:9090، فلا ننتظر أي
+         شبكة. البطاقة تُحقن مباشرة في الذاكرة بنفس طريقة GoldHEN،
+         وتُفرَّغ المنطقة بعد التنفيذ، وتظهر بطاقة التوقيع في الواجهة. */
+      send(file, done);
       return;
     }
     /* إن لم تكن السلسلة أنهت عملها بعد ننتظرها (حتى 9 ثوانٍ) بدل إعلان
