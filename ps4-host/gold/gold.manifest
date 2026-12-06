@@ -2,6 +2,7 @@ CACHE MANIFEST
 # مفتاح مكنون — الإصدار الذهبي · مولّد آلياً
 # لا تُحرّره بيدك: عدّل assets/catalog.js ثم أعد التوليد.
 # gold/tools/build_manifests.py · v1.1.0 · 2026-12-01
+# build=003dfe23
 #
 CACHE:
 assets/brand/favicon.svg

@@ -145,12 +145,26 @@
     msg(text);
   }
 
-  function startEngine() {
+  function startEngine(manualOnly) {
     if (engineStarted) { return; }
     engineStarted = true;
     cacheSettled = true;
     showRun();
+    if (manualOnly) {
+      revealManual();
+      var g = $("mkGoldhen");
+      if (g) { g.innerHTML = "تشغيل التهكير يدوياً"; }
+      msg("تعذّر تثبيت الحزمة — اضغط «تشغيل التهكير يدوياً» للعمل أونلاين.");
+      return;
+    }
     probeHen();
+  }
+
+  /* فشل الكاش لا يُقفل الشاشة: نُظهر التشغيل اليدوي أونلاين. */
+  function cacheError() {
+    cacheSettled = false;
+    strip(true, '<span class="bad">تعذّر تثبيت الحزمة — يمكنك التهكير يدوياً أونلاين.</span>', 0, "strip--bad");
+    startEngine(true);
   }
 
   /* لا نسمح بأي استغلال قبل استقرار الكاش. الحالة الوحيدة الآمنة هي
@@ -189,7 +203,7 @@
       if (app.status === 1) { startEngine(); }
     }, false);
     app.addEventListener("error", function () {
-      cacheDone("تعذّر تثبيت الحزمة — افتح صفحة التثبيت ثم أعد المحاولة.", "strip--bad");
+      cacheError();
     }, false);
     return false;
   }

@@ -9,6 +9,7 @@
     python3 gold/tools/build_manifests.py
 """
 
+import hashlib
 import json
 import os
 import re
@@ -116,10 +117,14 @@ def main():
 
     total = sum(os.path.getsize(p) for p in paths)
 
+    with open(os.path.join(GOLD, "index.html"), "rb") as fh:
+        build = hashlib.sha256(fh.read()).hexdigest()[:8]
+
     lines = [HEADER,
              "# مفتاح مكنون — الإصدار الذهبي · مولّد آلياً",
              "# لا تُحرّره بيدك: عدّل assets/catalog.js ثم أعد التوليد.",
              "# gold/tools/build_manifests.py · v%s · %s" % (catalog.get("version"), catalog.get("updated")),
+             "# build=" + build,
              "#",
              "CACHE:"]
     lines.extend(sorted(local))

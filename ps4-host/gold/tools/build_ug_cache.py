@@ -2,11 +2,10 @@
 """يبني ApplicationCache.db يحمل مضيف مكنون داخل «دليل المستخدم» في الجهاز.
 
 الفكرة:
-  بايلودات restore/*/payload.bin تنسخ ملفاً واحداً إلى
+  تأخذ قاعدة SQLite مرجعية من بايلود يحدده المستخدم، وتنسخها إلى
   /user/system/webkit/webbrowser/appcache/ApplicationCache.db
-  وتفضّل نسخة الفلاشة إن وجدت (/mnt/usb0 أو usb1).
+  عند تشغيل بايلود النسخ على الجهاز.
 
-  القاعدة المضمّنة في البايلود تُحوّل دليل المستخدم إلى gamerhack.github.io.
   هذه الأداة تبني قاعدة بديلة: دليل المستخدم يصبح **المضيف نفسه**،
   بلا تحويل وبلا DNS وبلا إنترنت وبلا اعتبار لعنوان أي جهاز.
 
@@ -18,9 +17,8 @@
   4. تكتب الناتج، ثم تقرأه وتتحقق منه.
 
 الاستخدام:
-    python3 gold/tools/build_ug_cache.py
-    python3 gold/tools/build_ug_cache.py --out dist/ApplicationCache.db
-    python3 gold/tools/build_ug_cache.py --from restore/900v3/payload.bin
+    python3 gold/tools/build_ug_cache.py --from path/to/reference_payload.bin
+    python3 gold/tools/build_ug_cache.py --from path/to/reference_payload.bin --out dist/ApplicationCache.db
     python3 gold/tools/build_ug_cache.py --verify-only
 """
 
@@ -35,7 +33,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GOLD = os.path.join(ROOT, "gold")
-DEFAULT_FROM = os.path.join(ROOT, "restore", "672goldhen", "payload.bin")
+DEFAULT_FROM = None
 DEFAULT_OUT = os.path.join(ROOT, "dist", "ApplicationCache.db")
 
 ORIGIN = "http://manuals.playstation.net"
@@ -283,7 +281,7 @@ def verify(db_path):
 
 def main():
     ap = argparse.ArgumentParser(description="يبني قاعدة كاش دليل المستخدم لمضيف مكنون.")
-    ap.add_argument("--from", dest="src", default=DEFAULT_FROM, help="بايلود مرجعي يحوي قاعدة SQLite")
+    ap.add_argument("--from", dest="src", default=None, help="بايلود مرجعي يحوي قاعدة SQLite (إلزامي للبناء)")
     ap.add_argument("--out", dest="out", default=DEFAULT_OUT, help="مسار الناتج")
     ap.add_argument("--verify-only", action="store_true", help="افحص ملفاً موجوداً فقط")
     args = ap.parse_args()
@@ -293,6 +291,8 @@ def main():
             raise SystemExit("لا يوجد ملف للفحص: %s" % args.out)
         return verify(args.out)
 
+    if not args.src:
+        raise SystemExit("حدد بايلوداً مرجعياً عبر --from (يحوي قاعدة SQLite).")
     if not os.path.isfile(args.src):
         raise SystemExit("البايلود المرجعي غير موجود: %s" % args.src)
     if not os.path.isfile(MANIFEST):
