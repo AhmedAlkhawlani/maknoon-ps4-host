@@ -18,7 +18,6 @@ OUT = os.path.join(BASE, "cache.manifest")
 
 FILES = [
     "index.html",
-    "classic.html",
     "hub.css",
     "style.css",
     "brand/maknoon-mark.svg",

@@ -1,33 +1,21 @@
 CACHE MANIFEST
-# مِفتاح مكنون — Multi FW · 7.00–8.52 · v5 · 2026-12-06
-# build=33bf199c
-# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
-# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
-#
+# مِفتاح مكنون — المضيف الشامل · 7.00 – 8.52 · ذهبي
+# build=4930d71a
+# python3 tools/build_manifests.py
+# كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية تُفسد الـmanifest.
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
-cache700.html
-index.html
-index700.html
-mkboot.js
-mknotify.js
-goldhen_2.4b18.14.bin
+../payloads/notify/notify-v1.bin
+../payloads/notify/notify-v2.bin
+../payloads/notify/notify-v3.bin
+../payloads/notify/notify-v4.bin
+../payloads/notify/notify-v5.bin
 700/alert.js
 700/config.js
-700/lapse.js
-700/psfree.js
-700/send.js
 700/kpatch/700.elf
 700/kpatch/750.elf
 700/kpatch/800.elf
 700/kpatch/850.elf
+700/lapse.js
 700/lapse/700.js
 700/lapse/750.js
 700/lapse/751.js
@@ -42,19 +30,27 @@ goldhen_2.4b18.14.bin
 700/module/rw.js
 700/module/utils.js
 700/module/view.js
+700/psfree.js
 700/rop/700.js
 700/rop/750.js
 700/rop/800.js
 700/rop/850.js
-../payloads/notify/notify-v1.bin
-../payloads/notify/notify-v2.bin
-../payloads/notify/notify-v3.bin
-../payloads/notify/notify-v4.bin
-../payloads/notify/notify-v5.bin
+700/send.js
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+gold.css
+goldhen_2.4b18.14.bin
+index.html
+index700.html
+mkboot.js
+mknotify.js
 
 FALLBACK:
 index.html index700.html
-cache700.html index700.html
 
 NETWORK:
 *

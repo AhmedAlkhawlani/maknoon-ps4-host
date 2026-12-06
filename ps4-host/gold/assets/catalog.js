@@ -17,45 +17,13 @@ var MK_CATALOG = {
         "mode": "native",
         "adapter": "505",
         "scripts": ["../505/exploit.js"],
-        "fallback": "../505/index.html",
-        "cachePage": "../505/cache.html"
+        "fallback": "../505/index.html"
       },
       "groups": [
         {
           "title": "أساسية",
           "items": [
-            { "id": "gh24", "label": "GoldHEN v2.4b18.14", "file": "../505/goldhen_2.4b18.14.bin", "kind": "core" },
-            { "id": "gh23", "label": "GoldHEN v2.3", "file": "../505/goldhen_2.3_505.bin", "kind": "core" },
-            { "id": "toolbox", "label": "Orbis ToolBox", "file": "../505/Orbis-Toolbox-505.bin", "kind": "core" },
-            { "id": "todex", "label": "ToDex", "file": "../505/todex.bin", "kind": "core" }
-          ]
-        },
-        {
-          "title": "أدوات",
-          "items": [
-            { "id": "ftp", "label": "FTP", "file": "../505/ftp.bin", "kind": "tool" },
-            { "id": "app2usb", "label": "App2USB", "file": "../505/app2usb.bin", "kind": "tool" },
-            { "id": "ps4debug", "label": "PS4 Debug", "file": "../505/ps4debug100.bin", "kind": "tool" },
-            { "id": "webrte", "label": "WebRTE", "file": "../505/webrte.bin", "kind": "tool" },
-            { "id": "dumper", "label": "Game Dumper", "file": "../505/dumper.bin", "kind": "tool" },
-            { "id": "kernel-dumper", "label": "Kernel Dumper", "file": "../505/kernel-dumper.bin", "kind": "tool" },
-            { "id": "backup", "label": "DB Backup", "file": "../505/backup.bin", "kind": "tool" },
-            { "id": "restore", "label": "DB Restore", "file": "../505/restore.bin", "kind": "tool" },
-            { "id": "rif-renamer", "label": "RIF Renamer", "file": "../505/rif-renamer.bin", "kind": "tool" },
-            { "id": "parental", "label": "Parental Controls", "file": "../505/parental-controls.bin", "kind": "tool" }
-          ]
-        },
-        {
-          "title": "صيانة الجهاز",
-          "items": [
-            { "id": "disable-updates", "label": "تعطيل التحديثات", "file": "../505/disable-updates.bin", "kind": "tool" },
-            { "id": "enable-updates", "label": "تفعيل التحديثات", "file": "../505/enable-updates.bin", "kind": "tool" },
-            { "id": "fan-50", "label": "مروحة 50°", "file": "../505/fan-threshold50.bin", "kind": "tool" },
-            { "id": "fan-55", "label": "مروحة 55°", "file": "../505/fan-threshold55.bin", "kind": "tool" },
-            { "id": "fan-60", "label": "مروحة 60°", "file": "../505/fan-threshold60.bin", "kind": "tool" },
-            { "id": "fan-65", "label": "مروحة 65°", "file": "../505/fan-threshold65.bin", "kind": "tool" },
-            { "id": "fan-70", "label": "مروحة 70°", "file": "../505/fan-threshold70.bin", "kind": "tool" },
-            { "id": "fan-75", "label": "مروحة 75°", "file": "../505/fan-threshold75.bin", "kind": "tool" }
+            { "id": "gh24", "label": "GoldHEN v2.4b18.14", "file": "../505/goldhen_2.4b18.14.bin", "kind": "core" }
           ]
         },
         {

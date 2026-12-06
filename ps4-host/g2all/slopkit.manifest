@@ -1,32 +1,32 @@
 CACHE MANIFEST
-# مِفتاح مكنون — Multi FW · 11.50–14.02 · v5 · 2026-12-06
-# build=33bf199c
-# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
-# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
-#
+# مِفتاح مكنون — المضيف الشامل · 11.50 – 14.02 · ذهبي
+# build=f36b4239
+# python3 tools/build_manifests.py
+# كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية تُفسد الـmanifest.
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
-cacheslopkit.html
+../payloads/notify/notify-v1.bin
+../payloads/notify/notify-v2.bin
+../payloads/notify/notify-v3.bin
+../payloads/notify/notify-v4.bin
+../payloads/notify/notify-v5.bin
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+gold.css
+goldhen_2.4b18.14.bin
 index.html
 indexslopkit.html
 mkboot.js
 mknotify.js
-goldhen_2.4b18.14.bin
 slopkit/afterglow.js
 slopkit/chain_lapse.js
 slopkit/core.js
 slopkit/int64.js
 slopkit/jb.js
 slopkit/mem.js
-slopkit/ps4_offsets.js
-slopkit/rpc_worker.js
 slopkit/patches/1150.bin
 slopkit/patches/1200.bin
 slopkit/patches/1202.bin
@@ -39,15 +39,11 @@ slopkit/patches/1350.bin
 slopkit/patches/1352.bin
 slopkit/patches/1400.bin
 slopkit/patches/1402.bin
-../payloads/notify/notify-v1.bin
-../payloads/notify/notify-v2.bin
-../payloads/notify/notify-v3.bin
-../payloads/notify/notify-v4.bin
-../payloads/notify/notify-v5.bin
+slopkit/ps4_offsets.js
+slopkit/rpc_worker.js
 
 FALLBACK:
 index.html indexslopkit.html
-cacheslopkit.html indexslopkit.html
 
 NETWORK:
 *

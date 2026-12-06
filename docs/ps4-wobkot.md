@@ -125,10 +125,9 @@ mkready.js  ──(AppCache IDLE)──►  src/main.js
 
 ## 7. الربط داخل البوابة
 
-- `ps4-host/index.html`: بطاقة `wobkot/` بعنوان «9.00 – 14.02» ضمن أزرار الإصدارات.
-- `ps4-host/classic.html`: صف عريض `wobkot/index.html`.
-
-كِلا الملفين مشمولان في `ps4-host/cache.manifest` (أُعيد توليده بـ`tools/build_hub_manifest.py`).
+- `ps4-host/index.html`: بطاقة `wobkot/` بعنوان «9.00 – 14.02» ضمن الأركان الأربعة.
+- البوابة الآن **أربعة أبواب فقط**: `505/` (الذهبي) · `672/` · `wobkot/` · `g2all/index.html`.
+  حُذف `classic.html` القديم، و`ps4-host/cache.manifest` (مولّد بـ`tools/build_hub_manifest.py`) يضمّ `index.html` فقط من صفحات البوابة.
 
 ---
 

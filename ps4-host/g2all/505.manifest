@@ -1,34 +1,30 @@
 CACHE MANIFEST
-# مِفتاح مكنون — Multi FW · 5.05 · v5 · 2026-12-06
-# build=33bf199c
-# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
-# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
-#
+# مِفتاح مكنون — المضيف الشامل · 5.05 / 5.07 · ذهبي
+# build=c5c89826
+# python3 tools/build_manifests.py
+# كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية تُفسد الـmanifest.
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
-cache505.html
-index.html
-index505.html
-mkboot.js
-mknotify.js
-goldhen_2.4b18.14.bin
-505/exploit.js
 ../payloads/notify/notify-v1.bin
 ../payloads/notify/notify-v2.bin
 ../payloads/notify/notify-v3.bin
 ../payloads/notify/notify-v4.bin
 ../payloads/notify/notify-v5.bin
+505/exploit.js
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+gold.css
+goldhen_2.4b18.14.bin
+index.html
+index505.html
+mkboot.js
+mknotify.js
 
 FALLBACK:
 index.html index505.html
-cache505.html index505.html
 
 NETWORK:
 *

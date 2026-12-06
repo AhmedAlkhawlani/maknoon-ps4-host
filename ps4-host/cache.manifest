@@ -1,12 +1,11 @@
 CACHE MANIFEST
 # مفتاح مكنون — بوابة الجذر · أزرار الإصدارات
-# build=16036654
+# build=05c00853
 # لا تُحرّره بيدك: python3 tools/build_hub_manifest.py
-# جذر واحد · بلا مسارات خارجة · 11 ملفاً · 0.17 MB
+# جذر واحد · بلا مسارات خارجة · 10 ملفاً · 0.16 MB
 
 CACHE:
 index.html
-classic.html
 hub.css
 style.css
 brand/maknoon-mark.svg

@@ -1,63 +1,28 @@
 CACHE MANIFEST
-# مِفتاح مكنون — PS4 5.05 · v4 · 2026-12-06
-# build=cb4446b2
-# كل ملف تستخدمه الصفحة أو السكربت يجب أن يكون هنا، وإلا اختفى أوفلاين.
-# brand/ إلزامي: الشعار والخطوط وملف العبارات المشترك.
-#
+# مفتاح مكنون — 505 الذهبي
+# build=4940168e
+# python3 tools/build_manifest.py
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
-cache.html
-index.html
-app2usb.bin
-arabic-guy100.bin
-arabic-guy127.bin
-arabic-guy132.bin
-arabic-guy133.bin
-backup.bin
-disable-updates.bin
-dumper.bin
-enable-updates.bin
+app.js
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+config.js
+engine.js
 exploit.js
-fan-threshold50.bin
-fan-threshold55.bin
-fan-threshold60.bin
-fan-threshold65.bin
-fan-threshold70.bin
-fan-threshold75.bin
-ftp.bin
-goldhen_2.3_505.bin
+gold.css
 goldhen_2.4b18.14.bin
-kernel-dumper.bin
-Lamance-v0.9-1.38.bin
-Orbis-Toolbox-505.bin
-OystersMenu-v1.00.bin
-OystersMenu-v1.13.bin
-OystersMenu-v1.19.bin
-OystersMenu-v1.24.bin
-OystersMenu-v1.29.bin
-parental-controls.bin
-ps4debug100.bin
-PS4ren.bin
-restore.bin
-rif-renamer.bin
-todex.bin
-webrte.bin
-WildeModz-1.32.bin
-WildeModz-1.33.bin
-WildeModz-1.38.bin
-WildeModz-1.46.bin
-../payloads/notify/notify-v1.bin
-../payloads/notify/notify-v2.bin
-../payloads/notify/notify-v3.bin
-../payloads/notify/notify-v4.bin
-../payloads/notify/notify-v5.bin
+index.html
+install.html
+install.js
+notify-v1.bin
+notify-v2.bin
+notify-v3.bin
+notify-v4.bin
+notify-v5.bin
 
 NETWORK:
 *

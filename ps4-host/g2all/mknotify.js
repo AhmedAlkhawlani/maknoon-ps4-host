@@ -15,9 +15,16 @@
 
   function msgEl() { return document.getElementById("msgs"); }
   function setMsg(h) { var m = msgEl(); if (m) { m.innerHTML = h; } }
+
+  /* بطاقة مكنون الذهبية: تُفتح بالصنف ready--in (مثل الصفحة الذهبية)،
+     وتُغلق بالنقر، ونُخرجها من ملء الشاشة عند ظهورها. */
   function showCard() {
     var e = document.getElementById("mkReady");
-    if (e) { e.style.display = "block"; }
+    if (e) {
+      e.className = "ready ready--in";
+      e.onclick = function () { e.className = "ready"; };
+    }
+    if (typeof window.mkExitFs === "function") { window.mkExitFs(); }
   }
 
   window.mkReady = showCard;

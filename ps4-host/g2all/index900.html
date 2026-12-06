@@ -2,42 +2,113 @@
 <html lang="ar" dir="rtl" manifest="900.manifest" data-mk-fw="900">
 <head>
 <meta charset="utf-8">
-<title>مِفتاح مكنون — Multi FW · 9.00–9.60</title>
-<link rel="icon" type="image/svg+xml" href="../brand/maknoon-favicon.svg">
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِفتاح مكنون — المضيف الشامل · PS4 9.00 – 9.60</title>
+<meta name="description" content="المضيف الشامل بهوية مكنون الذهبية لإصدار 9.00 – 9.60 — يعمل أوفلاين من كاش الجهاز.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="stylesheet" href="gold.css">
+<script src="brand/quotes.js"></script>
 </head>
 <body>
-<header class="mk-head">
-<img class="mk-mark" src="../brand/maknoon-mark.svg" alt="شعار مكنون">
-<div class="mk-name">مِفتاح مكنون</div>
-<div class="mk-sub">MAKNOON MIFTAH · PS4 9.00 – 9.60</div>
-</header>
 
-<p class="mk-quote" id="mkQuote">&laquo;راحة القلب في الصلاة، لا في الشاشة&raquo;</p>
-<script src="../brand/quotes.js"></script>
-<hr>
-<br>
-<h1 id="msgs" class="mk-loading">جارٍ تجهيز الحزمة المحلية…</h1>
-<h1 class="mk-foot"><span class="mk-credit">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span><span class="mk-credit">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span><span class="mk-credit">شكرًا لكل مطوّري المشهد</span></h1>
+<div class="stage">
+  <div class="inner">
+    <div class="wrap">
 
-<div id="mkReady" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:99998;background:rgba(6,6,8,.94);text-align:center;">
-  <div style="display:table;width:100%;height:100%;">
-    <div style="display:table-cell;vertical-align:middle;">
-      <div style="display:inline-block;min-width:300px;max-width:86%;padding:32px 38px 26px;border:1px solid rgba(212,175,55,.55);border-radius:18px;background:#121114;">
-        <div style="font:700 12px/1.4 sans-serif;letter-spacing:.3em;color:#d4af37;">GOLDHEN</div>
-        <div style="font:700 28px/1.3 sans-serif;color:#f0c75e;margin-top:8px;">تم التفعيل بنجاح</div>
-        <div style="height:1px;margin:16px 0;background:#2a2822;"></div>
-        <div style="font:700 19px/1.6 sans-serif;color:#f5f1e6;">احمد الخولاني</div>
-        <div style="font:400 13px/1.7 sans-serif;color:#9a958a;">لصيانة وتعبئة ألعاب البلايستيشن</div>
-        <div style="font:600 12px/1.7 sans-serif;color:#6f6b62;letter-spacing:.18em;margin-top:6px;" dir="ltr">PS3 &middot; PS4 &middot; PS5</div>
-        <div style="font:600 15px/1.7 sans-serif;color:#c9a227;margin-top:8px;" dir="ltr">775057134</div>
-        <div style="font:400 12px/1.6 sans-serif;color:#6f6b62;margin-top:16px;">اضغط زر PS للعودة إلى القائمة</div>
+      <div class="top">
+        <img class="mark" src="brand/mark.svg" alt="شعار مكنون">
+        <span class="brand-name">مِفتاح مكنون</span>
+        <span class="chip">GOLD</span>
+        <span class="status" id="mkStatus"></span>
       </div>
+
+      <div class="strip" id="mkCacheStrip" style="display:none">
+        <span class="strip__txt" id="mkCacheText">جارٍ تثبيت الحزمة…</span>
+        <span class="strip__track"><span class="strip__fill" id="mkCacheFill"></span></span>
+      </div>
+
+      <div class="hero">
+        <div class="kicker">PS4 Exploit Host · 9.00 – 9.60</div>
+        <h1 class="title">الإصدار الذهبي</h1>
+        <p class="lead">
+          المضيف الشامل بهوية مكنون الذهبية لمدى 9.00 – 9.60: كاش مستقل،
+          تشغيل تلقائي، وبطاقة مكنون عبر BinLoader بعد نجاح التفعيل.
+        </p>
+      </div>
+
+      <div class="quote-wrap">
+        <p class="quote" id="mkQuote"><span>&laquo;لا تجعل الألعاب تلهيك عن الصلاة&raquo;</span></p>
+      </div>
+
+      <div class="fwcard">
+        <span class="fwcard__fw">9.00 – 9.60</span>
+        <span class="fwcard__tag">FIRMWARE</span>
+        <span class="fwcard__note">هذه الصفحة لإصدار 9.00 – 9.60</span>
+      </div>
+
+      <!-- يظهر قسم التشغيل بعد استقرار الكاش، ويبقى زر يدوي احتياطي. -->
+      <div id="mkRun" style="display:none">
+        <div class="sec">
+          <h2 class="sec__title">التشغيل</h2>
+          <button class="item item--gold" id="mkGoldhen" type="button">&#9819; تشغيل التهكير</button>
+        </div>
+      </div>
+
+      <div class="auto" id="mkAuto" style="display:none">
+        <span class="auto__tick">&#10003;</span>
+        <span class="auto__txt" id="mkAutoText">يبدأ التفعيل تلقائياً بعد <b>5</b> ثوانٍ</span>
+        <button class="auto__x" id="mkAutoCancel" type="button">إلغاء</button>
+      </div>
+
+      <div class="bar" id="mkBar"></div>
+      <div class="eng-msg" id="msgs"></div>
+
+      <p class="fs-hint" id="mkFsHint">
+        لملء الشاشة اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا
+      </p>
+
+      <div class="foot">
+        <span class="credit credit--main">احمد الخولاني لصيانة وتعبئة ألعاب البلايستيشن PS3 PS4 PS5</span>
+        <span class="credit credit--phone">هاتف وتلجرام: <a href="tel:775057134" dir="ltr">775057134</a></span>
+      </div>
+
     </div>
   </div>
 </div>
 
+<!-- بوابة ملء الشاشة: المتصفح يرفض الملء بلا ضغطة، فأول ضغطة تُنفّذه -->
+<div class="gate" id="mkGate">
+  <div class="gate__cell">
+    <img class="gate__mark" src="brand/mark.svg" alt="شعار مكنون">
+    <div class="gate__title">ملء الشاشة</div>
+    <div class="gate__sub">
+      اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا للمتابعة
+    </div>
+    <button class="gate__btn" type="button">ابدأ</button>
+  </div>
+</div>
+
+<!-- بطاقة «جاهز»: التوقيع الذهبي + العودة للقائمة في بطاقة واحدة -->
+<div class="ready" id="mkReady" role="status">
+  <div class="ready__cell">
+    <div class="ready__card">
+      <img class="ready__mark" src="brand/mark.svg" alt="">
+      <span class="ready__title">GoldHEN</span>
+      <span class="ready__ok">تم التفعيل بنجاح</span>
+      <span class="ready__rule"></span>
+      <span class="ready__name">احمد الخولاني</span>
+      <span class="ready__role">لصيانة وتعبئة ألعاب البلايستيشن</span>
+      <span class="ready__plat" dir="ltr">PS3 · PS4 · PS5</span>
+      <span class="ready__phone" dir="ltr">775057134</span>
+      <span class="ready__go">اضغط زر <b>PS</b> للعودة إلى القائمة</span>
+    </div>
+  </div>
+</div>
+
+<!-- وحدة التحكّم الذهبية: بوابة الكاش + اختيار السلسلة حسب الإصدار. -->
 <script src="mkboot.js"></script>
+<!-- الإشعار الذهبي: يرسل notify-v*.bin عبر BinLoader 9020/9090 ثم بطاقة مكنون. -->
 <script src="mknotify.js"></script>
 </body>
 </html>
