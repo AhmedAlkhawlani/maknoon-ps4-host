@@ -981,3 +981,60 @@ body.installing .stage { background-color: #0C0E11; }
 /* ---------- ملء الشاشة ---------- */
 .stage:fullscreen { height: 100%; }
 .stage:-webkit-full-screen { height: 100%; }
+
+/* ============================================================
+   شريط العدّاد الذهبي السفلي — «جارٍ التفعيل التلقائي خلال 3… 2… 1»
+   شريط واحد أنيق حديث أسفل الواجهة الذهبية بعد الدخول: يفرغ في ثلاث
+   ثوانٍ سريعة ثم يُقلع المحرّك مباشرةً. موحّد بين wobkot وg2all.
+   ============================================================ */
+.cd {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 2.4vh auto 0;
+  padding: 14px 20px 16px;
+  border: 1px solid rgba(212, 175, 55, .42);
+  border-radius: 14px;
+  background-color: rgba(212, 175, 55, .07);
+  text-align: center;
+}
+
+.cd__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  color: #C9A227;
+}
+
+.cd__row { display: block; margin: 4px 0 10px; }
+
+.cd__num {
+  display: inline-block;
+  min-width: 56px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #F0C75E;
+  direction: ltr;
+}
+
+.cd__track {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, .09);
+  overflow: hidden;
+}
+
+.cd__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: #D4AF37;
+}
+
+@media (max-height: 820px) {
+  .cd { margin-top: 1.4vh; padding: 10px 16px 12px; }
+  .cd__num { font-size: 34px; }
+}

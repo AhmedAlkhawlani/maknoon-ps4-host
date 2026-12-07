@@ -2,11 +2,13 @@
    مِفتاح مكنون — المضيف الشامل (g2all) · وحدة تحكّم ذهبية
    5.05 · 7.00 – 14.02 — هوية مكنون الكاملة على كل صفحات الإصدارات.
 
-   ES5 خالص. تجمع:
-     • هوية مكنون: بوابة ملء الشاشة، شريط الكاش، شارات الحالة،
-       وعدّاد تلقائي — تماماً كفلسفة gmulti.
-     • بوابة كاش صارمة: لا يبدأ أي استغلال قبل استقرار AppCache (IDLE).
-     • تشغيل السلسلة حسب data-mk-fw (لا سلسلة تُحمَّل بغير إصدارها).
+   ES5 خالص. التجربة الموحّدة (نفس فلسفة 505/672/wobkot):
+     1) بوابة كاش صارمة: لا شيء يُشغَّل قبل استقرار AppCache (IDLE)،
+        وفي الانتظار توقّف هادئ — لا ثغرة ولا عدّاد.
+     2) عند الجاهزية (أو الأونلاين): بوابة دخول فيها الشعار وزرّ واحد
+        [ابدأ الدخول والتفعيل].
+     3) الضغط: ملء الشاشة + واجهة ذهبية صافية + شريط عدّاد سفلي 3… 2… 1.
+     4) عند الصفر: تُحمَّل سلسلة الإصدار حسب data-mk-fw — مرة واحدة فقط.
 
    في الأوفلاين مع كاش مثبّت: حدث error يعني تأكيد الأوفلاين، لا فشلاً.
    الرسائل تُكتب في #msgs (وهو المرجع العام msgs لسلاسل الإصدارات).
@@ -21,12 +23,12 @@
   var fw = mFw ? parseFloat(mFw[1]) : 0;
   var isPS4 = mFw !== null;
 
-  var AUTO_SECONDS = 5;
+  var AUTO_SECONDS = 3;
   var app = window.applicationCache || null;
 
   var state = {
     gateOpen: false, gateDone: false, cacheSettled: false,
-    booted: false, autoDone: false, autoLeft: 0
+    booted: false, counting: false, autoLeft: 0
   };
   var autoTimer = null;
   var hadCache = false;
@@ -77,24 +79,37 @@
   }
   window.mkExitFs = exitFs;
 
+  /* ---------- العدّاد الذهبي السفلي ---------- */
+  function cdRow(on) { var b = $("mkAuto"); if (b) { b.style.display = on ? "block" : "none"; } }
+  function cdPaint(n) {
+    var num = $("mkCount"); if (num) { num.innerHTML = n; }
+    var fill = $("mkCountFill");
+    if (fill) { fill.style.width = (100 * (AUTO_SECONDS - n) / AUTO_SECONDS) + "%"; }
+  }
+
+  /* ---------- بوابة الدخول ---------- */
   function openGate() {
     if (state.gateOpen || state.gateDone) { return; }
     var g = $("mkGate");
-    if (!g) { state.gateDone = true; return; }
+    if (!g) { state.gateDone = true; startCountdown(); return; }
     state.gateOpen = true;
     g.className = "gate gate--in";
+    show('الحزمة جاهزة — اضغط «ابدأ الدخول والتفعيل».');
   }
   function closeGate() {
+    if (state.gateDone && !state.gateOpen) { return; }
     var g = $("mkGate");
     if (g) { g.className = "gate"; }
     state.gateOpen = false;
     state.gateDone = true;
     requestFs();
-    tryAuto();
+    startCountdown();
   }
   function wireGate() {
+    var b = $("mkEnter");
+    if (b) { b.onclick = function (e) { if (e && e.preventDefault) { e.preventDefault(); } closeGate(); }; }
     var g = $("mkGate");
-    if (g) { g.onclick = closeGate; } else { state.gateDone = true; }
+    if (g) { g.onclick = closeGate; }
     document.addEventListener("keydown", function (e) {
       if (!state.gateOpen) { return; }
       if (e && e.preventDefault) { e.preventDefault(); }
@@ -103,6 +118,27 @@
   }
 
   function showRun() { var r = $("mkRun"); if (r) { r.style.display = "block"; } }
+
+  /* ---------- العدّاد: 3… 2… 1 ← إقلاع السلسلة ---------- */
+  function startCountdown() {
+    if (state.counting || state.booted) { return; }
+    state.counting = true;
+    state.autoLeft = AUTO_SECONDS;
+    cdRow(true);
+    cdPaint(state.autoLeft);
+    bar("جهازك <b>" + (isPS4 ? fw : "PS4") + "</b> — لا تلمس الصفحة بعد بدء العدّ.");
+    if (autoTimer) { clearInterval(autoTimer); }
+    autoTimer = setInterval(function () {
+      state.autoLeft--;
+      if (state.autoLeft <= 0) {
+        clearInterval(autoTimer); autoTimer = null;
+        cdPaint(0);
+        startEngine(false);
+        return;
+      }
+      cdPaint(state.autoLeft);
+    }, 1000);
+  }
 
   /* ---------- شارات الحالة ---------- */
   function renderStatus() {
@@ -117,42 +153,6 @@
               : app.status === 5 ? pill("الكاش: قديم", "pill--warn")
                 : pill("الكاش: مثبّت", "pill--ok");
     box.innerHTML = pill(fwTxt) + c;
-  }
-
-  /* ---------- العدّاد التلقائي ---------- */
-  function autoRow(on, h) {
-    var box = $("mkAuto");
-    if (!box) { return; }
-    box.style.display = on ? "block" : "none";
-    if (h) { var t = $("mkAutoText"); if (t) { t.innerHTML = h; } }
-  }
-  function cancelCountdown(silent) {
-    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-    autoRow(false);
-    state.autoDone = true;
-    if (!silent) { bar("أُلغي التشغيل التلقائي — اضغط الزر متى شئت."); showRun(); }
-  }
-  function startCountdown() {
-    state.autoLeft = AUTO_SECONDS;
-    autoRow(true, "يبدأ التفعيل تلقائياً بعد <b>" + state.autoLeft + "</b> ثوانٍ");
-    bar("جهازك <b>" + fw + "</b>. التشغيل التلقائي جاهز — ولا تلمس الصفحة بعد بدئه.");
-    if (autoTimer) { clearInterval(autoTimer); }
-    autoTimer = setInterval(function () {
-      state.autoLeft--;
-      if (state.autoLeft <= 0) {
-        clearInterval(autoTimer); autoTimer = null; autoRow(false);
-        startEngine(false); return;
-      }
-      autoRow(true, "يبدأ التفعيل تلقائياً بعد <b>" + state.autoLeft + "</b> ثوانٍ");
-    }, 1000);
-  }
-  function tryAuto() {
-    if (!state.cacheSettled) { return; }
-    if (!isPS4) { return; }
-    if (!state.gateDone) { openGate(); return; }
-    if (state.autoDone || state.booted) { return; }
-    state.autoDone = true;
-    startCountdown();
   }
 
   /* ---------- سلاسل الإصدارات ---------- */
@@ -179,6 +179,7 @@
     if (c.type) { s.type = c.type; }
     s.src = c.src;
     s.onerror = function () {
+      cdRow(false);
       show("Content not Found! - Clear Browser Data and Re-Install Cache ...");
     };
     if (key === "css") {
@@ -192,9 +193,9 @@
   }
 
   function startEngine(manual) {
-    showRun();
     if (!state.cacheSettled) { bar("انتظر استقرار الكاش قبل التشغيل."); return; }
     if (manual) { bar("أشغّل <b>إصدار " + fw + "</b> يدوياً… <span class=\"log\">لا تلمس الصفحة.</span>"); }
+    show('<span class="good">بدأ التفعيل — انتظر بطاقة التوقيع.</span>');
     append();
   }
 
@@ -203,27 +204,25 @@
 
   function cacheOk() {
     state.cacheSettled = true;
-    showRun();
     strip(true, '<span class="good">الكاش مستقرّ — جاهز للتشغيل.</span>', 100, "strip--done");
     bar("تأكيد الكاش — الحزمة مثبّتة.");
-    tryAuto();
+    openGate();
   }
 
   function onError() {
     if (offlineOrCached()) {
       state.cacheSettled = true;
-      showRun();
       strip(true, '<span class="good">تأكيد وضع الأوفلاين التام — الحزمة مثبّتة على الجهاز.</span>', 100, "strip--done");
-      bar("تأكيد وضع الأوفلاين التام — التشغيل التلقائي جاهز.");
-      tryAuto();
+      bar("تأكيد وضع الأوفلاين التام.");
+      openGate();
       return;
     }
-    /* فشل بلا كاش سابق: نتيح التشغيل اليدوي أونلاين، بلا عدّاد. */
-    state.gateDone = true;
+    /* فشل بلا كاش سابق: نتيح المتابعة أونلاين مع زر يدوي احتياطي. */
     state.cacheSettled = true;
     showRun();
-    strip(true, '<span class="bad">تعذّر تثبيت الحزمة — يمكنك التشغيل يدوياً أونلاين.</span>', 0, "strip--bad");
-    bar('<span class="bad">تعذّر الكاش.</span> اضغط «تشغيل التهكير» للعمل أونلاين.');
+    strip(true, '<span class="bad">تعذّر تثبيت الحزمة — يمكنك المتابعة يدوياً أونلاين.</span>', 0, "strip--bad");
+    bar('<span class="bad">تعذّر الكاش.</span> اضغط «ابدأ الدخول والتفعيل» أو الزر اليدوي.');
+    openGate();
   }
 
   function wireCacheEvents(a) {
@@ -261,11 +260,7 @@
   /* ---------- الإقلاع ---------- */
   function wireButtons() {
     var g = $("mkGoldhen");
-    if (g) { g.onclick = function () { if (autoTimer) { cancelCountdown(true); } startEngine(true); }; }
-    var x = $("mkAutoCancel");
-    if (x) { x.onclick = function () { cancelCountdown(false); }; }
-    var at = $("mkAutoText");
-    if (at) { at.onclick = function () { if (autoTimer) { cancelCountdown(true); } startEngine(true); }; }
+    if (g) { g.onclick = function () { cdRow(false); state.counting = false; startEngine(true); }; }
     var hint = $("mkFsHint");
     if (hint) { hint.onclick = function (e) { if (e && e.preventDefault) { e.preventDefault(); } requestFs(); }; }
   }
@@ -278,10 +273,9 @@
     renderStatus();
     setInterval(renderStatus, 1500);
 
-    if (!isPS4) { state.gateDone = true; }
+    if (!isPS4) { /* معاينة على الحاسوب: تُعرض البوابة للتصوير والاختبار */ }
     wireGate();
     wireButtons();
-    requestFs();          /* محاولة مبكّرة قد تنجح بلا بوابة */
     cacheGate();
   }
 

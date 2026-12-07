@@ -55,10 +55,10 @@
         </div>
       </div>
 
-      <div class="auto" id="mkAuto" style="display:none">
-        <span class="auto__tick">&#10003;</span>
-        <span class="auto__txt" id="mkAutoText">يبدأ التفعيل تلقائياً بعد <b>5</b> ثوانٍ</span>
-        <button class="auto__x" id="mkAutoCancel" type="button">إلغاء</button>
+      <div class="cd" id="mkAuto" style="display:none">
+        <span class="cd__label">جارٍ التفعيل التلقائي خلال</span>
+        <span class="cd__row"><span class="cd__num" id="mkCount">3</span></span>
+        <span class="cd__track"><span class="cd__fill" id="mkCountFill"></span></span>
       </div>
 
       <div class="bar" id="mkBar"></div>
@@ -77,15 +77,16 @@
   </div>
 </div>
 
-<!-- بوابة ملء الشاشة: المتصفح يرفض الملء بلا ضغطة، فأول ضغطة تُنفّذه -->
+<!-- بوابة الدخول: المتصفح يرفض الملء بلا ضغطة، فنلتقطها بزر واحد واضح. -->
 <div class="gate" id="mkGate">
   <div class="gate__cell">
     <img class="gate__mark" src="brand/mark.svg" alt="شعار مكنون">
-    <div class="gate__title">ملء الشاشة</div>
+    <div class="gate__title">مِفتاح مكنون</div>
     <div class="gate__sub">
-      اضغط <span class="key">&#9633;</span> على يد التحكّم — أو انقر هنا للمتابعة
+      يختار إصدارك تلقائياً — ثم ابدأ الدخول والتفعيل<br>
+      Press&nbsp;<span class="key">&#9633;</span>&nbsp;to continue
     </div>
-    <button class="gate__btn" type="button">ابدأ</button>
+    <button class="gate__btn" id="mkEnter" type="button">ابدأ الدخول والتفعيل</button>
   </div>
 </div>
 

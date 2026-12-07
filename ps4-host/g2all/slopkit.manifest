@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # مِفتاح مكنون — المضيف الشامل · 11.50 – 14.02 · ذهبي
-# build=f36b4239
+# build=06b24f22
 # python3 tools/build_manifests.py
 # كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية تُفسد الـmanifest.
 CACHE:

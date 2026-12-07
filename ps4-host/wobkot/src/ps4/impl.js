@@ -152,10 +152,16 @@ async function post_jailbreak() {
   kview(sysent_661_addr).setUint32(0x2c, sy_thrcnt, true);
 
   await load_bin();
+
+  // مِفتاح مكنون: بعد استقرار GoldHEN نُقحم أيقونة الإشعار داخل الذاكرة مباشرةً
+  // (لا BinLoader ولا شبكة) — أدقّ وأسرع، ويُصلح عدم ظهور الإشعار على 12.02.
+  await mk_notify();
 }
 
-async function load_bin() {
-  const bin_u8 = await load_file('src/ps4/payload.bin');
+// تحميل أي بايلود مسطّح (مدخله عند الإزاحة 0) في الذاكرة وتشغيله على خيط.
+// نفس مسار GoldHEN الأصلي تماماً — بلا أي تغيير في السلوك.
+async function load_bin_path(path) {
+  const bin_u8 = await load_file(path);
 
   const size = bin_u8.length.alignUp(PAGE_SIZE);
   const prot = PROT_READ | PROT_WRITE | PROT_EXEC;
@@ -191,6 +197,33 @@ async function load_bin() {
   logger.info(`bin returned ${ret} !!`);
 
   mem.free(pthread_addr_addr);
+}
+
+async function load_bin() {
+  await load_bin_path('src/ps4/payload.bin');
+}
+
+// مِفتاح مكنون: إشعار النظام بالأيقونة الذهبية داخل الذاكرة.
+//   بايلودات notify-v*.bin مسطّحة ومدخلها `jmp _main` عند الإزاحة 0 (بلا exit)،
+//   فهي آمنة تماماً بنفس آلية load_bin_path. محمي بالكامل: أي فشل لا يُسقط
+//   سلسلة التفعيل، ويترك المسار الاحتياطي (BinLoader) يعمل من الصفحة.
+async function mk_notify() {
+  if (window && window.mkNotifyDone) {
+    return;
+  }
+
+  const path = (window && typeof window.MK_NOTIFY_FILE === 'string' && window.MK_NOTIFY_FILE)
+    ? window.MK_NOTIFY_FILE
+    : '../payloads/notify/notify-v1.bin';
+
+  try {
+    logger.info(`Maknoon: injecting notification in-memory (${path}) ...`);
+    await load_bin_path(path);
+    if (window) { window.mkNotifyDone = true; }
+    logger.info('Maknoon: notification injected !!');
+  } catch (err) {
+    logger.error(`Maknoon notification failed: ${err && err.message ? err.message : err}`);
+  }
 }
 
 const impl_map = {

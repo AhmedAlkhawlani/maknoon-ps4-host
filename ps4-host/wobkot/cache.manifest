@@ -1,39 +1,35 @@
 CACHE MANIFEST
-# مِفتاح مكنون — محرّك wobkot · PS4 9.00 – 14.02 · v1 · 2026-12-06
-# build=d0f124c5
-# تحذير: كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية \ تُفسد الـmanifest.
+# مِفتاح مكنون — محرّك wobkot · PS4 9.00 – 14.02 · ذهبي
+# build=9f87b150
+# python3 tools/build_manifest.py
+# كل المسارات بشرطة مائلة للأمام /. الشرطة العكسية تُفسد الـmanifest.
 # المسارات نسبةً إلى هذا الملف (wobkot/) لا إلى الصفحة.
-#
 CACHE:
-../style.css
-../brand/maknoon-mark.svg
-../brand/maknoon-favicon.svg
-../brand/fonts/plex-ar-400.woff2
-../brand/fonts/plex-ar-500.woff2
-../brand/fonts/plex-ar-600.woff2
-../brand/fonts/plex-ar-700.woff2
-../brand/quotes.js
-index.html
-mkready.js
-
-# نقطة دخول wobkot وسلسلته الكاملة (تتطلبها main.js و بعدها ديناميكياً)
-src/main.js
-src/misc.js
-src/lapse.js
-src/thread.js
-src/worker.js
-src/userland.js
-src/kernel.js
-src/ps4/impl.js
-src/ps4/afterglow.js
-src/ps4/payload.bin
-
-# إشعارات البصمة الذهبية (يُرسلها mkready.js إلى BinLoader)
 ../payloads/notify/notify-v1.bin
 ../payloads/notify/notify-v2.bin
 ../payloads/notify/notify-v3.bin
 ../payloads/notify/notify-v4.bin
 ../payloads/notify/notify-v5.bin
+brand/favicon.svg
+brand/fonts/plex-ar-400.woff2
+brand/fonts/plex-ar-500.woff2
+brand/fonts/plex-ar-600.woff2
+brand/fonts/plex-ar-700.woff2
+brand/mark.svg
+brand/quotes.js
+gold.css
+index.html
+mkready.js
+src/kernel.js
+src/lapse.js
+src/main.js
+src/misc.js
+src/ps4/afterglow.js
+src/ps4/impl.js
+src/ps4/payload.bin
+src/thread.js
+src/userland.js
+src/worker.js
 
 NETWORK:
 *
